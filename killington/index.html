@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#153d3c">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex,nofollow">
+<title>Killington · Winter trail map</title>
+<style>
+:root{--ink:#162e37;--sub:#556974;--border:#dde5e6;--accent:#116657;--ground:#f4f7f7;--paper:#fff;--shadow:0 2px 5px #153f4711,0 5px 21px #193a4a18;--pane:clamp(332px,25vw,374px);--safe:max(12px,env(safe-area-inset-bottom));font:16px/1.4 "Segoe UI",system-ui,Arial,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}body{background:#dbece9;display:flex;overscroll-behavior:none}button,select,input,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button,select,a{cursor:pointer}a{color:var(--accent);font-weight:650;text-underline-offset:3px}button{border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;border-radius:9px}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #269eab;outline-offset:1px}button:hover,.report:hover{background:#edf4f3}button:disabled{opacity:.42;cursor:default}svg{height:20px;width:20px;flex:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85;fill:none;display:block}h1,h2,h3,p{margin:0}p{line-height:1.58}h1{font-size:1.7rem;line-height:1.08;letter-spacing:-1.05px;font-weight:760}h2{font-size:1.3rem;letter-spacing:-.5px;line-height:1.22}h3{font-size:1.02rem}small{font-size:.8125rem;color:var(--sub)}[hidden]{display:none!important}
+.brand{display:flex;align-items:center;gap:13px} .logo{width:47px;height:47px;flex-shrink:0;background:#113f3a;border-radius:14px;padding:5px;color:white}.brand small{font-size:.875rem;display:block;margin-top:4px;font-weight:500}.brand .info{margin-left:auto}
+aside{position:relative;width:var(--pane);height:100%;flex:none;display:flex;flex-direction:column;background:var(--paper);z-index:4;box-shadow:2px 0 18px #18343b16}
+#sideTop{padding:23px 19px 0;flex:none}.icon{width:38px;height:38px;flex:none}.info{color:var(--sub)}.info svg{width:21px;height:21px}
+.search{display:flex;align-items:center;border:1px solid #d2dfe0;background:#f8fafa;border-radius:11px;gap:10px;margin:22px 0 12px;padding:0 8px 0 13px;height:46px;color:var(--sub)}.search input{appearance:none;min-width:0;flex:1;outline:0;background:none;border:0;font-size:1rem;color:var(--ink);padding:0}.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #0e6d5f17}.search input::-webkit-search-cancel-button{display:none}.search button{width:31px;height:31px}.search input::placeholder{color:#62767b}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--border)}.tabs button{position:relative;flex:1;height:44px;color:var(--sub);font-size:.94rem;gap:6px;border-radius:6px 6px 0 0}.tabs button[aria-pressed=true]{color:var(--accent);font-weight:700}.tabs button[aria-pressed=true]::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--accent);border-radius:3px}.tabs svg{width:17px;height:17px}
+.filters{padding:16px 19px 0;flex:none}.select{display:flex;align-items:center;position:relative;gap:5px}.select svg{position:absolute;pointer-events:none;width:17px;height:17px}.select svg:first-child{left:11px}.select svg:last-child{right:10px;width:16px}.select select{appearance:none;background:transparent;font-size:.9rem;font-weight:600;border:1px solid #d7e1e3;border-radius:9px;width:100%;padding:0 35px 0 36px;height:39px}.select select:hover{border-color:#82a29e}
+#grades{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}#grades button{font-size:.875rem;font-weight:550;text-align:left;padding:0 9px;justify-content:flex-start;gap:8px;border:1px solid var(--border);height:36px}#grades button[aria-pressed=true]{color:var(--accent);box-shadow:inset 0 0 0 .6px var(--accent);border-color:var(--accent);background:#e6f5ee}#grades button[aria-pressed=true]:after{content:'✓';margin-left:auto;font-weight:bold}
+.grade{display:inline-flex;width:21px;height:20px;align-items:center;justify-content:center;flex:none;gap:3px}.grade i{width:11px;height:11px;display:block;background:#233547}.g0 i{border-radius:50%;background:#079359}.g1 i{background:#1778d6;border-radius:1px}.g2 i,.g3 i{transform:rotate(45deg);height:10px;width:10px}.g3 i{height:8px;width:8px;background:#101b27}.g4{color:#c44229}.g4 svg{width:20px}
+.count{padding:15px 20px 10px 21px;display:flex;align-items:center;gap:10px;font-size:.875rem;color:var(--sub);min-height:47px;border-bottom:1px solid var(--border)}#total{font-weight:650}#clearAll{color:var(--accent);padding:3px}#sort{margin-left:auto;font-size:.8125rem;gap:5px;color:var(--sub)}#sort svg{height:16px;width:16px}
+#list{overflow:auto;flex:1;min-height:0;scrollbar-width:thin;scrollbar-color:#cddbdc transparent;overscroll-behavior:contain;padding:0 0 12px}.row{display:flex;align-items:center;gap:2px;position:relative;border-bottom:1px solid #eaf0ef;padding:0 11px 0 18px;min-height:65px}.row:hover{background:#f5f9f8}.row.active{background:#e5f3ee;box-shadow:inset 4px 0 var(--accent)}.row button:hover{background:none}.row .item{justify-content:flex-start;text-align:left;gap:10px;flex:1;min-width:0;padding:10px 2px 10px 0;align-self:stretch}.name{flex:1;font-size:.95625rem;line-height:1.22;font-weight:650;letter-spacing:-.16px}.name small{display:block;font-size:.8125rem;font-weight:450;letter-spacing:.02px;margin-top:4px}.length{color:#50656d;font-size:.81rem;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}.save{flex:none;width:34px;color:#718689;height:40px}.save svg{width:18px;height:18px}.save[aria-pressed=true]{color:#0b6653}.save[aria-pressed=true] svg{fill:currentColor}.row .save:hover{color:var(--accent);background:#e1efea}.empty{padding:28px 22px;text-align:center}.empty p{font-size:.925rem;color:var(--sub);margin:6px 0 12px}
+.mobile,.phonebar,#grab{display:none}
+#map{position:relative;flex:1;min-width:0;height:100%;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.floating{background:var(--paper);border-radius:12px;box-shadow:var(--shadow);border:1px solid #173f4514}
+#topbar{position:absolute;right:20px;top:20px;display:flex;gap:10px}.report,#layersBtn{display:flex;align-items:center;gap:9px;font-size:.9rem;font-weight:650;height:43px;padding:0 15px;text-decoration:none;color:var(--ink)}.report svg,#layersBtn svg{width:18px;height:18px}.report{background:#153e3b;color:#fff}.report:hover{background:#0e514a}
+#layersBtn[aria-expanded=true]{color:var(--accent);background:#e7f5f1}
+#layerBox{position:absolute;right:20px;top:73px;padding:9px 16px;min-width:206px;z-index:3}#layerBox label{display:flex;align-items:center;justify-content:space-between;gap:25px;font-size:.93rem;padding:9px 0;cursor:pointer}#layerBox input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+#toggleSide{position:absolute;top:20px;left:16px;height:42px;width:42px}
+.fold aside{display:none}.fold #toggleSide{background:#143f3b;color:#fff}
+#nav{position:absolute;right:20px;bottom:53px;display:flex;flex-direction:column;align-items:center;gap:10px}#nav button{width:43px;height:43px}.zoom{display:grid;overflow:hidden}.zoom button{border-radius:0}.zoom button+button{border-top:1px solid var(--border)}.zoom svg{width:22px;height:22px}
+#compass{border-radius:50%;height:46px;width:46px;position:relative;display:grid;place-items:center}.north{width:38px;height:38px}
+#legend{display:flex;gap:17px;flex-wrap:wrap;align-items:center;justify-content:center;position:absolute;bottom:34px;left:18px;max-width:calc(100% - 110px);padding:12px 16px;font-size:.815rem;font-weight:600;row-gap:9px}#legend span{display:inline-flex;align-items:center;gap:4px}#legend .grade{width:19px}.keyLine{display:inline-block;height:0;width:20px;border-top:2.5px solid #d75031;position:relative;margin-right:3px}.keyLine:before,.keyLine:after{content:'';position:absolute;top:-4px;border:1.6px solid #d75031;width:4px;height:4px;background:white;border-radius:50%;left:-1px}.keyLine:after{left:auto;right:-1px}
+.credit{position:absolute;bottom:0;right:0;background:#ffffffd9;border-radius:7px 0 0;padding:4px 10px;line-height:1.3;color:#354e58;font-size:.75rem;font-weight:500}.credit a{color:inherit;font-weight:inherit}.credit button{font-size:inherit;font-weight:600;padding:0 0 0 6px}
+#detail{position:absolute;left:50%;transform:translateX(-50%);bottom:31px;display:flex;gap:9px;align-items:flex-start;padding:17px 13px 17px 20px;width:min(420px,calc(100% - 160px));z-index:2}.detailText{flex:1;min-width:0}#detail h2{margin-bottom:8px}#detail .icon{height:33px;width:32px}#detail .save{margin-left:auto}#detail button.line{margin-top:12px;display:flex;align-items:center;color:var(--accent);font-size:.875rem;gap:6px;padding:0}.line svg{width:16px;height:16px}.meta{display:flex;align-items:center;gap:7px;font-size:.915rem;flex-wrap:wrap;color:#36525c}.meta small{width:100%}.meta .grade{width:17px;margin-right:2px}
+#tip{position:absolute;pointer-events:none;padding:9px 13px;display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:650;white-space:nowrap;border-radius:9px;z-index:1}
+#toast{position:absolute;top:78px;left:50%;transform:translateX(-50%);background:#173f40;color:#fff;max-width:88%;padding:10px 16px;font-size:.9rem;border-radius:10px;pointer-events:none;z-index:5}
+dialog{width:min(440px,calc(100% - 28px));max-height:85dvh;overflow:auto;color:var(--ink);padding:24px;border:0;border-radius:18px;box-shadow:0 24px 60px #13332e33}dialog::backdrop{background:#0d2b3555}dialog .heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}dialog p{font-size:.955rem;margin:12px 0}dialog p.small{font-size:.84rem;color:var(--sub);margin-bottom:0}dialog .links{display:flex;gap:14px;font-size:.93rem;flex-wrap:wrap;border-bottom:1px solid var(--border);padding:4px 0 17px}.primary{background:var(--accent);color:white;padding:9px 14px;font-size:.9rem}.primary:hover{background:#074b41}
+@media(min-width:761px) and (max-height:700px){#sideTop{padding-top:13px}.search{margin:13px 0 4px;height:40px}.filters{padding-top:10px}#grades{gap:5px;margin-top:8px}#grades button{height:31px}.count{padding:8px 20px;min-height:40px}.row{min-height:58px}}
+@media(max-width:760px){
+:root{--peek:calc(127px + var(--safe))}.desktop,#sideTop .brand,#toggleSide,#legend,.fold #toggleSide,#topbar .report,#tip{display:none!important}
+body{display:block}.mobile{display:flex}#map{width:100%}.phonebar{display:flex;position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;padding:10px 11px;gap:10px;align-items:center}.phonebar h1{font-size:1.28rem;letter-spacing:-.6px}.phonebar .logo{width:38px;height:38px;border-radius:10px;padding:4px}.phonebar small{font-size:.75rem;margin-top:2px;white-space:nowrap}.phonebar .report{margin-left:auto;padding:0 11px;height:36px;font-size:.83rem;border-radius:9px;gap:6px}.phonebar .report svg{width:17px}
+aside,.fold aside{display:flex;position:absolute;left:0;bottom:0;width:100%;height:var(--peek);max-height:calc(100% - 86px);border-radius:19px 19px 0 0;box-shadow:0 -4px 26px #12353520;overflow:hidden;padding-bottom:var(--safe)}body.open aside{height:min(76dvh,750px)}body.open:before{content:'';position:absolute;inset:0;background:#12363930;z-index:3;pointer-events:none}
+#sideTop{padding:0 15px}#grab{display:flex;width:100%;height:26px;touch-action:none}#grab:after{content:'';width:43px;border-radius:3px;height:5px;background:#b6c8cc}.search{margin:0 0 7px;height:45px}.tabs button{height:47px;font-size:.95rem}.tabs{border:0}.open .tabs{border-bottom:1px solid var(--border)}
+body:not(.open) .filters,body:not(.open) #list,body:not(.open) .count{display:none}.filters{padding:12px 15px 0}.count{min-height:37px;padding:8px 16px}
+#topbar{right:12px;top:calc(70px + max(12px, env(safe-area-inset-top)))}#layersBtn{width:42px;height:42px;padding:0;justify-content:center}#layerBox{right:12px;top:calc(117px + max(12px, env(safe-area-inset-top)))}#nav{right:12px;bottom:calc(var(--peek) + 33px);gap:8px}#nav button{height:40px;width:40px}#compass{display:none}.credit{bottom:var(--peek);font-size:.75rem;padding:4px 9px}.credit .extended{display:none}#detail{width:calc(100% - 80px);left:12px;bottom:calc(var(--peek) + 31px);transform:none;padding:14px 9px 14px 14px;gap:2px}#detail .icon{height:29px;width:29px}#detail h2{font-size:1.1rem}.meta{font-size:.83rem;gap:4px}#toast{top:96px;width:max-content}
+}
+@media(max-width:760px) and (max-height:570px){:root{--peek:80px}.phonebar{width:max-content;max-width:85%;padding:6px 10px}.phonebar small{display:none}#topbar{top:12px}#layerBox{top:60px}#nav{bottom:calc(var(--peek) + 15px)}#detail{bottom:calc(var(--peek) + 8px)}body.open aside{height:90dvh;max-height:96dvh;overflow:auto}body.open #list{overflow:visible}body.open #sideTop{position:sticky;top:0;background:white;z-index:6}.filters{display:grid;grid-template-columns:1fr 1.5fr;gap:10px}#grades{margin:0}}
+@media(max-width:359px){.phonebar .report svg{display:none}.phonebar .report{padding:0 8px}.tabs button{font-size:.85rem}#grades button{font-size:.8rem}.phonebar small{font-size:.72rem}}
+#availability{display:grid;grid-template-columns:auto 1fr 1fr;align-items:center;gap:4px;margin:0;background:#eff4f3;padding:4px;border-radius:11px}
+#availability button{font-size:.8625rem;line-height:1;white-space:nowrap;gap:5px;font-weight:620;color:#334d55;height:34px;border-radius:8px;min-width:0}
+#availability button:first-child{padding:0 12px}
+#availability b{font-size:.77rem;font-weight:700;min-width:1.2rem;line-height:1.25rem;padding:0 4px;background:#dbe9e5;color:#165e52;border-radius:6px;font-variant-numeric:tabular-nums}
+#availability button[aria-pressed=true]{color:white;background:#106456;box-shadow:0 1px 3px #16393720}
+#availability button[aria-pressed=true] b{background:#ffffff28;color:#fff}
+#reportStamp{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 2px;height:30px}
+#reportStamp button,#showParts{min-height:26px;font-size:.78rem;font-weight:650;color:var(--accent)}
+#reportStamp #asof{color:#50666b;font-weight:500;text-align:left;line-height:1.1}
+#reportStamp #asof.old,#showParts{color:#985415}
+#showParts{margin:5px 20px 0;align-self:flex-start;font-weight:640;gap:5px;min-height:25px;text-decoration:underline;text-underline-offset:3px}
+#selStatus{margin-top:6px;text-align:left;line-height:1.35;font-size:.8rem;border-radius:4px;display:block;color:var(--sub);font-weight:500}
+.state{display:inline-block;font-size:.76rem;font-weight:650;color:#57676f}
+.name small{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;row-gap:2px}
+.state.open{color:#087043}.state.partial,.state.note,.state.hold{color:#9a5614}
+#statusDialog{width:min(470px,calc(100% - 24px));overscroll-behavior:contain}
+#statusDialog #readAt{color:var(--accent);font-size:.93rem}
+#statusDialog p{font-size:.9rem;line-height:1.48;margin:9px 0}
+#notesHead{margin:16px 0 9px}#partialNotes,#selectedNote{white-space:pre-line;font-size:.875rem;line-height:1.47;color:#394f56}
+#selectedNote{margin:10px 0;padding:10px 12px;border-left:3px solid #cf8238;background:#fff6e7}
+#loadReport{width:100%;min-height:42px;margin-top:16px}
+#statusDialog #reportMessage{color:#79501d;font-size:.85rem}
+#importInfo summary{cursor:pointer;font-weight:650;color:var(--accent);padding:6px 0;font-size:.9rem}
+#reportFile{max-width:100%;font-size:.875rem}#reportFile::file-selector-button{border:1px solid var(--border);background:var(--ground);padding:9px 12px;border-radius:8px;font-weight:650;cursor:pointer}
+@media(min-width:761px){#sideTop{padding-top:17px}.search{margin:15px 0 12px}.filters{padding-top:12px}}
+@media(min-width:761px) and (max-height:620px){aside{overflow:auto}#list{overflow:visible}.brand small{display:none}.search{margin:9px 0}}
+@media(max-width:760px) and (min-height:571px){:root{--peek:calc(199px + var(--safe))}body.open aside{height:min(84dvh,820px)}.open .filters{padding-top:9px}.open #grades{gap:5px;margin-top:7px}.open .count{padding:6px 16px}.open #list{padding-bottom:15px}}
+@media(max-width:760px) and (max-height:690px){body.open aside{height:calc(100% - 85px)}body.open #sideTop{position:sticky;top:0;background:#fff;z-index:1}body.open aside{overflow:auto}body.open #list{overflow:visible}#detail{padding:10px}}
+@media(max-width:360px){#availability button{font-size:.81rem;gap:3px}#availability button:first-child{padding:0 9px}#reportStamp button{font-size:.73rem}}
+@media(max-width:760px) and (max-height:570px){body:not(.open) #availability,body:not(.open) #reportStamp{display:none}body.open aside{height:96dvh}body.open #sideTop{position:static}#availability{margin:0}body.open #grab{height:18px}}
+
+#routesBtn{min-height:43px;align-items:center;padding:0 15px;color:#133b3a;font-size:.92rem}
+#phoneHeader button.report{flex-shrink:0}
+#tripDialog{width:min(510px,calc(100% - 24px));padding:20px;overscroll-behavior:contain}
+#tripDialog #tripHelp,#tripDialog .links{font-size:.875rem;line-height:1.43}
+#tripDialog .links{margin-top:14px;padding-bottom:0;border:0}
+#tripList{display:grid;gap:8px}.routeRow{display:grid;grid-template-columns:20px 1fr 14px;column-gap:10px;text-align:left;border:1px solid #cee0df;background:#f7fbfa;padding:12px;line-height:1.35;border-radius:12px}
+.routeRow:hover{border-color:#116657}.routeRow small{display:block;font-weight:500;margin-top:4px}.routeRow strong{font-size:.98rem}.routeRow b{color:var(--accent);font-size:1.4rem}
+#tripStamp,#tripTag{font-size:.8rem;font-weight:670;color:var(--accent)}
+#tripStamp.old,#tripTag.old{color:#975118}#gaps{margin:17px auto 5px;font-size:.89rem}#gaps summary{font-weight:650;cursor:pointer}#gapList{white-space:pre-line;font-size:.85rem;margin-top:10px;color:var(--sub)}
+#tripCard{position:absolute;bottom:40px;width:min(460px,calc(100% - 120px));left:20px;line-height:1.35;padding:16px;border-radius:17px}
+#exitTrip{position:absolute;right:7px;top:7px}#tripName{padding:3px 28px 6px 0;font-size:1.12rem}#tripSteps{font-size:.92rem;font-weight:600;line-height:1.4}#tripGaps{display:block;margin-top:6px;font-size:.8rem}
+#takeTrip{display:block;font-size:.87rem;color:var(--accent);margin-top:8px}#tripCard #tripTag{padding-right:22px;display:block}body.riding #detail,body.riding #legend{display:none!important}
+@media(max-width:760px){
+ #routesBtn{display:none}#tripCard{bottom:calc(var(--peek) + 28px);left:12px;width:calc(100% - 78px);padding:12px;max-height:min(196px,37dvh);overflow:auto}#tripSteps{font-size:.86rem}#tripName{font-size:1rem}#tripCard #tripTag{font-size:.74rem}
+ .phonebar .report{gap:5px;padding:0 9px}#tripGaps{font-size:.74rem}#tripDialog{padding:16px}
+ body:not(.open) #showParts{display:none}
+}
+@media(max-width:373px){.phonebar small{display:none}.phonebar{gap:6px}.phonebar .logo{width:30px;height:30px}.phonebar h1{font-size:1.12rem}}
+@media(max-width:760px) and (max-height:570px){#tripCard{max-width:51%;bottom:calc(var(--peek) + 7px);max-height:42dvh}#phoneHeader{right:auto}}
+
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs><g id="i-logo"><path fill="#fff" stroke="none" d="M2 18 10 4l4.4 7.6L17 7l6 11h-3.5L17 13l-2.8 5-4.3-8L5.5 18Z"/><path fill="#8cddaf" stroke="none" d="m7.5 18 2.4-4.6 2.4 4.6Z"/></g><g id="i-info"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4m0-4h.01"/></g><g id="i-search"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></g><g id="i-x"><path d="m6 6 12 12M18 6 6 18"/></g><g id="i-mountain"><path d="m2 19 8-15 4 8 3-5 6 12ZM7.5 9h5M15 19l-2-4"/></g><g id="i-lift"><path d="M2 8 22 3M12 6v5a3 3 0 0 1-3 3H7m0-3v5a3 3 0 0 0 3 3h7v-3h-7V14M5 22l16-1"/></g><g id="i-bookmark"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4.5L6 21Z"/></g><g id="i-down"><path d="m6 9 6 6 6-6"/></g><g id="i-area"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></g><g id="i-sort"><path d="M4 6h16M4 12h11M4 18h6"/></g><g id="i-panel"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M10 4v16"/></g><g id="i-layers"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></g><g id="i-report"><path d="M7 16H6a4 4 0 0 1-.4-8A6.5 6.5 0 0 1 18 9a3.5 3.5 0 1 1 .1 7H17M8 20h.01m4-4h.01m4 4h.01" stroke-width="2.1"/></g><g id="i-plus"><path d="M12 5v14M5 12h14"/></g><g id="i-minus"><path d="M5 12h14"/></g><g id="i-fit"><path d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4m0 6v4a1 1 0 0 1-1 1h-4m-6 0H5a1 1 0 0 1-1-1v-4"/></g><g id="i-gondola"><path d="M2 7 22 2M12 5v4M6 15h12M12 9v6"/><rect x="4" y="9" width="16" height="12" rx="4"/></g></defs></svg>
+<aside id="side" aria-label="Trail and lift directory">
+<div id="sideTop">
+ <div class="brand"><svg aria-hidden="true" class="logo" viewBox="0 0 24 24"><use href="#i-logo"/></svg><div><h1>Killington</h1><small>Winter trail map · Vermont</small></div><button class="icon info" id="info" aria-label="About this map" title="About this map"><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-info"/></svg></button></div>
+ <button id="grab" aria-label="Expand directory" aria-expanded="false"></button>
+ <div class="search"><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-search"/></svg><input type="search" id="q" aria-label="Search trails and lifts" placeholder="Search trails and lifts" autocomplete="off" spellcheck="false" enterkeyhint="search"><button id="clearQ" aria-label="Clear search" hidden><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
+ <div id="availability" role="group" aria-label="Show open trails, open lifts, or both">
+<button id="allStatus" aria-pressed="true" title="Show all statuses">All</button>
+<button id="openTrails" aria-pressed="false" title="Show open trails and confirmed open sections">Open trails <b id="opT"></b></button>
+<button id="openLifts" aria-pressed="false" title="Show open lifts">Open lifts <b id="opL"></b></button>
+</div>
+<div id="reportStamp"><button id="asof" aria-haspopup="dialog"></button><button id="updateText" aria-haspopup="dialog">Update</button></div>
+<div class="tabs" aria-label="Browse map">
+ <button data-tab="0" aria-pressed="true"><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-mountain"/></svg>Trails</button><button data-tab="1" aria-pressed="false"><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-lift"/></svg>Lifts</button><button data-tab="2" aria-pressed="false"><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-bookmark"/></svg>Saved</button>
+ </div>
+</div>
+<div class="filters">
+<label class="select"><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-area"/></svg><select id="area" aria-label="Mountain area"><option value="">All mountain areas</option></select><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-down"/></svg></label>
+<div id="grades" aria-label="Filter trails by difficulty"><button aria-pressed="false" data-grade="0"><span aria-hidden="true" class="grade g0"><i></i></span>Easy</button><button aria-pressed="false" data-grade="1"><span aria-hidden="true" class="grade g1"><i></i></span>Intermediate</button><button aria-pressed="false" data-grade="2"><span aria-hidden="true" class="grade g2"><i></i></span>Advanced</button><button aria-pressed="false" data-grade="3"><span aria-hidden="true" class="grade g3"><i></i><i></i></span>Expert</button></div>
+</div>
+<button id="showParts" hidden></button><div class="count"><span id="total" aria-live="polite"></span><button id="clearAll" hidden>Clear</button><button id="sort" title="Change sort order"><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-sort"/></svg><span id="sortLabel">A–Z</span></button></div>
+<div id="list" aria-label="Results"></div>
+</aside>
+<main id="map" aria-label="Interactive winter map">
+<canvas id="atlas" tabindex="0" aria-label="Killington ski map. Use arrow keys to pan, plus or minus to zoom, and Home to fit. Browse the searchable directory to select trails and lifts.">Search the directory for trails and lifts.</canvas>
+<div id="phoneHeader" class="phonebar brand floating"><svg aria-hidden="true" class="logo" viewBox="0 0 24 24"><use href="#i-logo"/></svg><div><h1>Killington</h1><small>Winter trail map · Vermont</small></div><button id="routesPhone" class="report" aria-haspopup="dialog">Lift routes</button></div>
+<button class="floating" id="toggleSide" aria-label="Toggle directory" title="Toggle directory"><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-panel"/></svg></button>
+<div id="topbar"><button id="routesBtn" class="floating" aria-haspopup="dialog">Lift routes</button><a class="floating report" target="_blank" rel="noopener" href="https://killington.com/lifts-and-trails-status"><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-report"/></svg>Lift & trail status</a><button class="floating" id="layersBtn" aria-label="Map layers" aria-expanded="false" aria-controls="layerBox"><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-layers"/></svg><span class="desktop">Layers</span></button></div>
+<div id="layerBox" class="floating" hidden><label>Lift lines<input id="lines" type="checkbox" checked></label><label>Trail & lift names<input id="labels" type="checkbox" checked></label><label>Peaks & lodges<input id="places" type="checkbox" checked></label><label>Forest shading<input id="relief" type="checkbox" checked></label><button class="mobile" id="aboutPhone"><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-info"/></svg>Map info</button></div>
+<div id="nav">
+<div id="compass" class="floating" aria-label="North points toward the lower right" title="Mountain view · North is toward the lower right">
+<svg class="north" viewBox="0 0 44 44" aria-hidden="true"><g transform="translate(20 21) rotate(113)" stroke="none"><path d="M0-13 5 0 0-2 -5 0Z" fill="#cb442f"/><path d="M0 12 5 0 0 2 -5 0Z" fill="#355058"/></g><text x="32" y="32" text-anchor="middle" fill="#173d3d" stroke="none" font-size="11" font-weight="800">N</text></svg></div>
+<div class="zoom floating"><button class="" id="plus" aria-label="Zoom in" title="Zoom in"><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-plus"/></svg></button><button class="" id="minus" aria-label="Zoom out" title="Zoom out"><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-minus"/></svg></button></div>
+<button class="floating" id="fit" aria-label="Show the entire mountain" title="Show the entire mountain"><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-fit"/></svg></button>
+</div>
+<div id="legend" class="floating"><span><span aria-hidden="true" class="grade g0"><i></i></span>Easy</span><span><span aria-hidden="true" class="grade g1"><i></i></span>Intermediate</span><span><span aria-hidden="true" class="grade g2"><i></i></span>Advanced</span><span><span aria-hidden="true" class="grade g3"><i></i><i></i></span>Expert</span><span><b class="keyLine"></b>Lifts</span></div>
+<div id="detail" class="floating" hidden aria-live="polite"><div class="detailText"><h2 id="selName"></h2><div class="meta" id="selMeta"></div><button id="selStatus" aria-haspopup="dialog"></button><button id="selArea" class="line"><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-area"/></svg><span></span></button><button id="takeTrip" hidden aria-haspopup="dialog"></button></div><button class="save icon" id="selSave" aria-label="Save to favorites" title="Save to favorites"><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-bookmark"/></svg></button><button class="icon" id="closeDetail" aria-label="Close selection" title="Close selection"><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
+<section id="tripCard" hidden class="floating" aria-live="polite"><button class="icon" id="exitTrip" aria-label="Close route"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg></button><small id="tripTag"></small><h2 id="tripName"></h2><p id="tripSteps"></p><small id="tripGaps"></small></section>
+<div id="tip" class="floating" hidden></div><div id="toast" hidden role="status"></div>
+<div class="credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><span class="extended"> · <a href="https://www.newenglandskidata.com/api" target="_blank" rel="noopener">New England Ski Data</a></span> <button id="credit">Map info</button></div>
+</main>
+<dialog id="tripDialog" aria-labelledby="tripTitle">
+<div class="heading"><h2 id="tripTitle">Lift routes</h2><button id="closeTrips" class="icon" aria-label="Close routes"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
+<div id="tripStamp"></div><p id="tripHelp"></p>
+<div id="tripList"></div>
+<details id="gaps"><summary id="gapsTitle"></summary><div id="gapList"></div></details>
+<p class="small">The lines end near the terminals. Follow marked exits, signs and patrol instructions. A route can close between report checks.</p>
+<div class="links"><a href="https://killington.com/lifts-and-trails-status" target="_blank" rel="noopener">Resort status ↗</a><a href="https://map.killington.com/conditions/" target="_blank" rel="noopener">Section report ↗</a></div>
+</dialog>
+<dialog id="statusDialog" aria-labelledby="statusTitle">
+<div class="heading"><h2 id="statusTitle">Lift &amp; trail report</h2><button class="icon" id="closeStatus" aria-label="Close report"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
+<strong id="readAt"></strong>
+<div id="selectedNote" hidden></div>
+<p id="readHow"></p>
+<p>Open trails includes confirmed portions of partially open trails. Select a trail status for details. Lift routes checks the lift and each required trail section. Follow signs and patrol instructions on the mountain.</p>
+<div class="links"><a href="https://killington.com/lifts-and-trails-status?filter=trail-status%3A%3Aopen#dorDashboardFilters" target="_blank" rel="noopener">Official open trails</a><a href="https://killington.com/lifts-and-trails-status?filter=lift-status%3A%3Aopen#dorDashboardFilters" target="_blank" rel="noopener">Official open lifts</a><a href="https://map.killington.com/conditions/" target="_blank" rel="noopener">Section report ↗</a></div>
+<h3 id="notesHead">Open sections and restrictions</h3>
+<div id="partialNotes"></div>
+<button class="primary" id="loadReport">Refresh from Killington</button>
+<p id="reportMessage" role="status"></p>
+<details id="importInfo"><summary>Import the official report</summary>
+<p>Open <a href="https://killington.com/lifts-and-trails-status" target="_blank" rel="noopener">Killington’s full report</a> without filters. Select all and copy the page. Return here and paste with this dialog open.</p>
+<p>If your browser omits the status icons, save the report as an HTML page and choose the file below.</p>
+<input id="reportFile" aria-label="Upload saved Killington report locally" type="file" accept=".htm,.html,text/html">
+<p class="small">The map reads the report on your device. The timestamp shows when you imported it.</p>
+</details>
+</dialog>
+<dialog id="about" aria-labelledby="aboutTitle">
+<div class="heading"><h2 id="aboutTitle">About the map</h2><button class="icon" id="done" aria-label="Close map information" title="Close map information"><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
+<p>Drag or pinch to explore. Select a trail or lift to highlight its route. Tap a peak to browse its area. The bookmark keeps your picks in this browser when local storage is available.</p>
+<p><strong>For planning only.</strong> Use Open trails and Open lifts together or individually. The date shows when the status was captured. Check the official report before skiing. Follow posted signs and closures on the mountain.</p>
+<p>Colors show mapped difficulty. Dashed black lines mark expert terrain. On trails with multiple ratings, you’ll see each section’s color on the map. The directory and selection use the hardest mapped section. Lengths sum the mapped segments and may include branches.</p>
+<div class="links"><a href="https://killington.com/lifts-and-trails-status" target="_blank" rel="noopener">Lift & trail status</a><a href="https://killington.com/winter-trail-map" target="_blank" rel="noopener">Official trail map</a></div>
+<p class="small">Independent map · December 2026. The directory groups some sections by name and omits unverified routes. Ratings and names may differ from resort signage. This illustrated mountain view compresses distances and uses decorative terrain shading.</p>
+<p class="small">Trail and lift geometry © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> via <a href="https://www.newenglandskidata.com/api" target="_blank" rel="noopener">New England Ski Data</a>. Adapted map data is available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License</a>. <a id="geo" download="Killington-routes.geojson">Download GeoJSON</a>.</p>
+</dialog>
+<script>
+'use strict';
+const data=[{"n":"Alpine Training Venue","a":"Ramshead","g":1,"m":582,"p":[[2616,-1974,2634,-1949,2637,-1921,2637,-1887,2633,-1852,2629,-1809,2634,-1777,2645,-1727,2664,-1685,2687,-1637,2707,-1614,2721,-1586,2737,-1544,2746,-1501,2749,-1451,2747,-1420,2745,-1409,2741,-1387,2732,-1353,2725,-1312]]},{"n":"Anarchy","a":"Killington Peak","g":3,"m":531,"p":[[731,-763,742,-778,763,-804,790,-836,820,-868,859,-900,904,-936,951,-971,999,-992,1050,-1011,1091,-1022,1132,-1031,1155,-1035]]},{"n":"Bear Claw","a":"Bear Mountain","g":1,"m":822,"p":[[197,567,209,546,230,533,257,528,284,533,331,557,369,594,395,632,420,655,443,675,458,687,491,716,528,743,538,750,558,763,573,775,573,788,567,812,559,836,554,868,554,904,554,933,561,952,578,980,598,1004,612,1013,632,1014],[319,442,314,472,306,485,291,496,285,507,284,521,284,533]]},{"n":"Bear Cub","a":"Bear Mountain","g":0,"m":3001,"p":[[418,221,405,219,391,220,375,213,360,212,346,221,326,238,309,249,289,250,271,237,250,215,240,197,235,189,227,157,226,127,227,86,223,53,214,27,200,1,183,-23,169,-36,160,-35,153,-28,141,-8,135,16,124,51,116,76,108,107,102,118,98,123,91,119,90,102,87,75,78,52,68,42,59,33,49,15,45,-3,37,-22,26,-38,16,-44,10,-41,4,-32,-1,-10,-7,23,-13,61,-17,97,-25,134,-38,167,-49,204,-55,235,-66,254,-83,282,-97,301,-110,325,-123,355,-138,383,-153,398,-177,416,-202,433,-230,458,-251,481,-272,512,-292,551,-313,598,-329,637,-347,682,-357,724,-372,768,-393,816,-414,858,-433,888,-447,919,-457,954,-469,978,-484,993,-506,1019,-529,1047,-537,1064,-537,1087,-525,1110,-502,1130,-485,1149,-461,1167,-438,1183,-428,1198,-421,1226,-416,1255,-409,1281,-403,1311,-394,1327,-382,1345,-372,1361,-362,1362,-350,1351,-339,1331,-329,1325,-321,1332,-317,1354,-310,1378,-301,1402,-292,1412,-279,1413,-268,1399,-265,1378,-261,1364,-254,1371,-247,1389,-240,1413,-236,1423,-233,1429,-222,1433,-206,1427,-194,1428,-179,1446,-160,1471,-131,1487,-97,1495,-68,1506,-62,1508,-36,1520,-30,1523,-9,1540,9,1558,27,1565,53,1568,86,1565,122,1563,152,1574,178,1591,215,1606]]},{"n":"Bear Mountain Quad","a":"Bear Mountain","g":4,"m":771,"t":"Chairlift","p":[[229,1571,206,613]]},{"n":"Bear Trax","a":"Killington Peak","g":1,"m":2052,"grades":[0,0,1],"p":[[418,221,412,249,402,275,387,297,379,303,369,312,359,322,350,331,339,346,331,357,326,375,324,384,322,404,321,414,319,442],[506,-1695,512,-1674,516,-1654,515,-1632,509,-1621,497,-1619,482,-1621,466,-1626,453,-1636,446,-1640,441,-1632,440,-1617,443,-1597,452,-1571,464,-1539,481,-1504,497,-1474,511,-1450,520,-1435,527,-1421,528,-1416,531,-1392,534,-1350,537,-1308,535,-1256,537,-1225,539,-1207,541,-1192,549,-1150,559,-1111,571,-1073,578,-1039,581,-1027,585,-1011,586,-996,585,-983,575,-953,564,-916,551,-879,541,-852,538,-835,540,-808,546,-766,549,-728,548,-692,545,-650,544,-617,547,-584,556,-527,561,-513,564,-487,564,-468,558,-450,543,-433,540,-430,527,-418,509,-400,500,-388,494,-369,492,-345,488,-322,482,-291,480,-274,478,-265,477,-242,479,-230,480,-218,484,-185,486,-152,487,-125,484,-87,477,-58,475,-31,472,5,468,33,467,45,465,58,464,77,458,104,446,131,436,154,431,166,423,191,418,221],[409,-1730,421,-1713,431,-1689,437,-1653,441,-1632]]},{"n":"Bear View","a":"Sunrise","g":0,"m":228,"p":[[-478,1570,-473,1541,-470,1513,-465,1479,-460,1451,-449,1428,-438,1401,-432,1375,-425,1353,-413,1328,-403,1311]]},{"n":"Bearly","a":"Bear Mountain","g":0,"m":1033,"p":[[932,1886,916,1913,899,1945,885,1981,864,2012,838,2048,812,2074,780,2095,745,2111,713,2112,682,2112,648,2111,619,2104,589,2088,562,2066,540,2038,520,1996,499,1952,474,1908,457,1877,435,1845,430,1832,424,1814,419,1771,408,1738,393,1712,373,1682,359,1666,353,1660,327,1644,288,1632,241,1623]]},{"n":"Big Dipper","a":"Canyon","g":3,"m":564,"p":[[801,-1808,813,-1799,833,-1781,879,-1742,923,-1701,967,-1657,1012,-1605,1053,-1549,1090,-1498,1118,-1462,1167,-1372,1179,-1349]]},{"n":"Bittersweet","a":"Skye Peak","g":2,"m":1166,"grades":[1,2],"p":[[995,104,1007,118,1034,137,1055,156,1074,186,1090,214,1108,238,1130,245,1156,244,1174,228,1194,205,1214,180,1234,160,1240,153,1247,144,1252,138,1275,119,1299,116,1320,123,1340,146,1378,184,1395,199,1408,211,1424,225,1444,231,1462,229,1488,221,1512,209,1542,183,1567,153,1588,123,1607,89,1623,61,1634,33,1643,4,1650,-34,1657,-71,1662,-107],[1240,153,1263,171,1299,186,1335,195,1384,200]]},{"n":"Blue Heaven","a":"Killington Peak","g":1,"m":457,"p":[[403,-1869,396,-1839,397,-1816,401,-1793,398,-1777,401,-1752,409,-1730,410,-1711,407,-1685,403,-1657,402,-1633,404,-1607,410,-1580,416,-1546,429,-1512,440,-1473,452,-1436,464,-1393,470,-1364,483,-1329]]},{"n":"Breakaway","a":"South Ridge","g":2,"m":542,"p":[[465,-892,446,-868,430,-851,421,-835,416,-806,407,-768,399,-722,387,-664,376,-636,362,-611,349,-583,338,-550,327,-530,308,-513,283,-492,261,-470,244,-455,220,-440,198,-424,184,-412,169,-400]]},{"n":"Bunny Buster - Lower","a":"Snowdon","g":1,"m":486,"p":[[1892,-999,1890,-969,1885,-947,1869,-910,1864,-889,1856,-853,1852,-819,1848,-785,1841,-745,1834,-710,1825,-678,1815,-633,1803,-586,1796,-552,1791,-524,1796,-511,1807,-467,1814,-425]]},{"n":"Bunny Buster - Upper","a":"Snowdon","g":1,"m":632,"p":[[1623,-1962,1636,-1869,1640,-1822,1650,-1771,1662,-1709,1675,-1634,1691,-1556,1713,-1441,1726,-1367,1749,-1308,1768,-1281,1775,-1246,1777,-1214]]},{"n":"Canyon Quad","a":"Canyon","g":4,"m":1036,"t":"Chairlift","p":[[1367,-1142,633,-1935]]},{"n":"Caper","a":"Ramshead","g":0,"m":1417,"p":[[2066,-1393,2063,-1356,2057,-1320,2044,-1216,2041,-1155,2046,-1070,2051,-1000,2051,-963],[2051,-963,2065,-923,2085,-884,2113,-829,2137,-784,2144,-758,2140,-723,2129,-676,2116,-650,2113,-614,2120,-571,2123,-535,2118,-498,2103,-468,2082,-442],[2458,-1807,2429,-1790,2401,-1766,2383,-1748,2371,-1724,2366,-1697,2360,-1675,2348,-1646,2323,-1620,2301,-1605,2286,-1593,2265,-1576,2264,-1575,2250,-1567,2232,-1565,2215,-1565,2188,-1565,2157,-1561,2140,-1550,2119,-1531,2099,-1502,2093,-1484,2080,-1447,2066,-1393]]},{"n":"Carpenter's Run","a":"Skye Peak","g":0,"m":964,"p":[[1515,1273,1504,1314,1496,1343,1491,1361,1484,1374,1479,1391,1474,1404,1465,1426,1457,1454,1456,1479,1456,1508,1449,1532,1424,1569,1403,1605,1393,1631,1388,1665,1387,1698,1387,1734,1379,1770,1369,1823,1361,1870,1359,1876,1350,1906,1330,1950,1319,1987,1297,2033,1289,2058,1275,2084,1268,2093,1256,2109,1236,2134,1218,2158,1198,2185,1184,2209,1173,2232,1159,2242,1142,2253,1128,2267,1114,2285]]},{"n":"Cascade","a":"Killington Peak","g":3,"m":866,"p":[[611,-1683,624,-1664,648,-1632,681,-1599,688,-1591,733,-1544,774,-1496,809,-1453,850,-1411,892,-1361,931,-1311,969,-1271,980,-1257,1010,-1250,1052,-1240,1090,-1228,1130,-1217,1162,-1221,1183,-1246,1201,-1277,1213,-1302,1224,-1326,1236,-1337]]},{"n":"Cascade - Headwall","a":"Killington Peak","g":3,"m":231,"p":[[457,-1865,466,-1847,481,-1830,487,-1825,501,-1816,516,-1809,526,-1805,534,-1797,555,-1773,578,-1725,586,-1716,603,-1695,611,-1683]]},{"n":"Cascade Runout","a":"Canyon","g":2,"m":1009,"p":[[1372,-1013,1386,-973,1394,-947,1399,-930,1420,-884,1444,-848,1473,-816,1494,-778,1507,-736,1521,-709,1528,-695,1544,-663,1551,-649,1570,-581,1587,-526,1606,-491,1636,-462,1665,-447,1698,-433,1706,-429,1713,-427,1742,-414,1755,-404,1776,-388],[1213,-1302,1226,-1268,1242,-1201,1257,-1174,1295,-1132,1313,-1098,1330,-1068,1355,-1043,1372,-1013]]},{"n":"Catwalk - Lower","a":"Killington Peak","g":1,"m":175,"p":[[625,-1802,633,-1793,647,-1777,667,-1766,683,-1755,702,-1743,717,-1741,727,-1747,743,-1757,768,-1758]]},{"n":"Catwalk - Upper","a":"Killington Peak","g":2,"m":194,"p":[[496,-1924,509,-1929,516,-1933,522,-1931,525,-1925,529,-1914,536,-1905,548,-1904,561,-1898,570,-1888,579,-1872,584,-1861,595,-1852,608,-1843,616,-1830,625,-1802]]},{"n":"Centerpiece","a":"Bear Mountain","g":3,"m":431,"p":[[112,844,105,932,100,1018,91,1114,80,1235,74,1317,67,1375]]},{"n":"Chop Chop","a":"Snowdon","g":2,"m":314,"p":[[1578,-1173,1543,-1094,1521,-1022,1519,-980,1512,-940,1494,-876,1473,-816]]},{"n":"Chunnel","a":"Skye Peak","g":1,"m":123,"p":[[984,441,996,440,1016,446,1023,449,1042,456,1074,463,1090,475]]},{"n":"Chute","a":"Snowdon","g":1,"m":1377,"p":[[1657,-1997,1671,-1985,1681,-1961,1683,-1934,1682,-1911,1680,-1872,1678,-1833,1680,-1809,1688,-1793,1703,-1775,1714,-1734,1728,-1671,1747,-1598,1765,-1532,1767,-1524,1783,-1459,1795,-1391,1768,-1281,1775,-1246,1777,-1214,1805,-1222,1824,-1222,1840,-1206,1871,-1096,1887,-1023,1892,-999,1907,-935,1921,-884,1932,-842,1963,-739,1989,-643,2022,-569,2045,-515,2052,-486]]},{"n":"Conclusion","a":"Snowdon","g":2,"m":409,"p":[[1685,-1286,1688,-1225,1686,-1154,1693,-1090,1711,-1027,1714,-1015,1719,-996],[1731,-1230,1734,-1181,1737,-1121,1727,-1078,1711,-1027]]},{"n":"Conclusion - Lower","a":"Snowdon","g":3,"m":388,"p":[[1719,-996,1726,-955,1735,-897,1743,-835,1755,-758,1763,-684,1772,-602,1780,-568,1791,-524]]},{"n":"Cruise Control","a":"Skye Peak","g":1,"m":810,"p":[[1002,590,1010,619,1018,643,1034,661,1045,674,1045,686,1038,711,1035,739,1031,762,1019,781,1001,797,980,810,965,828,960,844,960,861,965,886,972,919,993,962,1024,1000,1052,1028,1076,1061,1102,1090,1147,1120,1184,1143,1220,1173,1241,1200,1267,1221,1296,1232,1328,1242]]},{"n":"Devil's Den","a":"Bear Mountain","g":3,"m":721,"p":[[80,731,36,740,3,762,-37,803,-80,860,-113,935,-133,1018,-150,1110,-159,1217,-163,1332,-160,1422,-160,1471]]},{"n":"Devil's Fiddle","a":"Bear Mountain","g":3,"m":826,"p":[[165,591,133,616,80,731,74,745,18,843,-28,946,-67,1067,-88,1204,-82,1388,-72,1472,-68,1506]]},{"n":"Double Dipper - Lower","a":"Canyon","g":3,"m":612,"p":[[771,-1762,797,-1734,840,-1691,883,-1643,916,-1597,954,-1554,993,-1516,1037,-1471,1071,-1429,1101,-1399,1111,-1390,1145,-1363,1179,-1349,1190,-1345,1219,-1341]]},{"n":"Double Dipper - Upper","a":"Canyon","g":1,"m":203,"p":[[627,-1917,652,-1893,657,-1889,693,-1848,728,-1807,771,-1762]]},{"n":"Downdraft","a":"Canyon","g":3,"m":769,"p":[[534,-1797,561,-1805,589,-1802,616,-1789,646,-1767,669,-1722,676,-1694,679,-1676,693,-1662,722,-1640,753,-1616,774,-1583,791,-1551,823,-1513,853,-1475,884,-1444,920,-1419,953,-1392,982,-1377,1015,-1374,1059,-1380,1101,-1399]]},{"n":"Dream Maker","a":"Bear Mountain","g":1,"m":1172,"p":[[775,741,790,778,803,801,825,823,847,846,855,868,860,907,864,958,866,1009,871,1040,869,1074,860,1104,846,1130,823,1154,800,1179,780,1211,765,1252,745,1295,721,1329,694,1364,683,1376,674,1386,660,1393,643,1401,631,1413,615,1435,597,1462,575,1485,547,1504,515,1526,488,1544,452,1555,419,1562,384,1568,347,1573,331,1579,319,1584,283,1602,241,1623]]},{"n":"Dream Maker Headwall","a":"Bear Mountain","g":2,"m":309,"grades":[1,2],"p":[[814,59,829,84,836,108],[836,108,840,137,836,176,828,231,819,274,805,312,787,353,772,384,765,411]]},{"n":"East Fall - Lower","a":"Canyon","g":2,"m":367,"p":[[1167,-1790,1174,-1746,1176,-1708,1177,-1695,1180,-1641,1187,-1584,1192,-1533,1198,-1484,1213,-1420,1215,-1384,1219,-1341]]},{"n":"East Fall - Upper","a":"North Ridge","g":1,"m":373,"p":[[841,-1851,867,-1835,892,-1817,925,-1802,961,-1793,996,-1791,1028,-1787,1069,-1776,1101,-1778,1167,-1790]]},{"n":"Easy Street","a":"Ramshead","g":0,"m":2112,"p":[[2564,-1997,2574,-1992,2578,-1990,2597,-1985,2615,-1979,2619,-1967,2618,-1963,2615,-1949,2605,-1935,2600,-1931,2581,-1916,2539,-1897,2534,-1894,2503,-1877,2499,-1871,2487,-1853,2467,-1824,2458,-1807,2450,-1789,2440,-1754,2440,-1730,2446,-1701,2463,-1665,2483,-1630,2489,-1601,2494,-1566,2499,-1534,2507,-1514,2523,-1499,2544,-1485,2586,-1473,2615,-1466,2621,-1463,2641,-1452,2668,-1428,2673,-1424,2698,-1391,2718,-1362,2725,-1334,2725,-1312,2718,-1288,2697,-1260,2674,-1231,2645,-1205,2628,-1187,2607,-1157,2582,-1116,2569,-1080,2561,-1023,2562,-966,2568,-893,2572,-848,2589,-821,2601,-803,2608,-773,2614,-739,2619,-699,2623,-643,2628,-600,2636,-561,2649,-529,2658,-509,2669,-487,2670,-466,2668,-438,2672,-397,2683,-351,2693,-309,2692,-281,2684,-252,2660,-208,2653,-190,2643,-167,2626,-120,2573,59]]},{"n":"Edgemont / Whiffletree","a":"Condo Trails","g":1,"m":1243,"p":[[1953,403,1963,458,1979,478,2011,506,2034,549,2068,594,2108,622,2120,650,2145,680,2176,691,2205,693,2219,718,2223,748,2222,802,2220,828,2213,848,2205,872,2197,931,2199,955,2210,981,2210,1012,2197,1062,2208,1105,2230,1173,2248,1195,2272,1217,2295,1249,2327,1302,2342,1322,2355,1319,2356,1286,2363,1219,2383,1202,2398,1177,2411,1168,2433,1150,2461,1135,2477,1120,2496,1107]]},{"n":"Escapade","a":"Killington Peak","g":3,"m":550,"p":[[531,-1504,546,-1508,561,-1507,573,-1499,585,-1488,610,-1466,644,-1444,679,-1431,711,-1410,748,-1387,789,-1362,826,-1346,856,-1328,875,-1309,894,-1283,915,-1263,926,-1261,937,-1259,980,-1257]]},{"n":"Escape","a":"South Ridge","g":1,"m":871,"p":[[339,-896,345,-867,349,-842,358,-813,364,-781,372,-751,382,-713,390,-683,394,-649,398,-623,405,-586,407,-575,410,-530,406,-505,406,-475,408,-445,416,-422,419,-394,429,-371,440,-354,452,-338,463,-316,474,-294,480,-274],[405,-586,392,-571,383,-550,375,-519,372,-486,372,-460,374,-445,383,-415,394,-395,404,-369,419,-344,432,-321,445,-296,458,-272,465,-259,479,-230]]},{"n":"Fall Line","a":"Condo Trails","g":1,"m":272,"p":[[2559,1681,2558,1661,2550,1640,2542,1625,2533,1612,2523,1602,2519,1589,2522,1570,2534,1557,2548,1547,2562,1550,2579,1552,2592,1548,2598,1538,2597,1523,2590,1513,2578,1505,2565,1505,2560,1501,2556,1487]]},{"n":"Field Goal","a":"Skye Peak","g":0,"m":1787,"p":[[1506,3958,1484,3967,1422,4006,1390,4023,1385,4026,1382,4031,1382,4037,1385,4040,1394,4042,1432,4042,1487,4038,1535,4027,1589,4024,1633,4027,1639,4032,1641,4036,1639,4042,1633,4047,1623,4051,1603,4063,1598,4068,1596,4074,1598,4081,1603,4084,1618,4084,1635,4082,1649,4080,1657,4079,1660,4082,1660,4086,1657,4090,1625,4107,1610,4115,1584,4117,1548,4126,1517,4154,1496,4166,1483,4175,1477,4179,1475,4183,1476,4187,1482,4189,1493,4187,1499,4187,1515,4187,1529,4183,1544,4177,1562,4172,1580,4169,1590,4169,1601,4171,1607,4174,1610,4178,1609,4184,1604,4188,1596,4192,1554,4216,1517,4238,1492,4252,1471,4288],[1332,3762,1348,3782,1376,3796,1420,3806,1453,3813,1481,3810,1530,3806,1565,3806,1599,3807,1630,3806,1664,3806,1674,3807,1680,3811,1680,3816,1676,3822,1641,3848,1626,3866,1616,3890,1601,3911,1585,3926,1556,3935,1533,3941,1506,3958]]},{"n":"FIS","a":"Killington Peak","g":1,"m":148,"p":[[530,-1691,540,-1675,549,-1661,563,-1650,584,-1642,599,-1642,617,-1647,631,-1658,646,-1669]]},{"n":"Flume","a":"Killington Peak","g":3,"m":1079,"p":[[980,-1257,1013,-1213,1060,-1153,1109,-1100,1155,-1035,1181,-993,1212,-951,1228,-933,1247,-911,1292,-859,1334,-804,1371,-757,1404,-712,1445,-666,1490,-613,1516,-577,1527,-545,1536,-509,1555,-468,1560,-455,1588,-398,1618,-351,1658,-316]]},{"n":"Frolic","a":"Snowdon","g":1,"m":1004,"p":[[1685,-1960,1700,-1948,1713,-1931,1724,-1930,1734,-1941,1738,-1967,1745,-1983,1758,-1986,1771,-1976,1784,-1971,1797,-1969,1805,-1953,1812,-1942,1820,-1940,1834,-1951,1851,-1976,1867,-1999,1892,-2019,1908,-2017,1932,-2007,1957,-1994,1975,-1986,1994,-1988,2019,-2010,2043,-2028,2069,-2042,2096,-2042,2122,-2034,2130,-2031,2163,-2014,2196,-1995,2221,-1974,2235,-1964,2253,-1953,2283,-1946,2317,-1944,2332,-1940,2349,-1935,2379,-1913,2393,-1901,2411,-1886,2438,-1851,2458,-1807]]},{"n":"Full House","a":"Snowdon","g":1,"m":285,"p":[[1573,-1847,1569,-1814,1565,-1789,1563,-1776,1563,-1734,1563,-1683,1563,-1636,1556,-1589,1545,-1541,1532,-1501]]},{"n":"Gateway","a":"Skye Peak","g":1,"m":469,"p":[[775,-316,759,-317,745,-314,731,-306,729,-304,721,-296,706,-275,687,-247,668,-224,649,-202,625,-169,606,-134,588,-98,579,-82,572,-69,554,-41,529,-12,506,18,485,39,465,58]]},{"n":"Great Bear - Lower","a":"Snowdon","g":2,"m":162,"p":[[1960,-1372,1972,-1361,1987,-1345,2010,-1307,2030,-1262,2037,-1211]]},{"n":"Great Bear - Upper","a":"Snowdon","g":1,"m":345,"p":[[1870,-1401,1876,-1359,1876,-1324,1873,-1291],[1767,-1524,1793,-1498,1821,-1468,1847,-1435,1870,-1401,1891,-1391,1924,-1390,1960,-1372]]},{"n":"Great Eastern","a":"Skye Peak","g":1,"m":5854,"grades":[0,0,1],"p":[[1157,3353,1161,3376,1167,3419,1171,3442,1178,3463,1186,3482,1191,3491,1209,3521,1235,3548,1265,3570,1288,3595,1301,3612,1309,3629,1315,3646,1319,3668,1322,3690,1323,3711,1322,3740,1322,3753,1311,3776,1307,3799,1314,3820,1354,3843,1368,3847,1387,3849,1409,3848,1430,3855,1440,3858,1455,3864,1470,3866,1478,3871,1480,3879,1481,3888,1480,3893,1477,3899,1473,3903,1455,3918,1430,3938,1407,3960,1384,3981,1365,3997,1354,4005,1342,4013,1331,4018,1322,4024,1314,4031,1305,4042,1296,4053,1285,4065,1273,4074,1256,4087,1241,4102,1231,4114,1224,4123,1220,4127,1198,4138,1180,4150,1167,4163,1153,4174,1132,4183,1107,4189,1084,4195,1076,4197,1069,4200,1063,4203,1062,4209,1062,4215,1064,4221,1069,4225,1079,4229,1103,4233,1126,4237,1149,4243,1171,4248,1196,4252,1226,4257,1247,4262,1268,4273,1295,4282,1313,4283,1324,4284,1360,4284,1400,4276,1424,4272,1449,4276,1459,4281,1471,4288],[784,-306,777,-276,773,-248,770,-230,763,-214,754,-196,751,-185,749,-173,748,-161,748,-154,748,-151,747,-148,746,-147,744,-147,743,-147,742,-148,741,-150,740,-153,738,-161,736,-182,735,-211,731,-233,727,-251,724,-256,721,-259,717,-260,714,-259,711,-257,710,-253,709,-246,709,-237,709,-222,709,-206,707,-183,704,-161,702,-139,701,-116,702,-75,705,-42,707,-29,711,-15,717,-6,724,5,733,16,738,25,745,34,765,50,778,57,789,61,799,61,808,60,814,59,827,57,839,57,854,53,861,50,881,38,902,25,911,22,920,22,938,32,958,50,977,68,992,87,995,104,996,131,992,158,991,179,993,199,1002,223,1005,231,1017,255,1020,265,1022,282,1021,299,1019,326,1014,351,1003,374,991,403,984,420,983,430,984,441,986,451,990,463,1002,493,1007,521,1007,549,1004,580,1002,590,997,610,989,637,979,659,968,673,956,681,945,687,926,693,907,695,894,696,884,695,869,692,858,689,844,682,833,678,825,678,820,679,815,683,812,689,812,698,818,714,827,731,835,743,844,764,858,796,874,837,891,873,906,910,918,925,933,937,951,944,964,951,974,962,981,980,986,998,988,1015,987,1037,983,1069,981,1090,981,1111,986,1154,998,1203,1014,1253,1017,1274,1018,1296,1017,1317,1014,1339,1002,1379,991,1402,978,1428,974,1442,973,1456,974,1471,977,1483,981,1492,989,1503,1001,1515,1008,1525,1009,1533,1009,1541,1005,1553,1003,1563,1002,1577,1002,1596,1000,1635,996,1678,994,1692,985,1719,979,1736,972,1751,953,1782,939,1811,929,1829,926,1844,926,1858,928,1873,932,1886,938,1895,945,1901,956,1907,978,1916,1003,1920,1010,1920,1019,1921,1024,1926,1028,1936,1029,1948,1026,1962,1023,1976,1020,2019,1020,2060,1021,2070,1026,2079,1032,2083,1038,2084,1054,2083,1077,2081,1102,2079,1111,2079,1119,2083,1125,2089,1128,2098,1130,2109,1129,2121,1125,2146,1122,2175,1122,2206,1121,2236,1119,2261,1114,2285,1113,2303,1114,2324,1118,2340,1125,2356,1128,2372,1128,2388,1126,2403,1118,2426,1098,2488,1081,2544,1067,2586,1049,2629,1032,2678,1017,2733,1011,2755,1009,2781,1009,2806,1011,2827,1015,2846,1027,2867,1039,2888,1048,2909,1052,2931,1057,2961,1061,2999,1062,3023,1060,3051,1058,3072,1057,3095,1058,3108,1063,3127,1068,3140,1076,3150,1104,3180,1128,3205,1135,3215,1139,3226,1141,3237,1146,3276,1149,3304,1155,3339,1157,3353],[1354,3843,1355,3849,1357,3858,1358,3887,1360,3922,1356,3965,1354,4005]]},{"n":"Great Northern","a":"Killington Peak","g":1,"m":2790,"p":[[459,-1888,440,-1923,415,-1950,404,-1962,397,-1967,390,-1967,385,-1959,386,-1943,401,-1882,417,-1834,424,-1807,436,-1772,448,-1745,454,-1734,469,-1721,487,-1711,499,-1697],[1341,-1794,1356,-1781,1374,-1771,1386,-1758,1401,-1733,1419,-1709],[499,-1697,506,-1695,510,-1693,530,-1691,538,-1690,568,-1695,592,-1692,611,-1683,619,-1679,646,-1669,670,-1671,679,-1676,701,-1686,720,-1683,729,-1686,734,-1688,749,-1715,761,-1747,768,-1758,771,-1762,785,-1784,801,-1808,825,-1836,841,-1851,862,-1877,879,-1905,897,-1937,913,-1963,937,-1980,957,-1993,967,-1998,974,-2008,983,-2017,991,-2016,1021,-1994,1038,-1985,1054,-1979,1066,-1982,1078,-1975,1087,-1952,1100,-1935,1112,-1934,1132,-1934,1159,-1937,1177,-1935,1196,-1934,1219,-1940,1242,-1940,1257,-1928,1278,-1911,1304,-1898,1327,-1893,1353,-1885,1375,-1872,1394,-1855,1403,-1841,1407,-1827,1413,-1817,1416,-1740,1419,-1709,1428,-1678,1445,-1648,1459,-1616,1473,-1588,1485,-1568,1489,-1560,1498,-1550,1503,-1544,1520,-1525,1532,-1501,1539,-1470,1553,-1442,1571,-1414,1588,-1382,1607,-1352,1617,-1339,1626,-1325,1645,-1313,1653,-1308,1677,-1290,1685,-1286,1707,-1269,1723,-1254,1746,-1261,1759,-1266,1774,-1272,1795,-1266,1816,-1261,1835,-1264,1853,-1280,1858,-1286,1873,-1291,1880,-1293,1915,-1313,1943,-1347,1960,-1372,1997,-1419,2052,-1469,2067,-1482,2072,-1479,2074,-1470,2072,-1461,2070,-1442,2069,-1424,2066,-1393]]},{"n":"Great Northern - Lower","a":"Snowdon","g":0,"m":2051,"p":[[2548,307,2552,279,2568,252,2573,227,2569,207,2559,161,2560,134,2563,96,2573,59],[2066,-1393,2061,-1356,2053,-1321,2048,-1270,2037,-1211,2037,-1168,2039,-1112,2047,-1022,2051,-963,2050,-948,2049,-925,2048,-899,2037,-874,2028,-858,2009,-825,1991,-792,1976,-772,1942,-735,1922,-709,1905,-680,1888,-654,1882,-608,1875,-578,1869,-552,1864,-529,1860,-509,1856,-487,1853,-474,1855,-463,1870,-465,1886,-480,1905,-493,1929,-501,1952,-500,1971,-489,1992,-482,2012,-481,2030,-485,2052,-486,2071,-470,2082,-442,2091,-435,2113,-424,2133,-411,2158,-388,2179,-363,2200,-340,2214,-335,2239,-338,2269,-341,2302,-341,2319,-334,2340,-318,2354,-292,2369,-270,2382,-241,2409,-222,2435,-205,2459,-184,2475,-169,2486,-142,2497,-125,2506,-105,2520,-83,2520,-68,2528,-21,2540,13,2573,59]]},{"n":"Growler","a":"Bear Mountain","g":3,"m":483,"p":[[255,695,262,727,278,792,302,853,331,929,352,1008,359,1097,362,1186,362,1265]]},{"n":"Header","a":"Ramshead","g":1,"m":1573,"p":[[2554,-1893,2555,-1763,2558,-1566,2559,-1444,2561,-1365,2558,-1240,2555,-1136,2552,-1029,2555,-909,2562,-831,2570,-759,2571,-684,2576,-486,2579,-317,2578,-203,2579,-87,2573,59]]},{"n":"Helter Skelter","a":"Killington Peak","g":2,"m":159,"p":[[509,-1621,517,-1611,521,-1583,528,-1532,531,-1504,532,-1496,535,-1465,536,-1431]]},{"n":"High Road","a":"Skye Peak","g":1,"m":1034,"p":[[1232,-209,1240,-173,1242,-142,1245,-111,1256,-90,1269,-61,1271,-36,1275,-1,1284,13,1291,24,1297,35,1304,46,1321,72,1344,102,1364,144,1378,184,1384,200,1388,213,1397,236,1406,260,1418,281,1438,295,1452,316,1460,345,1466,375,1466,399,1466,431,1469,451,1480,479,1494,506,1505,539,1516,583,1523,633,1540,692,1556,737,1560,747,1572,778,1578,814,1584,858,1587,902,1589,937]]},{"n":"High Traverse","a":"Canyon","g":0,"m":492,"p":[[627,-1992,624,-1968,624,-1940,627,-1917,630,-1891,631,-1857,628,-1818,625,-1802,619,-1779,616,-1746,614,-1707,610,-1666,599,-1631,596,-1595,592,-1548,583,-1506,570,-1476,550,-1451,536,-1431,527,-1421]]},{"n":"Highlander","a":"Snowshed","g":0,"m":754,"p":[[1547,435,1562,411,1577,381,1585,374,1602,368,1628,360,1656,348,1679,337,1701,318,1711,308,1717,302,1727,290,1733,282,1740,267,1743,251,1739,231,1731,203,1721,169,1710,135,1703,106,1699,76,1696,48,1691,17,1685,-14,1675,-50,1667,-91,1662,-107,1655,-132,1646,-171,1644,-213,1646,-263,1658,-316]]},{"n":"Highline Race Trail","a":"Snowdon","g":2,"m":733,"p":[[1617,-1339,1622,-1284,1632,-1237,1643,-1181,1653,-1117,1668,-1052,1682,-992,1680,-947,1676,-903,1665,-870,1659,-837,1654,-813,1652,-754,1653,-678,1656,-600,1658,-532,1665,-447]]},{"n":"Highridge","a":"Condo Trails","g":0,"m":2289,"p":[[1684,426,1703,442,1714,479,1718,498,1719,529,1720,576,1718,605,1720,620,1729,627,1743,637,1759,645,1770,657,1774,676,1775,694,1778,705,1792,718,1814,738,1828,766,1833,800,1828,827,1824,854,1823,878,1821,897,1828,922,1842,954,1860,979,1870,1006,1877,1033,1894,1063,1916,1111,1935,1154,1949,1186,1961,1223,1967,1249,1983,1270,2005,1298,2030,1330,2056,1362,2082,1405,2103,1446,2126,1502,2144,1534,2169,1568,2200,1603,2233,1635,2278,1673,2308,1706,2346,1733,2368,1742,2399,1744,2432,1751,2446,1766,2475,1764,2491,1740,2509,1708,2541,1693,2559,1681,2576,1671,2600,1665,2618,1673,2643,1688,2677,1706,2710,1723,2741,1736,2750,1757,2775,1776,2815,1802,2843,1826,2874,1845,2918,1858,2954,1879,2985,1899,3010,1922,3039,1939,3062,1957,3089,1978]]},{"n":"Home Run","a":"Killington Peak","g":0,"m":319,"p":[[527,-1421,560,-1429,582,-1452,606,-1489,627,-1527,649,-1556,674,-1588,681,-1599,695,-1622,710,-1660,729,-1686]]},{"n":"Home Stretch - Lower","a":"Skye Peak","g":1,"m":904,"p":[[1157,3353,1171,3375,1184,3398,1206,3418,1238,3453,1266,3490,1294,3532,1321,3576,1337,3615,1341,3642,1347,3662,1352,3687,1352,3717,1344,3745,1332,3762,1316,3776,1312,3790,1309,3812,1316,3830,1313,3843,1299,3854,1279,3866,1254,3887,1219,3905,1188,3922,1163,3944,1142,3961,1135,3978,1128,4013,1126,4054,1137,4073,1161,4085,1189,4106,1197,4119,1198,4138]]},{"n":"Home Stretch - Upper","a":"Skye Peak","g":1,"m":2076,"p":[[871,1040,881,1057,898,1084,909,1109,917,1141,928,1164,944,1178,960,1183,979,1185,991,1191,1014,1239,1028,1284,1037,1319,1045,1342,1062,1361,1085,1385,1103,1413,1118,1452,1135,1485,1155,1524,1167,1550,1174,1581,1175,1622,1173,1652,1170,1679,1176,1706,1187,1741,1195,1779,1197,1814,1193,1849,1188,1877,1188,1902,1190,1934,1197,1963,1213,1992,1234,2029,1251,2061,1268,2093,1276,2115,1286,2155,1292,2180,1308,2203,1318,2211,1331,2215,1345,2223,1354,2239,1358,2254,1367,2288,1371,2325,1369,2357,1360,2396,1351,2437,1345,2483,1344,2526,1344,2567,1336,2609,1325,2650,1315,2696,1300,2731,1285,2772,1268,2804,1254,2819,1231,2838,1215,2858,1198,2888,1181,2918,1157,2944,1138,2964,1114,2990,1104,3010,1097,3040,1101,3076,1113,3118,1120,3155,1123,3182,1128,3205]]},{"n":"Idler","a":"Snowshed","g":0,"m":693,"p":[[1865,-90,1870,-87,1901,-69,1927,-56,1963,-38,1992,-24,2021,-10,2058,6,2093,22,2128,38,2165,50,2207,60,2244,67,2273,74,2290,79,2300,89,2320,106,2347,132,2372,150,2405,176,2446,201]]},{"n":"Juanita","a":"Skye Peak","g":3,"m":406,"p":[[924,-678,940,-722,965,-752,1000,-788,1050,-827,1118,-880,1180,-914,1228,-933]]},{"n":"Jug Handle","a":"South Ridge","g":2,"m":223,"p":[[256,-658,238,-653,223,-648,210,-643,198,-631,187,-614,176,-596,172,-574,176,-539,177,-508,177,-481,182,-466,182,-453]]},{"n":"Julio","a":"Skye Peak","g":3,"m":599,"p":[[815,-627,829,-635,860,-651,902,-671,924,-678,951,-687,996,-701,1045,-717,1096,-736,1143,-765,1198,-792,1239,-804,1290,-808,1334,-804]]},{"n":"K-1 Express Gondola","a":"Killington Peak","g":4,"m":1899,"t":"Gondola","p":[[1779,-347,474,-1869]]},{"n":"Killink","a":"Snowdon","g":1,"m":497,"p":[[1577,-1957,1574,-1939,1577,-1919,1584,-1890,1588,-1862,1583,-1850,1573,-1847,1559,-1846,1544,-1837,1523,-1819,1499,-1817,1476,-1833,1455,-1839,1433,-1835,1407,-1827,1365,-1806,1341,-1794,1322,-1792,1280,-1790,1231,-1784]]},{"n":"Launch Pad","a":"Skye Peak","g":1,"m":1052,"p":[[581,-1027,595,-1006,604,-986,618,-964,628,-947,641,-933,655,-922,672,-912,683,-903,688,-885,691,-864,693,-838,697,-824,707,-803,720,-782,731,-763,733,-759,746,-742,763,-719,778,-692,791,-665,798,-654,803,-645,815,-627,821,-617,835,-592,847,-563,863,-529,876,-493,884,-438,888,-411,895,-377,904,-346,913,-320,915,-286,916,-256,921,-209,924,-167,922,-138,923,-96,930,-62,934,-40,939,-32,954,-10,971,12,977,21,984,34,989,59,992,87]]},{"n":"Learn To Carpet","a":"Snowshed","g":4,"m":140,"t":"Carpet","p":[[2517,240,2391,234]]},{"n":"Learn-to-Ski & Snowboard Area","a":"Snowshed","g":0,"m":1080,"p":[[1658,-316,1665,-279,1677,-247,1691,-219,1708,-189,1723,-167,1740,-153,1763,-138,1797,-120,1837,-103,1865,-90,1883,-57,1907,-23,1926,4,1950,31,1981,60,2015,92,2047,116,2075,145,2106,163,2141,181,2167,200,2189,219,2201,236,2213,260,2221,280,2228,291,2235,294,2245,288,2252,273,2258,253,2265,222,2266,195,2273,175,2284,153,2294,147,2304,150,2318,161,2336,177,2356,191,2374,200]]},{"n":"Lil' Stash","a":"Ramshead","g":0,"m":188,"p":[[2576,-395,2595,-350,2611,-310,2636,-265,2648,-231,2653,-190]]},{"n":"Low Rider","a":"Snowdon","g":2,"m":532,"p":[[1710,-1904,1736,-1854,1766,-1809,1808,-1768,1856,-1725,1905,-1680,1952,-1629,1998,-1584,2043,-1552,2071,-1533,2095,-1524]]},{"n":"Low Road","a":"Skye Peak","g":1,"m":506,"p":[[1444,231,1452,243,1466,260,1486,273,1514,282,1543,288,1571,291,1603,298,1615,302,1629,307,1645,319,1655,319,1664,311,1668,287,1663,259,1657,230,1650,199,1645,169,1641,131,1645,116,1654,108,1670,112,1683,126,1696,134,1710,135]]},{"n":"Mouse Run - Lower","a":"Snowdon","g":1,"m":188,"p":[[1921,-884,1914,-826,1908,-771,1903,-731,1888,-654]]},{"n":"Mouse Run - Upper","a":"Snowdon","g":1,"m":749,"p":[[1615,-1640,1627,-1579,1646,-1502,1656,-1446,1661,-1405,1680,-1320,1685,-1286],[1588,-1862,1591,-1824,1600,-1775,1609,-1706,1615,-1640,1615,-1577,1611,-1532,1616,-1497,1635,-1454,1647,-1407,1647,-1370,1645,-1313]]},{"n":"Mouse Trap","a":"Snowdon","g":2,"m":320,"p":[[1723,-1254,1731,-1230,1743,-1216,1760,-1214,1777,-1214,1772,-1178,1779,-1136,1786,-1094,1807,-1059,1830,-1035,1862,-1017,1878,-1008,1892,-999]]},{"n":"Needle's Eye","a":"Skye Peak","g":2,"m":1168,"grades":[1,2],"p":[[1090,475,1104,517,1110,535,1126,577,1158,645,1205,731,1256,816,1335,958,1375,1037,1407,1093,1449,1148,1477,1175,1487,1201],[854,53,865,63,875,76,890,106,913,156,927,182,941,205,961,235,984,274,1007,318,1027,361,1049,402,1068,436,1090,475]]},{"n":"Needle's Eye Express Quad","a":"Skye Peak","g":4,"m":973,"t":"Chairlift","p":[[1537,1282,1060,269]]},{"n":"Nivis Walk","a":"Skye Peak","g":2,"m":291,"p":[[791,-329,808,-347,824,-374,832,-403,836,-432,834,-458,831,-488,825,-516,819,-541,815,-561,819,-576,815,-589,805,-602,799,-619,795,-633,798,-654]]},{"n":"North Ridge Quad","a":"North Ridge","g":4,"m":666,"t":"Chairlift","p":[[1209,-1792,630,-2004]]},{"n":"North Star","a":"Snowdon","g":2,"m":491,"p":[[1724,-1930,1738,-1917,1752,-1900,1761,-1883,1773,-1877,1788,-1881,1806,-1880,1823,-1861,1839,-1843,1861,-1834,1886,-1828,1905,-1833,1917,-1825,1928,-1801,1940,-1774,1963,-1752,1992,-1735,2011,-1715,2024,-1686,2037,-1648,2050,-1622,2064,-1610]]},{"n":"Northbrook Quad","a":"Skye Peak","g":4,"m":680,"t":"Chairlift","p":[[1574,1337,1523,495]]},{"n":"Northbrook Trail","a":"Skye Peak","g":0,"m":950,"p":[[1828,412,1835,432,1842,461,1847,489,1845,513,1832,548,1816,587,1799,612,1779,627,1748,646,1730,661,1719,679,1712,702,1703,734,1697,752,1682,800,1671,843,1660,875,1641,895,1620,906,1592,932,1589,937,1569,966,1546,999,1526,1022,1523,1026,1514,1040,1504,1069,1496,1102,1489,1139,1488,1167,1487,1201,1497,1223,1505,1246,1515,1273,1527,1303,1552,1359]]},{"n":"Nowhere","a":"Skye Peak","g":2,"m":297,"p":[[989,59,1000,63,1029,75,1062,93,1099,109,1139,122,1175,130,1216,135,1247,144]]},{"n":"OL Express","a":"Bear Mountain","g":3,"m":177,"p":[[279,607,279,637,278,660,275,670,268,683,258,693,255,695,244,700,226,706,202,709,187,711,170,713]]},{"n":"Old Superstar","a":"Skye Peak","g":2,"m":425,"p":[[1077,-372,1093,-338,1117,-293,1147,-222],[895,-377,914,-369,944,-353,973,-341,1003,-335,1035,-337,1066,-358,1077,-372,1087,-385,1096,-406,1108,-439]]},{"n":"Outer Limits","a":"Bear Mountain","g":3,"m":860,"p":[[197,567,165,591,169,692,170,713,182,924,196,1335,201,1459,215,1606]]},{"n":"Ovation","a":"Skye Peak","g":3,"m":1002,"grades":[2,3],"p":[[836,-432,854,-432,884,-438,900,-441,945,-457,982,-465,1030,-464,1068,-453,1108,-439,1150,-432,1178,-435,1211,-430,1247,-418,1267,-411,1273,-399,1278,-369,1284,-335,1293,-302,1301,-266,1307,-226,1313,-198],[1267,-411,1284,-415,1316,-427,1355,-448,1395,-470,1432,-491,1461,-497,1491,-496,1520,-484,1555,-468]]},{"n":"Panic Button","a":"Skye Peak","g":2,"m":223,"p":[[1053,275,1077,337,1081,358,1084,384,1094,412,1106,444,1110,478,1110,535]]},{"n":"Patsy's","a":"Snowdon","g":2,"m":324,"p":[[2122,-2034,2117,-1977,2106,-1931,2091,-1884,2075,-1847,2060,-1806,2052,-1760,2066,-1698,2082,-1660]]},{"n":"Pipe Dream","a":"South Ridge","g":1,"m":1429,"grades":[0,1,1],"p":[[438,-574,446,-545,451,-523,456,-503],[527,-1421,517,-1398,509,-1360,504,-1332,502,-1319,501,-1277,498,-1229,494,-1161,488,-1106,481,-1047,473,-984,467,-916,465,-892,461,-855,455,-797,444,-744,436,-689,433,-638,434,-603,438,-574],[456,-503,441,-493,423,-483,406,-475,396,-468,387,-461,376,-447,374,-445,368,-439,362,-425,355,-402,343,-385,328,-367,303,-344,282,-326,255,-309,234,-304,212,-290,194,-275,172,-248,151,-221,140,-207,129,-192,117,-167,107,-97,104,-73,98,-45,99,-29,93,-14,84,-2,73,1,60,-8,50,-13,37,-22]]},{"n":"Powerline","a":"North Ridge","g":2,"m":309,"p":[[629,-2037,647,-2031,665,-2024,690,-2016,735,-2000,773,-1988,815,-1971,865,-1953,892,-1940,897,-1937]]},{"n":"Progression Carpet I","a":"Ramshead","g":4,"m":41,"t":"Carpet","p":[[2621,31,2655,9]]},{"n":"Racer's Edge","a":"Snowdon","g":2,"m":1027,"p":[[1268,-1776,1283,-1758,1312,-1738,1336,-1719,1352,-1707,1390,-1674,1414,-1634,1431,-1592,1437,-1552,1446,-1499,1456,-1441,1467,-1397,1483,-1363,1498,-1322,1524,-1283,1542,-1253,1556,-1220,1578,-1173,1618,-1105,1658,-1051,1699,-1013,1719,-996,1740,-978,1766,-962,1796,-960,1826,-977,1878,-1008]]},{"n":"Ramshead Express Quad","a":"Ramshead","g":4,"m":1645,"t":"Chairlift","p":[[2588,49,2551,-1993]]},{"n":"Reason","a":"North Ridge","g":1,"m":259,"p":[[627,-1992,638,-1964,665,-1937,703,-1911,746,-1877,787,-1852,825,-1836]]},{"n":"Rendezvous","a":"Sunrise","g":0,"m":318,"p":[[-484,1584,-494,1599,-505,1609,-524,1617,-537,1619,-557,1614,-573,1605,-597,1595,-605,1596,-605,1606,-594,1616,-584,1634,-573,1650,-570,1661,-570,1671,-574,1675,-585,1677,-595,1674,-603,1668,-613,1657,-629,1650,-637,1649,-649,1652]]},{"n":"Ridge Run","a":"North Ridge","g":2,"m":668,"grades":[1,2],"p":[[1112,-1934,1131,-1915,1161,-1905,1185,-1899,1201,-1892,1214,-1871,1227,-1846,1247,-1824,1263,-1809,1280,-1790],[615,-2011,626,-2023,629,-2037,630,-2043,638,-2055,657,-2056,678,-2056,693,-2062,721,-2076,746,-2092,763,-2093,792,-2081,828,-2067,857,-2052,891,-2034,926,-2025,949,-2028,963,-2025,974,-2008]]},{"n":"Ridgeview","a":"Bear Mountain","g":0,"m":322,"p":[[197,567,197,546,195,527,195,503,202,480,210,462,220,435,224,410,239,388,255,369,259,344,254,313,248,271,244,237,240,197]]},{"n":"Rime","a":"North Ridge","g":1,"m":695,"p":[[627,-1992,668,-1980,728,-1958,790,-1934,848,-1912,920,-1885,985,-1864,1046,-1839,1104,-1817,1143,-1797,1167,-1790,1189,-1783,1231,-1784]]},{"n":"Roundabout","a":"South Ridge","g":2,"m":415,"p":[[464,77,448,66,431,45,414,21,396,0,375,-20,362,-30,339,-32,318,-54,299,-78,286,-89,269,-93,246,-85,223,-82,192,-88,169,-93,134,-101]]},{"n":"Roundabout Glade","a":"South Ridge","g":2,"m":366,"p":[[484,-185,465,-168,436,-154,408,-149,361,-145,335,-152,295,-167,253,-189,216,-205,188,-206,168,-210]]},{"n":"Royal Flush - Lower","a":"Snowdon","g":2,"m":346,"p":[[1498,-1550,1490,-1511,1469,-1472,1445,-1440,1421,-1419,1393,-1391,1362,-1361,1345,-1337,1330,-1298,1320,-1261,1313,-1224]]},{"n":"Royal Flush - Upper","a":"Snowdon","g":1,"m":206,"p":[[1565,-1789,1542,-1762,1527,-1743,1517,-1715,1508,-1678,1497,-1632,1485,-1568]]},{"n":"Sassafras","a":"South Ridge","g":1,"m":1010,"p":[[-251,-614,-234,-612,-217,-614,-195,-621,-176,-635,-160,-648,-145,-670,-127,-693,-116,-716,-97,-748,-83,-775,-66,-798,-59,-815,-47,-820,-32,-830,-15,-847,0,-867,10,-885,19,-892,26,-884,38,-865,42,-848,48,-820,58,-801,63,-772,61,-747,56,-712,53,-686,53,-656,54,-620,56,-583,61,-553,69,-521,77,-497,88,-479,105,-464,115,-452,126,-430,129,-409,126,-386,119,-364,112,-340,104,-316,95,-287,90,-259,91,-238,97,-219,111,-199]]},{"n":"Scarecrow","a":"Snowdon","g":2,"m":302,"p":[[2393,-1901,2367,-1843,2337,-1790,2308,-1740,2288,-1692,2278,-1646,2265,-1576]]},{"n":"Shorty","a":"Bear Mountain","g":1,"m":242,"p":[[506,455,509,506,509,557,510,608,518,649,526,692,538,750]]},{"n":"Skye Hawk","a":"Skye Peak","g":2,"m":287,"p":[[808,-169,826,-163,854,-155,886,-146,915,-140,922,-138,946,-134,975,-118,1010,-94,1052,-61]]},{"n":"Skye Peak Express Quad","a":"Skye Peak","g":4,"m":1446,"t":"Chairlift","p":[[267,1680,777,29]]},{"n":"Skye Peak Liftline","a":"Bear Mountain","g":3,"m":336,"p":[[511,875,499,912,479,979,444,1093,408,1212,393,1260]]},{"n":"Skyebits","a":"Skye Peak","g":2,"m":264,"p":[[1408,211,1430,158,1436,133,1469,123,1512,108,1549,100,1584,93,1607,89]]},{"n":"Skyeburst - Lower","a":"Bear Mountain","g":1,"m":642,"p":[[632,1014,640,1046,654,1082,662,1118,663,1151,658,1191,645,1240,630,1281,610,1314,588,1339,558,1371,530,1404,498,1444,466,1475,432,1500,395,1523,367,1549,331,1579]]},{"n":"Skyeburst - Middle","a":"Bear Mountain","g":2,"m":213,"p":[[573,775,590,796,605,823,621,862,632,913,634,961,632,1014]]},{"n":"Skyeburst - Upper","a":"Skye Peak","g":1,"m":652,"p":[[772,20,764,36,755,60,745,94,733,137,713,203,688,282,679,310,661,363,634,432,618,480,606,534,593,598,585,678,579,729,573,775]]},{"n":"Skyelark - Lower","a":"Skye Peak","g":2,"m":379,"p":[[1304,46,1324,44,1362,37,1397,36,1428,32,1463,18,1501,14,1539,12,1578,12,1611,8,1643,4]]},{"n":"Skyelark - Upper","a":"Skye Peak","g":1,"m":764,"p":[[784,-306,791,-290,794,-272,798,-251,805,-206,808,-169,809,-159,808,-109,808,-67,810,-42,822,-28,844,-22,879,-26,913,-34,934,-40,955,-46,996,-56,1041,-61,1052,-61,1082,-61,1122,-51,1153,-49,1180,-53,1201,-47,1227,-32,1252,-13,1284,13]]},{"n":"Skyeship Express Gondola Stage I","a":"Skye Peak","g":4,"m":2359,"t":"Gondola","p":[[1456,4320,1525,1391]]},{"n":"Skyeship Express Gondola Stage II","a":"Skye Peak","g":4,"m":1459,"t":"Gondola","p":[[1525,1391,754,-75]]},{"n":"Skyewalker","a":"Skye Peak","g":0,"m":234,"p":[[729,-304,712,-316,690,-335,682,-343,673,-351,667,-356,645,-373,619,-393,593,-405,564,-421,540,-430]]},{"n":"Snowdon Quad","a":"Snowdon","g":4,"m":1276,"t":"Chairlift","p":[[1793,-389,1584,-1946]]},{"n":"Snowdon Six Express","a":"Snowdon","g":4,"m":1315,"t":"Chairlift","p":[[2046,-445,1657,-1988]]},{"n":"Snowshed Crossover","a":"Bear Mountain","g":0,"m":983,"p":[[319,442,339,440,367,430,456,446,526,462,568,483,608,517,649,540,685,568,712,594,733,623,762,686,767,727,770,739,819,769,883,806,926,838,955,850],[205,542,217,537,231,522,244,498,250,492,265,478,281,466,290,462,300,458,317,444,319,442]]},{"n":"Snowshed Double","a":"Snowshed","g":4,"m":992,"t":"Chairlift","p":[[2511,300,1622,392]]},{"n":"Snowshed Express Quad","a":"Snowshed","g":4,"m":1081,"t":"Chairlift","p":[[2522,413,1550,460]]},{"n":"Snowshed Slope","a":"Snowshed","g":0,"m":1119,"p":[[1524,470,1536,444,1547,435,1565,431,1587,433,1614,435,1643,434,1684,426,1721,418,1760,416,1800,413,1828,412,1877,410,1953,403,2015,398,2021,398,2087,396,2174,389,2242,384,2326,373,2350,370,2377,366,2433,358,2482,352,2516,347]]},{"n":"Solitude","a":"South Ridge","g":1,"m":5178,"p":[[504,-1332,492,-1331,483,-1329,470,-1332,454,-1332,439,-1335,425,-1341,409,-1353,394,-1365,378,-1374,365,-1380,353,-1395,337,-1418,323,-1443,310,-1465,301,-1474,296,-1476,292,-1472,288,-1466,287,-1451,288,-1425,289,-1401,290,-1385,293,-1367,296,-1357,313,-1335,325,-1321,330,-1312,332,-1298,332,-1280,332,-1256,332,-1243,335,-1232,346,-1208,351,-1196,354,-1182,354,-1156,351,-1133,348,-1121,344,-1118,339,-1119,331,-1122,314,-1136,298,-1149,284,-1161,265,-1175,249,-1192,236,-1212,222,-1232,210,-1248,194,-1264,173,-1281,147,-1308,130,-1324,108,-1346,93,-1359,78,-1371,65,-1386,52,-1401,41,-1409,32,-1410,21,-1408,9,-1404,-4,-1398,-14,-1389,-27,-1373,-41,-1355,-54,-1335,-66,-1325,-79,-1320,-92,-1314,-103,-1303,-117,-1289,-131,-1275,-146,-1264,-160,-1250,-174,-1234,-184,-1224,-193,-1210,-207,-1191,-223,-1179,-238,-1166,-255,-1143,-272,-1116,-292,-1085,-306,-1063,-317,-1045,-330,-1020,-346,-994,-365,-971,-385,-952,-393,-945,-400,-939,-411,-936,-422,-936,-430,-933,-433,-930,-434,-923,-432,-918,-427,-915,-403,-906,-377,-898,-370,-894,-367,-890,-366,-886,-368,-884,-373,-880,-386,-876,-405,-867,-420,-860,-438,-849,-441,-844,-443,-839,-441,-833,-438,-830,-430,-827,-396,-810,-360,-799,-341,-788,-323,-772,-305,-748,-294,-728,-282,-704,-265,-674,-254,-644,-251,-621,-251,-614,-252,-602,-260,-583,-271,-568,-280,-557,-283,-545,-283,-534,-280,-522,-280,-517,-281,-511,-284,-507,-288,-505,-296,-505,-303,-502,-310,-495,-325,-474,-338,-459,-345,-455,-352,-455,-356,-459,-366,-471,-373,-489,-375,-506,-377,-525,-381,-535,-385,-543,-391,-551,-398,-556,-410,-561,-428,-563,-443,-567,-461,-571,-481,-575,-498,-577,-511,-580,-516,-576,-520,-570,-518,-563,-516,-556,-505,-543,-498,-530,-491,-510,-485,-496,-479,-482,-477,-474,-477,-466,-479,-459,-490,-441,-496,-424,-504,-391,-512,-359,-523,-333,-536,-304,-552,-271,-569,-247,-586,-224,-601,-204,-608,-191,-615,-172,-623,-142,-630,-104,-634,-72,-642,-28,-650,13,-658,50,-661,82,-665,119,-669,142,-673,153,-680,157,-689,156,-698,160,-703,168,-713,195,-717,220,-721,238,-724,251,-728,258,-733,260,-738,259,-744,252,-754,229,-763,195,-770,164,-773,149,-773,137,-771,119,-773,114,-776,111,-781,110,-785,114,-797,132,-804,145,-808,160,-816,191,-821,223,-827,262,-830,297,-830,316,-827,336,-818,370,-807,407,-799,422,-787,434,-763,449,-742,468,-731,482,-728,488,-727,496,-728,502,-731,506,-741,509,-745,512,-749,517,-749,523,-747,530,-739,535,-726,537,-706,539,-700,541,-697,544,-696,549,-696,554,-700,562,-712,569,-724,573,-740,573,-756,572,-760,577,-763,585,-760,597,-751,625,-743,650,-739,658,-734,665,-728,670,-721,670,-707,664,-687,646,-665,630,-644,624,-618,624,-599,635,-583,652,-569,675,-557,694,-546,706,-535,706,-520,699,-503,686,-489,681,-480,683,-475,689,-474,695,-475,701,-490,721,-501,739,-512,767,-520,789,-523,800,-523,805,-520,810,-516,813,-510,811,-492,798,-466,772,-445,764,-439,761,-431,760,-427,762,-424,768,-424,774,-430,785,-442,803,-452,826,-457,841,-466,855,-477,870,-492,891,-504,901,-517,908,-533,912,-550,908,-568,904,-578,902,-586,904,-590,911,-590,918,-588,925,-575,946,-560,965,-547,983,-540,992,-536,997,-535,1002,-536,1006,-540,1011,-551,1018,-566,1028,-570,1032,-574,1038,-576,1045,-576,1052,-573,1061,-567,1066,-560,1066,-552,1064,-537,1064]]},{"n":"Somewhere","a":"Skye Peak","g":2,"m":353,"p":[[977,21,991,21,1035,17,1083,14,1128,20,1177,33,1220,41,1260,37,1291,24]]},{"n":"South Ridge Link","a":"Skye Peak","g":0,"m":387,"p":[[682,-343,665,-386,649,-413,628,-436,619,-450,600,-487,589,-501,578,-512,567,-516,556,-527,535,-547,517,-554,490,-560,458,-565,446,-571,438,-574,425,-581,412,-587,405,-586]]},{"n":"South Ridge Quad","a":"South Ridge","g":4,"m":1180,"t":"Chairlift","p":[[62,-93,520,-1415]]},{"n":"Space Walk","a":"Bear Mountain","g":3,"m":596,"p":[[423,1252,404,1258,393,1260,383,1261,362,1265,340,1260,321,1259,296,1264,268,1271,241,1278,213,1289,183,1312,150,1333,112,1357,88,1370,67,1375,43,1381,28,1384,18,1389,7,1397,-3,1415,-10,1440,-21,1463,-30,1486,-36,1520]]},{"n":"Spillway","a":"Killington Peak","g":2,"m":400,"p":[[1219,-1341,1236,-1337,1244,-1328,1257,-1318,1264,-1307,1272,-1295,1288,-1267,1308,-1233,1313,-1224,1330,-1194,1348,-1153,1367,-1125,1386,-1101,1394,-1076,1396,-1038,1398,-997,1394,-947]]},{"n":"Squeeze Play","a":"Ramshead","g":1,"m":1212,"p":[[2440,-1730,2418,-1617,2412,-1517,2416,-1400,2420,-1310,2414,-1223,2412,-1143,2418,-1024,2419,-915,2422,-836,2424,-771,2423,-646,2411,-556,2416,-468,2432,-394,2447,-331,2498,-271]]},{"n":"Stashway","a":"Bear Mountain","g":1,"m":250,"p":[[772,20,758,24,745,34,733,42,724,41,712,36,701,30,689,21,672,15,659,9,646,0,628,-18,610,-43,596,-64,579,-82]]},{"n":"Stitch Line","a":"Skye Peak","g":2,"m":811,"p":[[1077,337,1089,344,1114,385,1144,450,1173,514,1207,586,1244,666,1283,747,1322,827,1359,905,1399,991,1444,1084,1461,1129,1477,1175]]},{"n":"Sun Dog","a":"Sunrise","g":0,"m":1239,"p":[[-328,1805,-334,1808,-348,1822],[-348,1822,-362,1841,-374,1860,-376,1871,-379,1884,-380,1914,-376,1942,-371,1967,-373,2003,-375,2027,-376,2040,-373,2080,-362,2126,-352,2169,-331,2225,-317,2276,-310,2320,-309,2373,-316,2418,-326,2458,-338,2488,-356,2519,-380,2573,-383,2597,-376,2617,-359,2663,-356,2701,-354,2718],[-403,1311,-408,1337,-407,1356,-394,1383,-383,1417,-376,1462,-367,1505,-355,1558,-341,1608,-326,1667,-317,1715,-313,1742,-306,1761,-304,1778,-307,1791,-318,1801,-328,1805]]},{"n":"Sunrise Trail","a":"Sunrise","g":0,"m":1924,"p":[[-567,1066,-568,1073,-569,1080,-576,1085,-589,1092,-605,1095,-616,1096,-635,1103,-651,1103,-669,1096,-680,1091,-687,1091,-694,1097,-707,1114,-717,1140,-728,1168,-743,1189,-756,1206,-763,1231,-773,1276,-777,1316,-778,1352,-770,1389,-758,1434,-742,1478,-724,1517,-699,1555,-676,1582,-664,1613,-649,1652,-634,1688,-619,1709,-589,1726,-548,1741,-516,1756,-470,1783,-432,1806,-403,1841,-376,1871],[72,2278,77,2288,78,2305,71,2328,58,2343,27,2344],[55,2261,72,2278],[-236,1423,-230,1454,-212,1504,-189,1558,-164,1610,-134,1662,-99,1712,-62,1772,-39,1827,-10,1892,10,1959,24,2025,28,2081,40,2116,44,2150,46,2194,50,2255,55,2261]]},{"n":"Sunrise Village Triple","a":"Sunrise","g":4,"m":940,"t":"Chairlift","p":[[-358,2735,-476,1579]]},{"n":"Superpipe Trail","a":"Bear Mountain","g":1,"m":538,"p":[[683,1376,682,1410,678,1444,670,1464,652,1484,631,1501,607,1529,583,1557,558,1576,533,1589,508,1593,486,1590,460,1592,429,1597,388,1605,352,1610,328,1612,307,1613,283,1602]]},{"n":"Superstar","a":"Skye Peak","g":2,"m":981,"p":[[794,-272,805,-271,833,-265,871,-262,907,-258,916,-256,962,-248,1024,-237,1083,-231,1147,-222,1212,-213,1232,-209,1268,-203,1313,-198,1332,-196,1397,-197,1468,-217,1533,-238,1572,-258,1619,-286,1658,-316]]},{"n":"Superstar Six","a":"Skye Peak","g":4,"m":1010,"t":"Chairlift","p":[[1696,-174,793,-316]]},{"n":"The Jug - Lower","a":"South Ridge","g":2,"m":645,"p":[[339,-896,334,-885,312,-821,294,-767,275,-710,258,-664,256,-658,241,-623,224,-572,214,-538,195,-490,182,-453,174,-414,169,-400,156,-360,140,-315,123,-273,112,-228,111,-199,117,-167]]},{"n":"The Jug - Upper","a":"South Ridge","g":1,"m":398,"p":[[504,-1332,490,-1309,488,-1306,474,-1281,456,-1245,444,-1212,432,-1170,417,-1125,399,-1073,380,-1012,365,-965,345,-916,339,-896]]},{"n":"The Northway","a":"Bear Mountain","g":1,"m":503,"p":[[679,310,698,333,718,360,740,385,753,399,765,411,764,442,767,473,763,495,752,523,749,546,756,582,765,631,766,674,768,709,775,741,780,746,786,753,793,756,811,765,819,769,840,781,847,787,858,796]]},{"n":"The Stairs","a":"Skye Peak","g":2,"m":565,"p":[[1154,347,1183,353,1216,370,1253,399,1285,439,1326,493,1367,551,1401,606,1431,648,1476,687,1522,724,1560,747]]},{"n":"The Stash","a":"Bear Mountain","g":2,"m":903,"grades":[1,2],"p":[[610,-43,598,-23,589,7,578,37,563,57,552,77,541,108,521,138,504,160,489,167,480,167,473,167,463,170,454,179,450,191,447,214,447,243,453,287,466,328,473,368,484,394,502,430,506,455],[672,15,650,53,612,104,588,148,561,181,566,254,550,311,523,389,502,430]]},{"n":"The Throne","a":"Snowdon","g":2,"m":343,"p":[[1336,-1719,1333,-1700,1319,-1643,1305,-1588,1289,-1525,1282,-1471,1275,-1411,1268,-1349,1264,-1307]]},{"n":"Thimble","a":"Skye Peak","g":2,"m":344,"p":[[836,108,853,140,877,181,902,225,925,263,949,306,968,340,989,382,1008,420,1023,449]]},{"n":"Timberline","a":"Ramshead","g":1,"m":1235,"p":[[2497,-1545,2483,-1494,2476,-1450,2474,-1403,2478,-1362,2489,-1327,2493,-1283,2490,-1262,2480,-1237,2464,-1205,2461,-1181,2464,-1157,2475,-1120,2488,-1080,2490,-1052,2489,-1013,2487,-979,2487,-937,2494,-909,2499,-880,2499,-841,2495,-804,2496,-777,2509,-748,2523,-718,2525,-699,2519,-677,2511,-655,2497,-635,2489,-614,2485,-577,2482,-541,2475,-503,2471,-472,2472,-442,2482,-418,2488,-382,2485,-344,2489,-315,2498,-271,2508,-233,2520,-201,2524,-174,2523,-145,2520,-112,2520,-83]]},{"n":"Tin Man","a":"Snowdon","g":2,"m":365,"p":[[2332,-1940,2325,-1913,2310,-1880,2287,-1825,2263,-1763,2245,-1708,2226,-1664,2194,-1607,2157,-1561]]},{"n":"Touch Down","a":"Skye Peak","g":1,"m":634,"p":[[1480,3893,1499,3905,1520,3917,1524,3923,1528,3936,1525,3941,1519,3947,1507,3953,1494,3964],[1494,3964,1479,3980,1477,3993,1484,4006,1501,4011,1531,4018,1561,4030,1570,4041,1574,4055,1574,4067,1570,4079,1556,4100,1540,4122,1519,4142,1496,4162,1474,4179,1455,4192,1442,4197,1427,4199,1414,4199,1404,4200,1390,4202,1370,4206,1353,4219,1335,4239,1324,4259,1313,4283]]},{"n":"Trail Creek","a":"Condo Trails","g":0,"m":607,"p":[[2350,370,2381,391,2399,407,2416,437,2428,470,2431,495,2432,523,2427,553,2427,587,2430,627,2431,665,2433,705,2433,744,2429,772,2426,810,2422,851,2420,890,2426,918,2438,948,2461,970,2481,970,2497,954,2509,940]]},{"n":"Treezy","a":"Ramshead","g":0,"m":106,"p":[[2692,-281,2716,-234,2721,-209,2723,-188,2718,-162]]},{"n":"Twister","a":"Ramshead","g":1,"m":417,"p":[[2600,-1931,2601,-1878,2598,-1821,2598,-1763,2607,-1696,2627,-1612,2655,-1517,2665,-1459,2668,-1428]]},{"n":"Vagabond","a":"Snowdon","g":1,"m":453,"p":[[2235,-1964,2235,-1954,2222,-1925,2216,-1900,2215,-1877,2207,-1850,2197,-1823,2192,-1795,2183,-1775,2162,-1747,2142,-1722,2121,-1705,2110,-1696,2097,-1685,2090,-1676,2082,-1660,2078,-1646,2073,-1632,2064,-1610,2070,-1595,2085,-1560,2095,-1524,2099,-1502]]},{"n":"Valley Plunge","a":"Skye Peak","g":2,"m":225,"p":[[1455,3918,1453,3945,1450,3999,1449,4060,1447,4127,1442,4197]]},{"n":"Vertigo - Headwall","a":"Skye Peak","g":3,"m":192,"p":[[1068,260,1093,278,1113,297,1134,314,1154,347,1169,381,1194,416]]},{"n":"Vertigo - Lower","a":"Skye Peak","g":2,"m":617,"p":[[1194,416,1203,433,1219,472,1238,498,1269,534,1295,572,1322,606,1343,643,1365,690,1381,731,1406,781,1428,829,1447,874,1469,916,1494,964,1514,999,1523,1026]]},{"n":"Wildfire","a":"Bear Mountain","g":2,"m":1218,"p":[[197,567,217,563,243,571,261,582,279,607,293,643,315,682,342,734,365,767,393,798,425,822,463,837,481,848,493,856,511,875,527,892,554,933,558,965,559,1010,554,1057,542,1089,529,1119,510,1139,493,1160,470,1191,444,1223,423,1252,405,1289,393,1334,379,1362,363,1381,338,1396,317,1418,304,1441,289,1464,271,1487,251,1510,242,1530,237,1558,237,1590,241,1623]]},{"n":"Yodeler","a":"Snowshed","g":0,"m":857,"p":[[1762,252,1784,250,1808,252,1843,257,1880,265,1922,277,1953,285,1975,286,2015,287,2035,280,2054,268,2070,248,2083,240,2112,233,2123,235,2150,242,2179,250,2213,250,2246,247,2274,239,2308,225,2345,208,2374,200,2402,198,2437,200,2446,201,2486,201,2514,206]]}];
+const imageSource="/killington/forest.webp";
+
+const ink='#162d38', colors=['#079359','#1778d6','#233547','#101b27','#d75031'], levels=['Easy','Intermediate','Advanced','Expert','Lift'];
+const peakData=[
+ [232,-1268,'Killington Peak','4,241 ft'],[1420,-806,'Snowdon','3,592 ft'],[2320,-445,'Ramshead','3,610 ft'],
+ [-140,-247,'Skye Peak','3,800 ft'],[-1010,-10,'Bear Mountain','3,262 ft'],[-2050,202,'Sunrise','2,456 ft']
+];
+const lodges=[[905,176,'K-1 Lodge'],[-1395,565,'Bear Mountain Lodge'],[1290,892,'Snowshed Lodge'],[1515,718,'Ramshead Lodge'],[-1295,2426,'Skyeship Base']];
+const featured=['Superstar','Outer Limits','Great Eastern','Great Northern','Easy Street','Solitude','Cascade','Caper','Snowshed Slope','Skyeburst - Upper','Header','Rime','Bear Cub','Chute','Wildfire','Devil\'s Fiddle','Cruise Control','Skyelark - Upper','Sun Dog','Home Stretch - Upper','Squeeze Play','Needle\'s Eye','Ridge Run','Bear Trax','Snowdon Six Express','K-1 Express Gondola'];
+let stretch=1;function project(a,b){return [(a-1000)*.96216-b*.403,((a-1000)*.5555+b*.698)*.74*stretch]}
+function limit(v,a,b){return Math.max(a,Math.min(b,v))}
+function extents(pts){
+ let b=[Infinity,Infinity,-Infinity,-Infinity];for(const [x,y] of pts){b[0]=Math.min(x,b[0]);b[2]=Math.max(x,b[2]);b[1]=Math.min(y,b[1]);b[3]=Math.max(y,b[3])}return b
+}
+function shape(){for(const [i,f] of data.entries()){
+ f.id=i;f.lift=f.g===4;f.paths=f.p.map((coords,idx)=>{const pts=[];let len=0;for(let j=0;j<coords.length;j+=2){let [x,y]=project(coords[j],coords[j+1]),last=pts.at(-1);if(last)len+=Math.hypot(last[0]-x,last[1]-y);pts.push([x,y,len])}return {pts,len,g:f.grades?.[idx]??f.g}}).sort((a,b)=>b.len-a.len);
+ f.bounds=extents(f.paths.flatMap(p=>p.pts));const pr=featured.indexOf(f.n);f.priority=pr<0?(f.lift?46:60)-Math.min(f.m,3000)*.004:pr;f.fullPaths=f.paths;f.fullBounds=f.bounds
+}
+}
+shape();
+const sorted=data.slice().sort((a,b)=>a.priority-b.priority),trails=data.filter(f=>!f.lift),lifts=data.filter(f=>f.lift);
+let totalBounds=extents(data.flatMap(f=>f.paths.flatMap(p=>p.pts)));
+function along(p,d){
+ let pts=p.pts;d=limit(d,0,p.len);
+ for(let i=1;i<pts.length;i++){let a=pts[i-1],b=pts[i];if(b[2]>=d){const t=(d-a[2])/Math.max(.00001,b[2]-a[2]);return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}}
+ return pts.at(-1)
+}
+function nearest(x,y,ax,ay,bx,by){
+ const u=bx-ax,v=by-ay,b=limit(((x-ax)*u+(y-ay)*v)/(u*u+v*v||1),0,1);return Math.hypot(x-ax-u*b,y-ay-v*b)
+}
+function drawMap(c,img,S){
+ const {W,H,z,x,y,small,active,hover,labels,places,relief}=S,ratio=limit((z/.19)**.4,.72,2.5),lw=limit(z*6+1.32,small?1.35:1.9,5.8),lc=limit(lw*.74,1.4,3.5),dpr=S.dpr||1;
+ const screen=([a,b])=>[x+a*z,y+b*z];
+ c.setTransform(dpr,0,0,dpr,0,0);
+ c.fillStyle=relief?'#c7dedd':'#e8f1f2';c.fillRect(0,0,W,H);
+ if(relief&&img&&img.width){
+ const a=x-5120*z,b=y-3500*z*stretch,w=10240*z,h=8000*z*stretch;
+ for(let r=Math.floor(-b/h);r<=Math.floor((H-b)/h);r++)for(let q=Math.floor(-a/w);q<=Math.floor((W-a)/w);q++){
+  c.save();c.translate(a+q*w+(q%2?w:0),b+r*h+(r%2?h:0));c.scale(q%2?-1:1,r%2?-1:1);c.drawImage(img,0,0,w+.3,h+.3);c.restore()
+ }
+}
+ c.lineJoin=c.lineCap='round';
+ const route=(f,color,width,opacity=1,dash=[])=>{
+ c.globalAlpha=opacity;c.beginPath();
+ for(const p of f.paths){for(let i=0;i<p.pts.length;i++){const a=p.pts[i];if(!i)c.moveTo(x+a[0]*z,y+a[1]*z);else c.lineTo(x+a[0]*z,y+a[1]*z)}}
+ c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.stroke();c.setLineDash([]);c.globalAlpha=1
+ };
+ const dot=(a,b,r,fill,stroke,th=1)=>{c.beginPath();c.arc(a,b,r,0,Math.PI*2);c.fillStyle=fill;c.fill();if(stroke){c.lineWidth=th;c.strokeStyle=stroke;c.stroke()}};
+ const inView=f=>x+f.bounds[0]*z<W+20&&y+f.bounds[1]*z<H+20&&x+f.bounds[2]*z>-20&&y+f.bounds[3]*z>-20;
+ const lines=trails.filter(f=>inView(f)&&(!S.strict||S.on(f))),cars=lifts.filter(l=>S.on(l)&&inView(l)),visible=lines.filter(l=>S.on(l));
+ for(const f of lines)route(f,'#7caaa6',limit(44*z,4,80)+1,.24);
+ for(const f of lines)route(f,'#faffff',limit(44*z,4,80),.96);
+ const chosen=active||hover,focus=f=>chosen&&chosen!==f?(active ? .32 : .62):1;
+ for(const f of visible){for(const p of f.paths)route({paths:[p]},colors[p.g],lw,focus(f),p.g===3?[lw*2.1,lw*1.52]:[])}
+ const boxes=[],hits=[],pins=[];
+ function free(a,b,w,h,m=0){return a-w/2>5&&a+w/2<W-5&&b-h/2>4&&b+h/2<H-5&&!boxes.some(([l,t,r,u])=>a+w/2+m>l&&a-w/2-m<r&&b+h/2+m>t&&b-h/2-m<u)}
+ function reserve(a,b,w,h,f){const r=[a-w/2,b-h/2,a+w/2,b+h/2,f];boxes.push(r);if(f)hits.push(r)}
+ function text(t,x,y,size,weight,color,outline=3.5){
+ c.textAlign='center';c.textBaseline='middle';c.font=weight+' '+size.toFixed(2)+'px "Segoe UI", Arial, sans-serif';c.strokeStyle='rgba(252,255,255,.96)';c.lineWidth=outline;if(outline)c.strokeText(t,x,y);c.fillStyle=color;c.fillText(t,x,y)}
+ for(const f of cars){
+  const path=f.paths[0].pts,alpha=focus(f);
+  route(f,'#fff',lc+2.2,.91*alpha);route(f,colors[4],lc,alpha);
+  c.globalAlpha=alpha;
+  let m=f.paths[0].len*z,count=Math.floor(m/25);
+  for(let i=1;i<count;i++){
+   const [ax,ay]=screen(along(f.paths[0],f.paths[0].len*i/count));dot(ax,ay,lc*.85,'#d75031')
+  }
+  for(let p of [path[0],path.at(-1)]){const [a,b]=screen(p);dot(a,b,lc+1.15,'#fff',colors[4],1.8)}
+  c.globalAlpha=1
+ }
+ if(chosen&&S.on(chosen)){
+ let f=chosen;route(f,'#142a34',lw+7,.89);route(f,'#ffd952',lw+4);route(f,colors[f.g],lw);
+ for(let p of f.paths){for(let q of [p.pts[0],p.pts.at(-1)]){let [a,b]=screen(q);dot(a,b,5.2,'#fff',ink,2.6);dot(a,b,2.2,colors[f.g])}}
+ }
+ if(S.trip){for(const [point,dy] of [[S.trip.path.pts[0],-23],[S.trip.path.pts.at(-1),23]]){const [a,b]=screen(point);reserve(a,b+dy,60,29)}}
+ if(places){
+  for(const [u,v,n,e] of peakData){
+   const [a,b]=screen([u,v*stretch]);if(a<0||a>W||b<0||b>H)continue;
+   const tiny=z<.115||(small&&z<.17),fs=tiny?11:limit(13*ratio,13,17);
+   const wd=n.length*fs*.675+10,ht=tiny?15:36;
+   if(!free(a,b-(tiny?17:29),wd,ht,2))continue;
+   const by=b-(tiny?17:29);
+   reserve(a,by,wd,ht);reserve(a,b,18,16);
+   c.fillStyle=ink;c.strokeStyle='#fff';c.lineWidth=2.8;c.beginPath();c.moveTo(a-8,b+4);c.lineTo(a,b-9);c.lineTo(a+8,b+4);c.closePath();c.stroke();c.fill();
+   c.fillStyle='white';c.beginPath();c.moveTo(a-3,b-1.5);c.lineTo(a,b-6);c.lineTo(a+3,b-1.5);c.lineTo(a,b-2.7);c.fill();
+   text(n.toUpperCase(),a,by-(tiny?0:7),fs,800,'#132e3a',4.6);
+   if(!tiny)text(e,a,by+9,12,700,'#2e4c56',3.8);
+   pins.push([a,by,wd,ht,n],[a,b,19,17,n])
+  }
+  if(!small||z>.115||S.strict&&z>.095)for(const [u,v,n] of lodges){
+   let [a,b]=screen([u,v*stretch]);const w=n.length*7.4+8;if(a<8||a>W-8||b<9||b>H-10)continue;
+   const place=[[0,22],[w/2+16,0],[-w/2-16,0],[0,-24]].find(([da,db])=>free(a+da,b+db,w,17,3));if(!place)continue;
+   const [da,db]=place;reserve(a,b,22,22);reserve(a+da,b+db,w,17);
+   c.fillStyle=ink;c.strokeStyle='white';c.lineWidth=2;c.beginPath();c.roundRect(a-9,b-9,18,18,4);c.stroke();c.fill();
+   c.beginPath();c.moveTo(a-5,b-1);c.lineTo(a,b-5);c.lineTo(a+5,b-1);c.lineTo(a+4,b-1);c.lineTo(a+4,b+4);c.lineTo(a+1,b+4);c.lineTo(a+1,b+1);c.lineTo(a-1,b+1);c.lineTo(a-1,b+4);c.lineTo(a-4,b+4);c.lineTo(a-4,b-1);c.fillStyle='white';c.fill();
+   text(n,a+da,b+db,12.5,700,ink,4.1)
+  }
+ }
+ if(S.trip){
+  const pp=S.trip.path,seg={paths:[pp]};
+  route(seg,'#122c35',10,.98);route(seg,'#fff',7.3);route(seg,'#ffd045',5.1);
+  for(let d=38/z;d<pp.len-27/z;d+=68/z){
+   const [a,b]=screen(along(pp,d)),[u,v]=screen(along(pp,d+5/z));
+   c.save();c.translate(a,b);c.rotate(Math.atan2(v-b,u-a));c.beginPath();c.moveTo(-3,-3.4);c.lineTo(1,0);c.lineTo(-3,3.4);c.strokeStyle='#13393a';c.lineWidth=2.4;c.stroke();c.restore()
+  }
+  for(const [point,title] of [[pp.pts[0],'TOP'],[pp.pts.at(-1),'BASE']]){
+   const [a,b]=screen(point);dot(a,b,6,'#fff',ink,2.6);dot(a,b,2.9,'#e9a00d');
+   const w=title==='TOP'?39:46,xx=limit(a,w/2+6,W-w/2-6), yy=b+(title==='TOP'?-23:23);
+   c.beginPath();c.roundRect(xx-w/2,yy-10,w,20,6);c.fillStyle=ink;c.fill();text(title,xx,yy+.5,11,800,'#fff',0)
+  }
+ }
+
+ const order=chosen?[chosen,...sorted.filter(f=>f!==chosen)]:sorted;
+ if(labels)for(const f of order){
+  if(!inView(f)||!S.on(f)||chosen&&chosen!==f&&active&&z<.3)continue;
+  const p=f.paths[0],m=p.len*z,selected=chosen===f;
+  if(m<52&&!selected||small&&!S.strict&&z<.11&&f.priority>12)continue;
+  let name=f.n.replace(' - ',' · ').replace('Skyeship Express Gondola Stage ','Skyeship ').replace(' Express Quad',' Express').replace('K-1 Express Gondola','K-1 Gondola');
+  const size=selected?14:limit(12+Math.log2(z/.155),11.5,15);
+  c.font='700 '+size.toFixed(2)+'px "Segoe UI", Arial, sans-serif';
+  const w=c.measureText(name).width+10,hh=size+5;
+  if(m<w*.95&&!selected)continue;
+  for(const t of [.5,.34,.67,.22,.78]){
+   const [a,b]=screen(along(p,p.len*t));
+   const [a1,b1]=screen(along(p,p.len*t-w*.45/z)),[a2,b2]=screen(along(p,p.len*t+w*.45/z));
+   let ang=Math.atan2(b2-b1,a2-a1);if(ang>Math.PI/2)ang-=Math.PI;if(ang< -Math.PI/2)ang+=Math.PI;
+   const sn=Math.sin(ang),cs=Math.cos(ang);
+   const ww=Math.abs(w*cs)+Math.abs(hh*sn),ht=Math.abs(w*sn)+Math.abs(hh*cs);
+   const offset=S.trip?17:selected?15:10;
+   let xx=a+sn*offset,yy=b-cs*offset;
+   if(!free(xx,yy,ww,ht,selected?0:5))continue;
+   reserve(xx,yy,ww,ht);hits.push([xx,yy,w/2,hh/2,f,ang]);
+   c.save();c.translate(xx,yy);c.rotate(ang);c.globalAlpha=active&&!selected ? .76 : 1;
+   text(name,0,0,size,700,selected?ink:f.lift?'#ac3925':p.g===0?'#08613e':p.g===1?'#135791':'#182c36',selected?5:3.6);c.restore();
+   break
+  }
+ }
+ return {hits,pins}
+}
+
+const $=id=>document.getElementById(id),all=selector=>Array.from(document.querySelectorAll(selector)),atlas=$('atlas'),ctx=atlas.getContext('2d'),pic=new Image(),body=document.body;
+const tabs=all('[data-tab]'),gradeBtns=all('[data-grade]'),mq=matchMedia('(max-width:760px)'), motion=matchMedia('(prefers-reduced-motion: reduce)');
+const S={W:0,H:0,z:1,x:0,y:0,dpr:1,small:mq.matches,active:null,hover:null,labels:true,relief:true,places:true,lines:true};
+const bookmarkKey='killington-map-saved-v1',saved=new Set(),grades=new Set();
+try{for(const n of JSON.parse(localStorage.getItem(bookmarkKey)||'[]'))if(data.some(f=>f.n===n))saved.add(n)}catch{}
+let tab=0,sort=0,results=[],hits=[],pins=[],visible=new Set(data),query='',lastArea='',pending=0,minZ=.05,maxZ=2.5,anim=0,beforeSelect=null,infoTimer;
+const svg=n=>'<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-'+n+'"/></svg>';
+const badge=f=>'<span class="grade g'+f.g+'" role="img" aria-label="'+(f.t||levels[f.g])+'">'+(f.lift?svg(f.t==='Gondola'?'gondola':'lift'):f.g===3?'<i></i><i></i>':'<i></i>')+'</span>';
+const dist=f=>{const m=f.drawMeters??f.m;return m<161?Math.round(m*3.28084).toLocaleString('en-US')+' ft':(m/1609.344).toFixed(2)+' mi'};
+const norm=s=>s.toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]/g,'');
+
+// Published lift and trail indicators, kept separate from route geometry.
+const resortURL='https://killington.com/lifts-and-trails-status';
+const originalReport={"at":"2026-12-28T15:52:00-05:00","kind":"Snapshot","entries":[["North Ridge Quad",1,"North Ridge","open"],["East Fall - Upper",0,"North Ridge","open","Reserved for an event from noon to 4 PM."],["Powerline",0,"North Ridge","closed"],["Reason",0,"North Ridge","open"],["Ridge Run - Lower",0,"North Ridge","closed"],["Ridge Run - Upper",0,"North Ridge","closed"],["Rime",0,"North Ridge","open"],["Reason Park",0,"North Ridge","closed"],["Learn To Carpet",1,"Snowshed","open"],["Snowshed Double",1,"Snowshed","closed","Scheduled until 2 PM."],["Snowshed Express Quad",1,"Snowshed","open"],["Highlander",0,"Snowshed","open"],["Idler",0,"Snowshed","closed"],["Learn-to-Ski & Snowboard Area",0,"Snowshed","open"],["Snowshed Slope",0,"Snowshed","open"],["Yodeler",0,"Snowshed","closed"],["Progression Carpet I",1,"Ramshead","open"],["Ramshead Express Quad",1,"Ramshead","open"],["Alpine Training Venue",0,"Ramshead","closed"],["Caper",0,"Ramshead","open"],["Easy Street",0,"Ramshead","closed"],["Easy Street Park",0,"Ramshead","closed"],["Header",0,"Ramshead","closed"],["Lil' Stash",0,"Ramshead","closed"],["Squeeze Play",0,"Ramshead","closed"],["Timberline",0,"Ramshead","closed"],["Timberline Park",0,"Ramshead","closed"],["Treezy",0,"Ramshead","closed"],["Twister",0,"Ramshead","closed"],["K-1 Express Gondola",1,"Killington Peak","open"],["Anarchy",0,"Killington Peak","closed"],["Bear Trax - Lower",0,"Killington Peak","closed"],["Bear Trax - Upper",0,"Killington Peak","closed"],["Blue Heaven",0,"Killington Peak","closed"],["Cascade",0,"Killington Peak","closed"],["Cascade - Headwall",0,"Killington Peak","closed"],["Catwalk - Lower",0,"Killington Peak","closed"],["Catwalk - Upper",0,"Killington Peak","closed"],["Escapade",0,"Killington Peak","closed"],["FIS",0,"Killington Peak","closed"],["Flume",0,"Killington Peak","closed"],["Great Northern - Upper",0,"Killington Peak","open"],["Helter Skelter",0,"Killington Peak","closed"],["Home Run",0,"Killington Peak","closed"],["Spillway",0,"Killington Peak","closed"],["Canyon Quad",1,"Canyon","closed"],["Big Dipper",0,"Canyon","closed"],["Cascade - Runout",0,"Canyon","closed"],["Double Dipper - Lower",0,"Canyon","closed"],["Double Dipper - Upper",0,"Canyon","open"],["Downdraft - Headwall",0,"Canyon","closed"],["Downdraft - Lower",0,"Canyon","closed"],["Downdraft - Middle",0,"Canyon","closed"],["Downdraft - Upper",0,"Canyon","closed"],["East Fall - Lower",0,"Canyon","closed"],["High Traverse",0,"Canyon","closed"],["Bear Mountain Quad",1,"Bear Mountain","closed"],["Bear Claw",0,"Bear Mountain","closed"],["Bear Cub",0,"Bear Mountain","closed"],["Bearly",0,"Bear Mountain","closed"],["Centerpiece",0,"Bear Mountain","closed"],["Devil's Den",0,"Bear Mountain","closed"],["Devil's Fiddle",0,"Bear Mountain","closed"],["Dream Maker",0,"Bear Mountain","closed"],["Dream Maker - Headwall",0,"Bear Mountain","closed"],["Growler",0,"Bear Mountain","closed"],["OL Express",0,"Bear Mountain","closed"],["Outer Limits",0,"Bear Mountain","closed"],["Ridgeview",0,"Bear Mountain","closed"],["Shorty",0,"Bear Mountain","closed"],["Skye Peak Liftline",0,"Bear Mountain","closed"],["Skyeburst - Lower",0,"Bear Mountain","closed"],["Skyeburst - Middle",0,"Bear Mountain","closed"],["Snowshed Crossover",0,"Bear Mountain","closed"],["Space Walk",0,"Bear Mountain","closed"],["Stashway",0,"Bear Mountain","closed"],["Superpipe Trail",0,"Bear Mountain","closed"],["The Northway",0,"Bear Mountain","closed"],["The Stash",0,"Bear Mountain","closed"],["Wildfire - Lower",0,"Bear Mountain","closed"],["Wildfire - Upper",0,"Bear Mountain","closed"],["Needle's Eye Express Quad",1,"Skye Peak","closed","Scheduled until 3 PM."],["Northbrook Quad",1,"Skye Peak","open"],["Skye Peak Express Quad",1,"Skye Peak","closed"],["Skyeship Express Gondola Stage I",1,"Skye Peak","closed"],["Skyeship Express Gondola Stage II",1,"Skye Peak","open"],["Superstar Six",1,"Skye Peak","open"],["Bittersweet - Lower",0,"Skye Peak","open"],["Bittersweet - Upper",0,"Skye Peak","open"],["Carpenter's Run",0,"Skye Peak","closed"],["Chunnel",0,"Skye Peak","closed"],["Cruise Control - Lower",0,"Skye Peak","open"],["Cruise Control - Upper",0,"Skye Peak","open"],["Dream Maker",0,"Skye Peak","closed"],["Field Goal",0,"Skye Peak","closed"],["Gateway",0,"Skye Peak","closed"],["Great Eastern - Lower",0,"Skye Peak","closed"],["Great Eastern - Upper",0,"Skye Peak","open","Open from Upper Bittersweet to Upper Cruise Control"],["Grizzly",0,"Skye Peak","closed"],["High Road - Lower",0,"Skye Peak","closed"],["High Road - Upper",0,"Skye Peak","open"],["Home Stretch - Lower",0,"Skye Peak","closed"],["Home Stretch - Upper",0,"Skye Peak","closed"],["Juanita",0,"Skye Peak","closed"],["Julio",0,"Skye Peak","closed"],["Launch Pad",0,"Skye Peak","closed"],["Ledgewood Yurt Trail",0,"Skye Peak","closed"],["Low Road",0,"Skye Peak","closed"],["Needles Eye - Lower",0,"Skye Peak","closed"],["Needles Eye - Middle",0,"Skye Peak","closed"],["Needles Eye - Upper",0,"Skye Peak","closed"],["Nivis Walk",0,"Skye Peak","closed"],["Northbrook Trail - Upper",0,"Skye Peak","closed"],["Northbrook Trail - Lower",0,"Skye Peak","closed"],["Nowhere",0,"Skye Peak","closed"],["Old Superstar",0,"Skye Peak","closed"],["Ovation - Headwall",0,"Skye Peak","closed"],["Ovation - Lower",0,"Skye Peak","closed"],["Ovation - Middle",0,"Skye Peak","closed"],["Panic Button",0,"Skye Peak","closed"],["Skye Hawk - Lower",0,"Skye Peak","closed"],["Skye Hawk - Upper",0,"Skye Peak","closed"],["Skyebits",0,"Skye Peak","closed"],["Skyeburst - Upper",0,"Skye Peak","closed"],["Skyelark - Lower",0,"Skye Peak","closed"],["Skyelark - Upper",0,"Skye Peak","open"],["Skyewalker",0,"Skye Peak","closed"],["Somewhere",0,"Skye Peak","closed"],["South Ridge Link",0,"Skye Peak","closed"],["Stitch Line",0,"Skye Peak","closed"],["Superstar - Headwall",0,"Skye Peak","closed"],["Superstar - Middle",0,"Skye Peak","closed"],["Superstar - Lower",0,"Skye Peak","closed"],["The Stairs",0,"Skye Peak","closed"],["The Stash",0,"Skye Peak","closed"],["Thimble",0,"Skye Peak","closed"],["Touch Down",0,"Skye Peak","closed"],["Valley Plunge",0,"Skye Peak","closed"],["Vertigo - Headwall",0,"Skye Peak","closed"],["Vertigo - Lower",0,"Skye Peak","closed"],["Sunrise Village Triple",1,"Sunrise","closed"],["Bear View",0,"Sunrise","closed"],["Rendezvous",0,"Sunrise","closed"],["Sun Dog",0,"Sunrise","closed"],["Sunrise Trail",0,"Sunrise","closed"],["South Ridge Quad",1,"South Ridge","closed"],["Breakaway",0,"South Ridge","closed"],["Escape",0,"South Ridge","closed"],["Jug Handle",0,"South Ridge","closed"],["Pipe Dream - Lower",0,"South Ridge","closed"],["Pipe Dream - Upper",0,"South Ridge","closed"],["Roundabout",0,"South Ridge","closed"],["Roundabout Glade",0,"South Ridge","closed"],["Sassafras",0,"South Ridge","closed"],["Solitude",0,"South Ridge","closed"],["The Jug - Lower",0,"South Ridge","closed"],["The Jug - Upper",0,"South Ridge","closed"],["Snowdon Quad",1,"Snowdon","open"],["Snowdon Six Express",1,"Snowdon","closed","Closed for snowmaking repairs on Lower Chute. Snowdon Quad ran in its place."],["Bunny Buster - Lower",0,"Snowdon","open"],["Bunny Buster - Upper",0,"Snowdon","open"],["Chop Chop",0,"Snowdon","closed"],["Chute - Lower",0,"Snowdon","open"],["Chute - Middle",0,"Snowdon","open"],["Chute - Upper",0,"Snowdon","closed"],["Conclusion - Lower",0,"Snowdon","closed"],["Conclusion - Upper",0,"Snowdon","closed"],["Frolic",0,"Snowdon","closed"],["Full House",0,"Snowdon","closed"],["Great Bear - Lower",0,"Snowdon","closed"],["Great Bear - Upper",0,"Snowdon","closed"],["Great Northern - Lower",0,"Snowdon","open"],["Great Northern - Middle",0,"Snowdon","open","Closed after the first tunnel at Middle Chute."],["Highline Race Trail",0,"Snowdon","closed"],["Killink",0,"Snowdon","open"],["Low Rider",0,"Snowdon","closed"],["Mouse Run - Lower",0,"Snowdon","closed"],["Mouse Run - Upper",0,"Snowdon","open"],["Mouse Run Park",0,"Snowdon","open"],["Mouse Trap",0,"Snowdon","open"],["North Star",0,"Snowdon","closed"],["Patsy's",0,"Snowdon","closed"],["Racer's Edge",0,"Snowdon","closed"],["Royal Flush - Lower",0,"Snowdon","closed"],["Royal Flush - Upper",0,"Snowdon","closed"],["Scarecrow",0,"Snowdon","closed"],["The Throne",0,"Snowdon","closed"],["Tin Man",0,"Snowdon","closed"],["Vagabond",0,"Snowdon","closed"],["Edgemont / Whiffletree",0,"Condo Trails","closed"],["Fall Line",0,"Condo Trails","closed"],["Highridge",0,"Condo Trails","closed"],["Trail Creek",0,"Condo Trails","closed"]],"ends":"2026-12-28T16:00:00-05:00","segments":[["Bear Claw to Shorty","closed"],["Bear Claw to Sundog (Bear Cub)","closed"],["Bear Mountain Quad to Bear Claw","closed"],["Bear Trax - Lower","closed"],["Bear Trax to Pipe Dream (South Ridge Link)","closed"],["Bear View","closed"],["Bearly","closed"],["Bittersweet to Panic Button (Great Eastern - Upper)","open"],["Carpenter's Run","closed"],["Compressor pad to top of F10 Carpet (Learn-to-Ski Area)","open"],["Dream maker to Great Eastern","closed"],["Entrance (Northbrook Trail - Lower)","closed"],["Exit (Northbrook Trail - Lower)","closed"],["Field Goal","closed"],["Frolic to Header (Easy Street)","closed"],["Gateway to Beartrax (South Ridge Link)","closed"],["Great Eastern to North Brook Quad","closed"],["Great Northern to Great Northern","open"],["Great Northern to Great Northern – Cat Yard","open"],["Green Trail (Great Eastern - Lower)","closed"],["Header to Lil Stash (Easy Street)","closed"],["Header to Ramshead Base (Easy Street)","closed"],["Header to Swirl to Header (Easy Street)","closed"],["Highlander","open"],["Highridge","closed"],["Idler","closed"],["Intermediate Pitch (Great Eastern - Lower)","closed"],["Lil Stash Terrain Park (Easy Street)","closed"],["Lower Cruise Control to Northbrook Crossover (Great Eastern - Upper)","closed"],["Middle Segment (Northbrook Trail - Lower)","closed"],["Northbrook Crossover to Bearly (Great Eastern - Upper)","closed"],["Panic Button to Lower Cruise Control (Great Eastern - Upper)","open"],["Ramshead Express to Frolic (Easy Street)","closed"],["Ramshead Express to Great Northern","open"],["RBU to compressor pad (Learn-to-Ski Area)","open"],["Rendezvous","closed"],["Ridgeview","closed"],["Shorty to Dream Maker","closed"],["Skyewalker","closed"],["Snowdon 3 to Snowdon 4 (Great Northern - Lower)","closed"],["Snowdon 4 to Ramshead Base (Great Northern - Lower)","open"],["Snowshed Slope","open"],["Sun Dog","closed"],["Sundog to Bear Base (Bear Cub)","closed"],["Sunrise Trail","closed"],["Timberline to Header (Easy Street)","closed"],["Top of F10 Carpet to Snowshed Base (Learn-to-Ski-Area)","open"],["Top of Superstar to Bittersweet (Great Eastern - Upper)","closed"],["Trail Creek","closed"],["Treezy","closed"],["Yodeler","closed"],["Alpine Training Venue","closed"],["Astroland to Great Northern (Timberline)","closed"],["Bear Booster to Viper Pit (Bear Claw)","closed"],["Bear Cub to Bear Booster (Bear Claw)","closed"],["Bear Quad entrance (Bear Claw)","closed"],["Bear Trax to Blue Heaven (Pipe Dream)","closed"],["Bear Trax to Nivis Walk (Launch Pad)","closed"],["Bear Trax to Rime (Great Northern - Upper)","open"],["Bittersweet - Lower","open"],["Bittersweet to Highlander (Low Road)","closed"],["Bittersweet to Northbrook Quad Unload (High Road - Upper)","open"],["Blue Heaven","closed"],["Blue Heaven to Escape (Pipe Dream)","closed"],["Blue Heaven to Sassafras","closed"],["Blue Heaven to Sassafras","closed"],["Breakaway to Pipe Dream (Escape)","closed"],["Bunny Buster - Lower","open"],["Bunny Buster - Upper","open"],["Carpenter's Run to Great Eastern (Home Stretch - Upper)","closed"],["Cascade to Beartrax (High Traverse)","closed"],["Catwalk - Lower","closed"],["Chute - Lower","open"],["Chute - Middle","open"],["Crossover to Great Eastern (Cruise Control - Upper)","open"],["Cruise Control - Lower","open"],["D'maker Headwall to D'Maker (The Northway)","closed"],["Double Dipper - Upper","open"],["Downdraft to Cascade (High Traverse)","closed"],["Dream Maker to Great Eastern (Home Stretch - Upper)","closed"],["East Fall - Upper","open"],["Easy Street to Astroland (Timberline)","closed"],["Edgemont / Whiffletree","closed"],["Fall Line","closed"],["Farbman's to Great Eastern (Home Stretch - Lower)","closed"],["FIS","closed"],["Full House","closed"],["Ge to Farbman's (Home Stretch - Lower)","closed"],["GE to Valley Plunge (Touch Down)","closed"],["Great Bear - Upper","closed"],["Great Bear to Upper Bunny (Chute – Lower)","closed"],["Great Eastern to Bear Trax (Gateway)","closed"],["Great Eastern to Launchpad (Skyelark - Upper)","open"],["Great Eastern to Northbrook Crossover (Home Stretch - Upper)","closed"],["Great Northern to North Ridge III (Killink)","open"],["Great Northern to North Ridge Triple","open"],["Great Northern to top of South Ridge","closed"],["Grizzly","closed"],["Grizzly to Bear Base (Dream Maker)","closed"],["Header","closed"],["High Road - Lower","closed"],["Highlander to Highlander (Low Road)","closed"],["Home Run","closed"],["Home Stretch to Skyeburst cop-out (Dream Maker)","closed"],["Killink to Middle Chute (Great Northern - Middle)","open"],["Launchpad to South Ridge Link (Bear Trax)","closed"],["Launchpad to Superstar cut-through (Skyelark - Upper)","open"],["Ledgewood Yurt Trail","closed"],["Lower Caper to Snowdon Triple","open"],["Lower Chunnel (Chunnel)","closed"],["Lower entrance to Vertigo Headwall (Bittersweet - Upper)","open"],["Lower Ridge Run to Killink (Great Northern - Upper)","open"],["Middle Caper to Lower Caper","open"],["Middle Chute to Middle Caper","closed"],["Mouse Run - Lower","closed"],["Mouse Run - Upper","open"],["Needles Eye - Lower","closed"],["Needles Eye - Middle","closed"],["NEX unload to B'Sweet (Bittersweet - Upper)","open"],["Nivis Walk","closed"],["Nivis Walk to Ovation (Launch Pad)","closed"],["North Ridge to Downdraft (High Traverse)","closed"],["North Ridge Triple to Great Northern","open"],["Northbrook Crossover to Carpenter's Run (Home Stretch - Upper)","closed"],["Northbrook Trail - Upper","closed"],["Northway to Home Stretch (Dream Maker)","closed"],["Ovation to Superstar (Launch Pad)","closed"],["Pipe Dream - Lower","closed"],["Pipe Dream to Bear Trax - Lower (Escape)","closed"],["Pipe Dream to Bear Trax - Upper (Escape)","closed"],["Reason","open"],["Ridge Run - Lower","closed"],["Rime to Lwr. Ridge Run (Great Northern - Upper)","open"],["Royal Flush - Upper","closed"],["Sassafras","closed"],["Sassafras to Bear Cub","closed"],["Shorty","closed"],["Skyburst to D'Maker Headwall (The Northway)","closed"],["Skye Hawk - Lower","closed"],["Skyeburst - Lower","closed"],["Skyeburst - Upper","closed"],["Skyeburst cop-out to Superpipe Trail (Dream Maker)","closed"],["Skyelark to Bittersweet (High Road - Upper)","open"],["Skyeship tower 5 to Valley Plunge (Touch Down)","closed"],["Snowdon 3 to Snowdon 4 (Great Northern - Middle)","open"],["Snowdon 6 to Great Bear (Chute – Lower)","closed"],["Snowdon Quad to Caper (Frolic)","closed"],["South Ridge Link to Bear Cub (Bear Trax)","closed"],["Squeeze Play","closed"],["Stashway","closed"],["Steep Pitch (Bittersweet - Upper)","open"],["Superpipe Trail","closed"],["Superpipe Trail to Bear Base (Dream Maker)","closed"],["Superstar cut-through to High Road (Skyelark - Upper)","open"],["Superstar to Bittersweet (Launch Pad)","closed"],["Superstar to Great Eastern (Skyelark - Upper)","open"],["Superstar to Skyelark (High Road - Upper)","closed"],["Superstar Unload to Great Eastern (Gateway)","closed"],["The Jug - Upper","closed"],["The Jug to Pipe Dream (Escape)","closed"],["The Stash Woods (The Stash)","closed"],["To Great Eastern (The Northway)","closed"],["To Header (Frolic)","closed"],["To Needle's Eye (Chunnel)","closed"],["To Superstar (Skyelark - Upper)","closed"],["Top of South Ridge to Launchpad (Bear Trax)","closed"],["Top to Bear Trax (Great Northern - Upper)","open"],["Trail (The Stash)","closed"],["Twister","closed"],["Upper entrance off GE (Bittersweet - Upper)","open"],["Upper mouse to Great Northern (Killink)","open"],["Vagabond","closed"],["Valley Plunge to Great Eastern (Touch Down)","closed"],["Viper Pit to Anti-Venom (Bear Claw)","closed"],["Vista Deck to Crossover (Cruise Control - Upper)","open"],["Bearfire to Anti Venom (Wildfire - Upper)","closed"],["Chop Chop","closed"],["Crossover to Fox Run (Stitch Line)","closed"],["East Fall - Lower","closed"],["East Fall to bottom of Spillway (Cascade Runout)","closed"],["Escape to Jug Handle (The Jug - Lower)","closed"],["Escape to The Jug (Breakaway)","closed"],["Fox Run to Needle's Eye (Stitch Line)","closed"],["Frostline to North Way (Dream Maker - Headwall)","closed"],["Gn to Racer's Edge (Royal Flush - Lower)","closed"],["Great Bear - Lower","closed"],["Great Eastern to Frostline (Dream Maker - Headwall)","closed"],["Great Northern to Home Run (Downdraft - Upper)","closed"],["Helter Skelter","closed"],["High Traverse to Great Northern (Downdraft - Upper)","closed"],["Highline","closed"],["Highline Race Trail","closed"],["Highline to Mouse Trap (Racer's Edge)","closed"],["Jug Handle","closed"],["Jug Handle to Sassifrass (The Jug - Lower)","closed"],["Launchpad to Skyelark cut-through (Superstar - Middle)","closed"],["Low Rider","closed"],["Lower entrance (Conclusion - Upper)","closed"],["Mouse Trap","open"],["Needles Eye - Upper","closed"],["North Ridge III to Royal Flush (Racer's Edge)","closed"],["North Star","closed"],["Nowhere","closed"],["Ol Express to Bearfire (Wildfire - Upper)","closed"],["Old Superstar","closed"],["Ovation - Headwall","closed"],["Ovation - Middle","closed"],["Panic Button","closed"],["Patsy's","closed"],["Pipe Dream to Escape (Breakaway)","closed"],["Powerline","closed"],["Racer's Edge to Spillway (Royal Flush - Lower)","closed"],["Regular trail (Skye Hawk)","closed"],["Ridge Run - Upper","closed"],["Roundabout","closed"],["Roundabout Glade","closed"],["Royal Flush to Highline (Racer's Edge)","closed"],["Scarecrow","closed"],["Skye Hawk - Upper","closed"],["Skyebits","closed"],["Skyeburst - Middle","closed"],["Skyelark - Lower","closed"],["Skyelark cut-through to High Road (Superstar - Middle)","closed"],["Skyeship tower 4 to Touchdown (Valley Plunge)","closed"],["Skyeship tower 5 to tower 4 (Valley Plunge)","closed"],["Somewhere","closed"],["Spillway","closed"],["Spillway to K1 Base (Cascade Runout)","closed"],["Sunoco Road to Crossover (Stitch Line)","closed"],["Superstar - Headwall","closed"],["Superstar - Lower","closed"],["The Stairs","closed"],["The Throne","closed"],["Thimble","closed"],["Tin Man","closed"],["To Skyelark (Skye Hawk)","closed"],["Top BMQ to OL Express (Wildfire - Upper)","closed"],["Upper entrance (Conclusion - Upper)","closed"],["Vertigo - Lower","closed"],["Wildfire - Lower","closed"],["Anarchy","closed"],["Bear Booster to Wildfire (OL Express)","closed"],["Big Dipper","closed"],["Cascade - Headwall","closed"],["Catwalk - Upper","closed"],["Centerpiece","closed"],["Conclusion - Lower","closed"],["Devil's Den","closed"],["Double Dipper - Lower","closed"],["Downdraft - Headwall","closed"],["Downdraft - Lower","closed"],["Downdraft - Middle","closed"],["FIS Loop to Cascade (Escapade)","closed"],["Flume","closed"],["Full Trail (Cascade)","closed"],["Growler","closed"],["Helter Skelter to Home Run (Escapade)","closed"],["Home Run to FIS Loop (Escapade)","closed"],["Juanita","closed"],["Julio","closed"],["Liftline (Outer Limits)","closed"],["Natural Woods Area","closed"],["OL cut-through to Bearcub (Devils Fiddle)","closed"],["OL Express to Spacewalk (Outer Limits)","closed"],["Outer Limits to Bear Cub (Space Walk)","closed"],["Ovation - Lower","closed"],["Skye Peak Liftline","closed"],["Spacewalk to Bear Base (Outer Limits)","closed"],["To Cascade (Cascade)","closed"],["Top BMQ to OL Express (Outer Limits)","closed"],["Top of BMQ to OL cut-through (Devils Fiddle)","closed"],["Vertigo - Headwall","closed"],["Wildfire to OL (OL Express)","closed"],["Wildfire to Outer Limits (Space Walk)","closed"]]};
+const statusButtons=[$('allStatus'),$('openTrails'),$('openLifts')];
+const statusText={open:'Open',closed:'Closed',partial:'Partial',hold:'On hold',expected:'Expected',forecasted:'Forecast',event:'Event',unknown:'Unverified',note:'See note'};
+let statusMask=0,report=originalReport,refreshing=false,fetchFailed=false,importSequence=0;
+const canonical=n=>norm(n.replace(/\s+/g,' '));
+const requiredFor=f=>{
+ const name=canonical(f.n);
+ let exact=originalReport.entries.filter(r=>r[1]===+f.lift&&canonical(r[0])===name);
+ if(exact.length)return exact;
+ return originalReport.entries.filter(r=>!r[1]&&canonical(r[0].split(' - ')[0])===name&&
+ !trails.some(other=>other!==f&&canonical(other.n)===canonical(r[0])))
+};
+for(const f of data)f.sections=requiredFor(f);
+
+// Match named resort sections to surveyed runs. Ranges are inclusive raw vertex indices.
+// A crossing of two polylines is never treated as a skiable junction by itself.
+const reportKey='killington-conditions-v3';
+const byName=new Map(data.map(f=>[f.n,f]));
+const GN='Great Northern',GNL='Great Northern - Lower',GE='Great Eastern',SK='Skyelark - Upper',HR='High Road',BB='Bunny Buster - Upper',BL='Bunny Buster - Lower',MT='Mouse Trap',BS='Bittersweet',SS='Snowshed Slope';
+const groups=[
+ ['upper',GN,[[0,0,16],[2,0,56]],['Great Northern - Upper'],['Top to Bear Trax (Great Northern - Upper)','Bear Trax to Rime (Great Northern - Upper)','Rime to Lwr. Ridge Run (Great Northern - Upper)','Lower Ridge Run to Killink (Great Northern - Upper)'],'Summit to Killink'],
+ ['middle',GN,[[2,56,82]],['Great Northern - Middle'],['Killink to Middle Chute (Great Northern - Middle)'],'Killink to the Mouse Trap turn, before Middle Chute'],
+ ['after',GN,[[2,82,104]],['Great Northern - Middle'],['Killink to Middle Chute (Great Northern - Middle)','Middle Chute to Middle Caper'],'Middle Chute to Middle Caper'],
+ ['lowerA',GNL,[[1,0,8]],['Great Northern - Middle',GNL],['Middle Caper to Lower Caper'],'Middle Caper to Lower Caper'],
+ ['lowerB',GNL,[[1,8,40]],['Great Northern - Middle',GNL],['Lower Caper to Snowdon Triple','Snowdon 3 to Snowdon 4 (Great Northern - Middle)','Snowdon 3 to Snowdon 4 (Great Northern - Lower)'],'Lower Caper through Snowdon'],
+ ['rams',GNL,[[1,40,67]],[GNL],['Snowdon 4 to Ramshead Base (Great Northern - Lower)'],'Lower stretch toward Ramshead base'],
+ ['sky',SK,[[0,0,26]],[SK],['Superstar to Great Eastern (Skyelark - Upper)','Great Eastern to Launchpad (Skyelark - Upper)','Launchpad to Superstar cut-through (Skyelark - Upper)','Superstar cut-through to High Road (Skyelark - Upper)'],'Superstar unload to High Road'],
+ ['high',HR,[[0,8,15]],['High Road - Upper'],['Skyelark to Bittersweet (High Road - Upper)'],'Skyelark to Bittersweet'],
+ ['highEast',HR,[[0,15,29]],['High Road - Upper'],['Bittersweet to Northbrook Quad Unload (High Road - Upper)'],'Bittersweet toward Northbrook Quad unload'],
+ ['east',GE,[[1,64,88]],['Great Eastern - Upper'],['Bittersweet to Panic Button (Great Eastern - Upper)','Panic Button to Lower Cruise Control (Great Eastern - Upper)'],'Bittersweet to the Cruise Control junction via Panic Button'],
+ ['chTop','Chute',[[0,0,17]],['Chute - Upper'],['Snowdon 6 to Great Bear (Chute – Lower)','Great Bear to Upper Bunny (Chute – Lower)'],'Snowdon Six to Upper Bunny Buster'],
+ ['chMid','Chute',[[0,17,25]],['Chute - Middle'],['Chute - Middle'],'Upper Bunny Buster to Lower Bunny Buster'],
+ ['chLow','Chute',[[0,25,33]],['Chute - Lower'],['Chute - Lower'],'Lower Bunny Buster junction to Snowdon Six'],
+ ['sweetTop',BS,[[0,0,20],[1,0,4]],['Bittersweet - Upper'],['Upper entrance off GE (Bittersweet - Upper)','Lower entrance to Vertigo Headwall (Bittersweet - Upper)','Steep Pitch (Bittersweet - Upper)',"NEX unload to B'Sweet (Bittersweet - Upper)"],'Upper Bittersweet'],
+ ['sweet',BS,[[0,20,37]],['Bittersweet - Lower'],['Bittersweet - Lower'],'High Road to Superstar base'],
+ ['cruise','Cruise Control',[[0,0,28]],['Cruise Control - Upper','Cruise Control - Lower'],['Crossover to Great Eastern (Cruise Control - Upper)','Cruise Control - Lower'],'Great Eastern to Lower Cruise Control'],
+ ['cap','Caper',[[2,0,23],[0,0,7],[1,0,14]],['Caper'],['Ramshead Express to Great Northern'],'Mapped Caper to Great Northern'],
+ ['trap',MT,[[0,0,12]],[MT],[MT],'Mouse Trap'],
+ ['bunny',BB,[[0,0,12]],[BB],[BB],'Upper Bunny Buster'],
+ ['bunnyLow',BL,[[0,0,17]],[BL],[BL],'Lower Bunny Buster'],
+ ['snowshed',SS,[[0,0,24]],[SS],[SS],SS],
+ ['rime','Rime',[[0,0,12]],['Rime'],[],'Rime']
+];
+const ranges=new Map(groups.map(([id,n,ranges])=>[id,{n,ranges}]));
+const sectionOnly=new Set([GN,GNL,SK,HR,GE,'Chute',BS,'Cruise Control','Caper']);
+const leg=(id,label,custom)=>({id,label,n:ranges.get(id).n,ranges:custom||ranges.get(id).ranges});
+const trips=[
+ ['K-1 Express Gondola',[leg('upper','Great Northern'),leg('middle','to the Mouse Trap turn'),leg('trap','Mouse Trap',[[0,0,4]]),leg('chMid','Middle Chute',[[0,19,25]]),leg('bunnyLow','Lower Bunny Buster')]],
+ ['Superstar Six',[leg('sky','Upper Skyelark'),leg('high','High Road to Bittersweet'),leg('sweet','Lower Bittersweet')]],
+ ['Snowdon Quad',[leg('bunny','Upper Bunny Buster'),leg('chMid','Middle Chute',[[0,19,25]]),leg('bunnyLow','Lower Bunny Buster')]],
+ ['Snowdon Six Express',[leg('bunny','Upper Bunny Buster'),leg('chMid','Middle Chute',[[0,19,25]]),leg('chLow','Lower Chute')]],
+ ['North Ridge Quad',[leg('rime','Rime')]],
+ ['Snowshed Express Quad',[leg('snowshed',SS,[[0,2,24]])]],
+ ['Snowshed Double',[leg('snowshed',SS,[[0,5,24]])]]
+].map(([name,legs])=>{
+ const lift=byName.get(name),points=[];let grade=0;
+ for(const l of legs)for(const [i,a,b] of l.ranges){
+  const f=byName.get(l.n),slice=f.p[i].slice(a*2,b*2+2);
+  if(points.length&&(points.at(-2)!==slice[0]||points.at(-1)!==slice[1]))throw Error('Unjoined sections');
+  points.push(...slice);grade=Math.max(grade,f.grades?.[i]??f.g);
+ }
+ const [ba,bb,ta,tb]=lift.p[0];
+ const gap=(a,b,x,y)=>Math.round(Math.hypot((a-x)*1.111,(b-y)*.806));
+ const top=gap(ta,tb,...points.slice(0,2)),base=gap(ba,bb,...points.slice(-2));
+ return {lift,legs,grade,top,base,points,summary:legs.map(l=>l.label).join(' → ').replace(' → to the',' to the')};
+});
+let allowed=new Set(),activeTrip=null,segmentsOK=false;
+function updateSections(r,index){
+ const lines=new Map();
+ for(const [name,value] of r.segments||[]){
+  const id=canonical(name);
+  lines.set(id,lines.has(id)&&lines.get(id)!==value?'unknown':value)
+ }
+ segmentsOK=lines.size>=160;
+ const ok=(name,id)=>{
+  const v=index.get('0|'+canonical(name));
+  if(v?.value!=='open')return false;
+  if(!v.note)return true;
+  if(id==='east'&&name==='Great Eastern - Upper')return /^open from upper bittersweet to upper cruise control[.]?$/i.test(v.note.trim());
+  return (id==='middle'||id==='lowerA'||id==='lowerB')&&name==='Great Northern - Middle'&&
+   /^(?:great northern )?closed (?:at )?after the first tunnel at middle chute[.]?$/i.test(v.note.trim())
+ };
+ allowed=new Set();
+ for(const f of trails){
+  f.clips=[];f.access=[];
+  if(f.open&&lines.has(canonical(f.n))&&lines.get(canonical(f.n))!=='open'){f.availability='unknown';f.open=false}
+ }
+ for(const [id,n,clips,parents,sections,label] of groups){
+  if((!sections.length||segmentsOK)&&parents.every(name=>ok(name,id))&&sections.every(name=>lines.get(canonical(name))==='open')&&
+    (!lines.has(canonical(n))||lines.get(canonical(n))==='open')){
+   const f=byName.get(n);allowed.add(id);f.clips.push(...clips);f.access.push(label)
+  }
+ }
+ for(const name of sectionOnly){
+  const allExtra=name===GE?['Top of Superstar to Bittersweet (Great Eastern - Upper)','Lower Cruise Control to Northbrook Crossover (Great Eastern - Upper)','Northbrook Crossover to Bearly (Great Eastern - Upper)','Green Trail (Great Eastern - Lower)','Intermediate Pitch (Great Eastern - Lower)']:name===HR?['Superstar to Skyelark (High Road - Upper)','Bittersweet to Northbrook Quad Unload (High Road - Upper)','High Road - Lower']:[];
+  const f=byName.get(name),has=f.clips.length>0;
+  const complete=f.open&&groups.filter(x=>x[1]===name).every(g=>allowed.has(g[0]))&&
+    (name!==SK||lines.get(canonical('To Superstar (Skyelark - Upper)'))==='open')&&
+    allExtra.every(title=>lines.get(canonical(title))==='open');
+  if(complete&&allExtra.length){f.clips=f.p.map((p,i)=>[i,0,p.length/2-1]);f.access=['All reported sections']}
+  if(has&&!complete)f.availability='partial';
+  if(!has&&f.open)f.availability='unknown';
+  f.open=has
+ }
+ if(activeTrip&&!canRide(activeTrip)){activeTrip=null;notify('Route cleared. The lift or a required section could not be confirmed.')}
+}
+function canRide(t){return t.lift.open&&t.top<=80&&t.base<=80&&t.legs.every(l=>allowed.has(l.id))}
+function projectedLine(p,i,a,b){
+ const pts=[];let len=0,meters=0;const coords=p.p[i];
+ for(let k=2*a;k<=2*b;k+=2){
+  const [x,y]=project(coords[k],coords[k+1]),last=pts.at(-1);
+  if(last){len+=Math.hypot(last[0]-x,last[1]-y);meters+=Math.hypot((coords[k]-coords[k-2])*1.111,(coords[k+1]-coords[k-1])*.806)}
+  pts.push([x,y,len])
+ }
+ return {pts,len,meters,g:p.grades?.[i]??p.g}
+}
+function clipMap(){
+ for(const f of trails){
+  const parts=activeTrip?activeTrip.legs.filter(l=>l.n===f.n).flatMap(l=>l.ranges):statusMask&1?f.clips:null;
+  if(parts?.length){
+   f.paths=parts.map(p=>projectedLine(f,...p)).sort((a,b)=>b.len-a.len);
+   f.drawMeters=f.paths.reduce((s,p)=>s+p.meters,0);
+   f.bounds=extents(f.paths.flatMap(p=>p.pts));
+  }else{f.paths=f.fullPaths;f.bounds=f.fullBounds;f.drawMeters=null}
+ }
+ if(activeTrip){
+  const t=activeTrip;t.path=projectedLine({p:[t.points],g:t.grade},0,0,t.points.length/2-1);
+  t.bounds=extents(t.path.pts.concat(t.lift.paths[0].pts))
+ }
+}
+
+function indexedRows(r){
+ const out=new Map();
+ for(const [name,lift,area,value,note] of r.entries){
+  let key=lift+'|'+canonical(name),last=out.get(key);
+  if(!last)out.set(key,{name,value,note:note||''});
+  else if(last.value!==value||last.note!==(note||''))out.set(key,{name,value:'unknown',note:'Multiple listings. Check the resort report.'})
+ }
+ return out
+}
+function setAvailability(r){
+ const index=indexedRows(r);
+ for(const f of data){
+  const pieces=f.sections.map(([n,l])=>index.get(l+'|'+canonical(n))||{name:n,value:'unknown',note:''});
+  const statuses=new Set(pieces.map(e=>e.value));
+  const hasWarning=pieces.some(e=>e.note);
+  f.availability=statuses.size===1?pieces[0].value:statuses.has('open')?'partial':'unknown';
+  if(f.availability==='open'&&hasWarning)f.availability='note';
+  f.open=f.availability==='open';
+  f.parts=pieces;
+ }
+ updateSections(r,index);clipMap();
+}
+function checkReport(r){
+ if(!r||!Array.isArray(r.entries)||!Number.isFinite(Date.parse(r.at))||Date.parse(r.at)>Date.now()+300000)return false;
+ if(!['Imported','Checked','Snapshot'].includes(r.kind)||r.entries.length>500)return false;
+ if(r.segments!==undefined&&(!Array.isArray(r.segments)||r.segments.length>900||r.segments.some(e=>!Array.isArray(e)||typeof e[0]!=='string'||e[0].length>180||!Object.hasOwn(statusText,e[1]))))return false;
+ if(!r.entries.every(e=>Array.isArray(e)&&typeof e[0]==='string'&&e[0].length<120&&[0,1].includes(e[1])&&Object.hasOwn(statusText,e[3])&&(!e[4]||typeof e[4]==='string'&&e[4].length<1000)))return false;
+ const idx=indexedRows(r);
+ return lifts.filter(f=>idx.has('1|'+canonical(f.n))).length>=17&&trails.filter(f=>f.sections.some(e=>idx.has('0|'+canonical(e[0])))).length>=125&&[0,1].every(k=>r.entries.filter(e=>e[1]===k&&e[3]!=='unknown').length>=(k?16:120))
+}
+try{const old=JSON.parse(localStorage.getItem(reportKey));if(checkReport(old)&&Date.parse(old.at)>Date.parse(report.at))report=old}catch{}
+setAvailability(report);
+const stamp=r=>new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',...(new Date(r.at).getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})}).format(new Date(r.at)).replace(' at ', ' ')+' ET';
+const oldReport=()=>Date.now()-Date.parse(report.at)>15*60000;
+const pastClosing=()=>report.ends&&Date.now()>=Date.parse(report.ends);
+const currentLabel=()=>pastClosing()?'Past report':report.kind==='Imported'?'Imported':report.kind==='Snapshot'||oldReport()||fetchFailed?'Snapshot':'Checked';
+function statusBadge(f){
+ return '<span class="state '+f.availability+'">'+(pastClosing()&&f.availability==='open'?'Was open':statusText[f.availability])+'</span>'
+}
+function statusPass(f){return !statusMask||!!(statusMask&(f.lift?2:1))&&f.open}
+function statusUI(){
+ tripText();
+ statusButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i?!!(statusMask&i):!statusMask)));
+ $('opT').textContent=trails.filter(f=>f.open).length;
+ $('opL').textContent=lifts.filter(f=>f.open).length;
+ $('asof').textContent=currentLabel()+' · '+stamp(report);
+ $('asof').classList.toggle('old',oldReport()||fetchFailed||!!pastClosing());
+ $('asof').title=fetchFailed?'Could not refresh automatically. Showing the last saved report.':'Time the report was checked or imported';
+ const p=trails.filter(f=>['partial','note'].includes(f.availability));
+ $('showParts').hidden=!p.length||!(statusMask&1)||tab===1;
+ $('showParts').textContent=p.length+' with limited access · See sections';
+ $('updateText').textContent=refreshing?'Checking…':'Update';
+}
+function selectStatus(bit){
+ unselect();clearHover();const incoming=bit?(statusMask^bit):0;
+ statusMask=incoming;
+ if(incoming===2||incoming===3&&bit===2){tab=1;grades.clear()}
+ else if(incoming===1||incoming===3&&bit===1)tab=0;
+ if(incoming&2){$('lines').checked=true;S.lines=true}
+ if(incoming&&tab===1&&sort===2)sort=0;
+ render();fit();
+}
+function applyReport(next){
+ if(!checkReport(next))throw new Error('Incomplete report');
+ report=next;fetchFailed=false;setAvailability(report);
+ try{localStorage.setItem(reportKey,JSON.stringify(report))}catch{}
+ if(S.active&&!statusPass(S.active))unselect(true);if(!$('selectedNote').hidden)$('selectedNote').textContent=S.active?markedSections(S.active):'';
+ clearHover();render(false);detail();showReport();
+}
+function parseReport(html,kind='Imported'){
+ if(typeof html!=='string'||html.length>15e6||!html.includes('status-pill'))throw new Error('No status markers');
+ // A template keeps every element inert. Only text and status classes are read.
+ const tmp=document.createElement('template');tmp.innerHTML=html;const root=tmp.content;
+ const clean=s=>s.replace(/\s+/g,' ').trim();
+ const list=[];
+ for(const lift of [0,1]){
+  const cards=lift?root.querySelectorAll('.lift-card-top'):root.querySelectorAll('.trail-card-top');
+  for(const c of cards){
+   const title=c.querySelector(lift?'.lift-name':'.trail-name'),pill=c.querySelector('.status-pill');
+   if(!title||!pill)continue;
+   const value=Array.from(pill.classList).find(v=>v.startsWith('status-')&&v!=='status-pill');
+   const raw=(value||'').slice(7).replace(/[-_]/g,'');
+   const code=({open:'open',closed:'closed',onhold:'hold',hold:'hold',scheduled:'expected',expected:'expected',forecasted:'forecasted',forecast:'forecasted',event:'event'})[raw]||'unknown';
+   const name=clean(title.textContent);
+   if(!originalReport.entries.some(e=>e[1]===lift&&canonical(e[0])===canonical(name)))continue;
+   const note=c.closest('.item,.lift-card,.trail-card')?.querySelector('.item-notes');
+   const warning=note?clean(note.textContent).slice(0,450):c.querySelector('[aria-label*="notes" i]')?'Check the resort note.':'';
+   list.push([name,lift,'',code,warning]);
+  }
+ }
+ const res={entries:list,at:new Date().toISOString(),kind};
+ if(!checkReport(res))throw new Error('Incomplete report');
+ return res
+}
+function markedSections(f){
+ return (f.access?.length?'Open on map · '+f.access.join(' · ')+'\n':'')+f.parts.map(p=>p.name+' · '+statusText[p.value]+(p.note?' · '+p.note:'')).join('\n')+(sectionOnly.has(f.n)&&!f.access.length?'\nNo confirmed section can be drawn.':'');
+}
+function showReport(){
+ $('readAt').textContent=currentLabel()+' · '+stamp(report);
+ $('readHow').textContent=(pastClosing()?'The lifts shown as open in this snapshot were scheduled to close at 4 PM ET. ':'')+(report.kind==='Imported'?'Check the date of the imported report. ':oldReport()?'This report is more than 15 minutes old. ':'')+(fetchFailed?'Refresh failed. Showing saved conditions. ':'')+'The map checks for changes every 3 minutes while visible and when you return. Counts include mapped names with open sections. Killington counts some sections separately.'+(!segmentsOK?' Detailed section data is unavailable. Unverified links are hidden.':'');
+ const statusList=trails.filter(f=>['partial','note'].includes(f.availability)||sectionOnly.has(f.n)&&!f.open&&f.parts.some(e=>e.value==='open'));
+ const unplaced=report.entries.filter(([n,l,a,s])=>s==='open'&&!l&&!trails.some(f=>f.sections.some(e=>canonical(e[0])===canonical(n))));
+ $('notesHead').hidden=!statusList.length&&!unplaced.length;
+ $('partialNotes').textContent=statusList.map(f=>markedSections(f)).concat(unplaced.map(e=>e[0]+' · Open, no separate map line')).join('\n\n');
+ $('loadReport').disabled=refreshing;
+ $('loadReport').textContent=refreshing?'Checking report…':'Refresh from Killington';
+}
+
+async function readCurrent(signal){
+ const endpoint=window.location.protocol==='file:'?'https://liftie-proxy.vercel.app/killington/conditions':'';
+ const net={cache:'no-store',credentials:endpoint?'omit':'same-origin',referrerPolicy:'no-referrer',signal};
+ if(endpoint||/https?:/.test(window.location.protocol)){
+  const response=await window.fetch(endpoint||'/killington/conditions',net);
+  if(response.ok&&/application\/json/i.test(response.headers.get('content-type')||''))return response.json();
+  if(endpoint)throw Error('Conditions unavailable')
+ }
+ const [primary,secondary]=await Promise.all([window.fetch(resortURL,net),window.fetch('https://map.killington.com/conditions/',net).catch(()=>null)]);
+ if(!primary.ok)throw Error('Report unavailable');
+ const result=parseReport(await primary.text(),'Checked');
+ if(secondary?.ok){
+  const template=document.createElement('template');template.innerHTML=await secondary.text();
+  result.segments=Array.from(template.content.querySelectorAll('.SnowReport-Trail'),card=>[
+   card.querySelector('h3')?.textContent.trim()||'',({open:'open',closed:'closed'})[card.querySelector('.SnowReport-item-status')?.textContent.trim().toLowerCase()]||'unknown'
+  ])
+ }
+ return result
+}
+async function syncReport(manual=false){
+ if(refreshing||typeof window.fetch!=='function')return;
+ refreshing=true;const n=importSequence;statusUI();showReport();
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),14500);
+ try{
+  const r=await readCurrent(controller.signal);
+  if(!checkReport(r)||r.kind!=='Checked'||Date.now()-Date.parse(r.at)>15*60000)throw Error('Stale');
+
+  if(n!==importSequence)return;
+  if(Date.parse(r.at)<Date.parse(report.at)-60000)throw Error('Older data');
+  applyReport(r);
+  $('reportMessage').textContent=segmentsOK?'Lift, trail and section reports refreshed.':'Lift and trail reports refreshed. Section data is unavailable.';
+  if(manual)notify('Report checked');
+ }catch{
+  if(n!==importSequence)return;
+  fetchFailed=true;
+  $('reportMessage').textContent='The automatic check failed. The saved report is still shown. Confirm openings with the resort.';if(manual)$('importInfo').open=true;if(S.active)detail();
+ }finally{clearTimeout(timer);refreshing=false;statusUI();showReport()}
+}
+function importHTML(html){
+ try{const r=parseReport(html);importSequence++;applyReport(r);$('reportMessage').textContent='Report imported. Confirm the original report is current.';$('statusDialog').close();notify('Imported Killington report')}
+ catch{$('reportMessage').textContent='No complete set of status icons found. Save the entire unfiltered Killington page as HTML, then choose that file. The current report was preserved.'}
+}
+function openReport(f){
+ showReport();
+ $('selectedNote').textContent=f?markedSections(f):'';
+ $('selectedNote').hidden=!f;
+ $('statusDialog').showModal();$('statusDialog').scrollTop=0
+}
+$('openTrails').onclick=()=>selectStatus(1);
+$('openLifts').onclick=()=>selectStatus(2);
+$('allStatus').onclick=()=>selectStatus(0);
+for(const key of ['asof','updateText','showParts'])$(key).onclick=()=>openReport();
+$('selStatus').onclick=()=>openReport(S.active);
+$('closeStatus').onclick=()=>$('statusDialog').close();
+$('loadReport').onclick=()=>syncReport(true);
+$('statusDialog').addEventListener('paste',e=>{e.preventDefault();importHTML(e.clipboardData?.getData('text/html')||'')});
+$('reportFile').onchange=async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{if(file.size>15000000)throw new Error();importHTML(await file.text())}catch{$('reportMessage').textContent='Could not read that file. Choose a saved HTML report under 15 MB.'}
+ e.target.value=''
+};
+
+
+function tripText(){
+ const list=trips.filter(canRide),rest=lifts.filter(f=>f.open&&!list.some(t=>t.lift===f));
+ const time=currentLabel()+' · '+stamp(report);
+ $('tripStamp').textContent=time;
+ const limited=fetchFailed||oldReport()||report.kind!=='Checked';
+ for(const key of ['tripStamp','tripTag'])$(key).classList.toggle('old',limited);
+ const msg=pastClosing()?'The lifts in this report were scheduled to close at 4 PM ET. These routes reflect the earlier report. ':limited?'Saved report only. Confirm current openings with Killington. ':'';
+ $('tripHelp').textContent=msg+(list.length?'Choose a lift to see a return to its base. The lift and each listed section were marked open at the time shown.':'No mapped returns meet all the opening checks.')+(!segmentsOK?' The section report is unavailable. Partial links are hidden.':'');
+ $('tripList').innerHTML=list.map(t=>'<button class="routeRow" data-trip="'+trips.indexOf(t)+'">'+badge({g:t.grade})+'<span><strong>'+t.lift.n+'</strong><small>'+t.summary+'</small></span><b aria-hidden="true">›</b></button>').join('');
+ $('gaps').hidden=!rest.length;
+ $('gapsTitle').textContent=rest.length+' open lift'+(rest.length===1?'':'s')+' without a verified return';
+ $('gapList').textContent=rest.map(f=>{
+  const t=trips.find(t=>t.lift===f);
+  const missing=t?.legs.filter(l=>!allowed.has(l.id)).map(l=>l.label);
+  const reason=missing?.length?'Closed or unconfirmed section · '+missing.join(', '):f.n==='Ramshead Express Quad'&&allowed.has('cap')?'Caper starts about 180 m from the mapped unload. The connecting approach is unverified.':f.n==="Needle's Eye Express Quad"&&allowed.has('cruise')?'The mapped Cruise Control line ends about 235 m from the lift. The terminal approach is unverified.':f.n.includes('Carpet')?'No separate carpet return is mapped.':'A continuous return has not been confirmed.';
+  return f.n+'\n'+reason
+ }).join('\n\n');
+ const t=activeTrip;$('tripCard').hidden=!t;body.classList.toggle('riding',!!t);
+ if(!t)return;
+ $('tripName').textContent=t.lift.n;
+ $('tripTag').textContent=time;
+ $('tripSteps').textContent=t.summary;
+ $('tripGaps').textContent='Line starts ~'+t.top+' m from the top and ends ~'+t.base+' m from the base. Follow signs.'+(limited?' Check current status.':'')
+}
+function chooseRide(t){
+ if(!t||!canRide(t))return;
+ $('tripDialog').close();unselect();expand(false);clearHover();grades.clear();$('q').value='';$('area').value='';
+ statusMask=3;tab=1;sort=0;S.lines=true;$('lines').checked=true;activeTrip=t;render();fly(planFit(t.bounds,true))
+}
+function triggerTrips(){tripText();$('tripDialog').showModal();$('tripDialog').scrollTop=0}
+$('tripList').onclick=e=>{const b=e.target.closest('[data-trip]');if(b)chooseRide(trips[+b.dataset.trip])};
+$('takeTrip').onclick=()=>{const t=trips.find(t=>t.lift===S.active&&canRide(t));if(t)chooseRide(t);else{triggerTrips();$('gaps').open=true}};
+$('routesBtn').onclick=$('routesPhone').onclick=triggerTrips;
+$('closeTrips').onclick=()=>$('tripDialog').close();
+$('exitTrip').onclick=()=>{unselect();fit()};
+
+const inGroup=(f,k)=>k===2?saved.has(f.n):f.lift===(k===1);
+const areaNames=[...new Set(data.map(f=>f.a))].sort();for(const n of areaNames)$('area').add(new Option(n,n))
+function notify(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(infoTimer);infoTimer=setTimeout(()=>$('toast').hidden=true,2200)}
+function clearHover(){S.hover=null;$('tip').hidden=true;atlas.style.cursor='grab'}
+function bookmark(f){
+ const add=!saved.has(f.n);if(add)saved.add(f.n);else saved.delete(f.n);
+ let temp=false;try{localStorage.setItem(bookmarkKey,JSON.stringify([...saved]))}catch{temp=true}
+ notify(add?(temp?'Saved for this session':'Saved to your list'):'Removed from saved');
+ if(tab===2&&!add&&S.active===f)unselect(true);
+ render(false);detail()
+}
+function updateMap(){if(!pending)pending=requestAnimationFrame(()=>{pending=0;const out=drawMap(ctx,pic,S);hits=out.hits;pins=out.pins;
+ $('plus').disabled=S.z>=maxZ-.001;$('minus').disabled=S.z<=minZ+.0001})}
+function coords(){return {x:S.x,y:S.y,z:S.z}}
+function margins(selection=false){
+ const small=S.small,top=small?$('phoneHeader')?.offsetHeight||60:0;
+ const peek=small?Math.min(S.H*.40,199+(parseFloat(getComputedStyle($('side')).paddingBottom)||12)):0;
+ if(activeTrip)return small?[32,top+75,64,peek+Math.max(197,$('tripCard').offsetHeight+66)]:[50,108,68,250];
+ if(small)return [18,Math.min(99,top+35),selection?57:statusMask?42:23,peek+(selection?186:25)];
+ const tight=S.W<820;return [tight?36:51,selection?84:66,tight?57:62,selection?204:123]
+}
+function planFit(b=totalBounds,selection=false){
+ let [left,top,right,bottom]=margins(selection);const small=S.small;
+ if(S.H<570&&small){top=65;bottom=selection?141:82;right=60}
+ if(!selection&&(b===totalBounds||statusMask)){top+=small?24:S.W<880?51:15}
+ const spanW=Math.max(S.W-left-right,80),spanH=Math.max(S.H-top-bottom,110),z=limit(Math.min(spanW/Math.max(1,b[2]-b[0]),spanH/Math.max(1,b[3]-b[1])),.025,selection?1.25:.75);
+ return {z,x:left+spanW*.5-z*(b[0]+b[2])*.5,y:top+spanH*.5-z*(b[1]+b[3])*.5}
+}
+function stop(){cancelAnimationFrame(anim);anim=0}
+function restrict(v){
+ let z=limit(v.z,minZ,maxZ),a=totalBounds;
+ const clampAxis=(target,length,low,high,edge)=>{let start=length-edge*z,end=edge*z;
+ if(start>end)return length/2-(low+high)*z/2;return limit(target,Math.max(start,.27*length-high*z),Math.min(end,.73*length-low*z))};
+ const xp=clampAxis(v.x,S.W,a[0],a[2],5120);
+ const yp=limit(v.y,.28*S.H-a[3]*z,.65*S.H-a[1]*z);
+ return {x:xp,y:yp,z}
+}
+function setView(v){Object.assign(S,restrict(v));updateMap()}
+function fly(v,now=false){
+ stop();clearHover();if(now||motion.matches){setView(v);return}
+ let start=performance.now(),from=coords(),to=restrict(v);
+ const tick=t=>{const k=1-Math.pow(1-limit((t-start)/330,0,1),3);setView({x:from.x*(1-k)+to.x*k,y:from.y*(1-k)+to.y*k,z:from.z*(1-k)+to.z*k});
+ if(k<1)anim=requestAnimationFrame(tick);else anim=0};
+ anim=requestAnimationFrame(tick)
+}
+function showBounds(rows){if(!rows.length)return;const b=extents(rows.flatMap(f=>[[f.bounds[0],f.bounds[1]],[f.bounds[2],f.bounds[3]]]));fly(planFit(b))}
+function fit(now=false){
+ if(activeTrip){fly(planFit(activeTrip.bounds,true),now);return}
+ const matched=statusMask?data.filter(S.on):[];
+ if(matched.length&&!now){showBounds(matched);return}
+ fly(planFit(),now)
+}
+function zoom(f,x=S.W*.5,y=(S.H-(S.small?105:0))*.5,smooth=false){
+ const z=limit(S.z*f,minZ,maxZ),k=z/S.z;fly({x:x+(S.x-x)*k,y:y+(S.y-y)*k,z},!smooth)
+}
+function resize(){
+ const r=atlas.getBoundingClientRect();S.small=mq.matches;S.W=r.width;S.H=r.height;
+ if(!S.W||!S.H)return;const scale=S.small?limit((S.H-365)/S.W*1.19,1,1.5):1;if(scale!==stretch){stretch=scale;shape();totalBounds=extents(data.flatMap(f=>f.paths.flatMap(p=>p.pts)))}clipMap();S.dpr=Math.min(devicePixelRatio||1,2.5);
+ atlas.width=Math.round(S.W*S.dpr);atlas.height=Math.round(S.H*S.dpr);
+ minZ=planFit().z;maxZ=Math.max(1.65,minZ*9);beforeSelect=planFit();
+ if(!S.small){expand(false)}
+ fly(activeTrip?planFit(activeTrip.bounds,true):S.active?planFit(S.active.bounds,true):planFit(),true)
+}
+function expand(on){
+ body.classList.toggle('open',on&&S.small);$('grab').setAttribute('aria-expanded',String(on&&S.small));$('grab').setAttribute('aria-label',on?'Collapse directory':'Expand directory');
+ if(!on)$('q').blur();layers(false)
+}
+function layers(on){$('layerBox').hidden=!on;$('layersBtn').setAttribute('aria-expanded',String(on))}
+function isFiltered(){return grades.size||query||lastArea||tab===2}
+function render(reset=true){
+ query=norm($('q').value);lastArea=$('area').value;
+ clipMap();S.trip=activeTrip;statusUI();
+ let base=data.filter(f=>statusPass(f)&&(!lastArea||lastArea===f.a)&&(!grades.size||grades.has(f.g))&&(!query||norm(f.n+' '+f.a).includes(query)||norm(f.n.split(' - ').reverse().join(' ')).includes(query)));
+ results=base.filter(f=>inGroup(f,tab));if(query&&tab!==2&&!grades.size)results=base;
+ if(activeTrip)results=tab===1?[activeTrip.lift]:[...new Set(activeTrip.legs.map(l=>byName.get(l.n)))];
+ if(sort===1)results.sort((a,b)=>b.m-a.m);else if(sort===2)results.sort((a,b)=>a.g-b.g||a.n.localeCompare(b.n));
+ if(query)results.sort((a,b)=>Number(norm(b.n).startsWith(query))-Number(norm(a.n).startsWith(query)));
+ visible=new Set(results);
+ const filtered=new Set(base.filter(f=>tab!==2||saved.has(f.n)));if(statusMask===3&&grades.size&&!query&&tab!==2)for(const f of lifts)if(f.open&&(!lastArea||f.a===lastArea))filtered.add(f);
+ S.strict=!!statusMask;
+ S.on=f=>statusPass(f)&&(!f.lift||S.lines)&&(statusMask?filtered.has(f):f===S.active||!isFiltered()||!!S.active||visible.has(f));
+ if(activeTrip){const t=activeTrip;S.on=f=>f===t.lift&&S.lines||t.legs.some(l=>l.n===f.n);}
+ tabs.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===tab&&!(query&&tab!==2))));
+ gradeBtns.forEach((b,g)=>b.setAttribute('aria-pressed',String(grades.has(g))));
+ $('grades').hidden=tab===1;$('clearQ').hidden=!$('q').value;$('clearAll').hidden=!(statusMask||grades.size||$('q').value||lastArea);
+ $('total').textContent=results.length+' '+(query?'result':tab===0?'trail':tab===1?'lift':'saved item')+(results.length===1?'':'s');
+ $('sortLabel').textContent=['A–Z','Longest','Difficulty'][sort];
+ const prev=$('list').scrollTop;
+ $('list').innerHTML=results.map(f=>'<div class="row'+(f===S.active?' active':'')+'" data-id="'+f.id+'">'+
+ '<button class="item" aria-pressed="'+(S.active===f)+'">'+badge(f)+'<span class="name">'+f.n+'<small>'+f.a+statusBadge(f)+'</small></span><span class="length">'+dist(f)+'</span></button>'+
+ '<button class="save" aria-label="'+(saved.has(f.n)?'Unsave ':'Save ')+f.n+'" aria-pressed="'+saved.has(f.n)+'">'+svg('bookmark')+'</button></div>').join('');
+ if(!results.length){const emptySaved=tab===2&&!saved.size;
+ $('list').innerHTML='<div class="empty"><h3>'+(emptySaved?'No saved routes yet':statusMask?'No open matches':'No matches')+'</h3><p>'+(emptySaved?'Use the bookmark beside a trail or lift to keep it here.':statusMask?'No open routes match this selection. Check the report for individual sections.':'Try another name or clear the current filters.')+'</p><button class="primary" id="startOver">'+(emptySaved?'Browse trails':'Clear filters')+'</button></div>';
+ $('startOver').onclick=()=>{statusMask=0;resetAll(emptySaved?0:tab)}}
+ $('list').scrollTop=reset?0:prev;updateMap()
+}
+function detail(){
+ const f=S.active;$('detail').hidden=!f;$('legend').hidden=!!f;
+ if(!f)return;
+ $('selName').textContent=f.n;
+ $('takeTrip').hidden=!f.lift||!f.open;$('takeTrip').textContent=trips.some(t=>t.lift===f&&canRide(t))?'Show return route →':'See route limits →';
+ $('selStatus').innerHTML=statusBadge(f)+' · '+currentLabel()+' · '+stamp(report);
+ $('selStatus').title='View report and section details';
+ $('selMeta').innerHTML=badge(f)+(f.t||levels[f.g])+' · '+dist(f)+(f.grades?'<small>Mixed ratings · hardest section shown</small>':'');
+ $('selArea').querySelector('span').textContent=f.a;
+ $('selArea').title='Explore '+f.a;
+ $('selSave').setAttribute('aria-pressed',String(saved.has(f.n)));$('selSave').setAttribute('aria-label',saved.has(f.n)?'Remove from saved':'Save route');$('selSave').title=$('selSave').getAttribute('aria-label')
+}
+function select(f,fromMap=false){
+ if(!f||!statusPass(f))return;stop();clearHover();
+ if(activeTrip){activeTrip=null;render(false)}
+ if(!S.active)beforeSelect=coords();
+ S.active=f;if(f.lift&&!S.lines){S.lines=true;$('lines').checked=true}
+ if(fromMap&&tab!==2&&!query)tab=+f.lift;
+ expand(false);detail();render(false);
+ if(!S.small){const row=$('list').querySelector('.active');if(row){let a=row.getBoundingClientRect(),b=$('list').getBoundingClientRect();if(a.top<b.top||a.bottom>b.bottom)$('list').scrollTop+=a.top-b.top-(b.height-a.height)/2}}
+ fly(planFit(f.bounds,true))
+}
+function unselect(back=false){
+ if(activeTrip){activeTrip=null;render(false)} const f=S.active;S.active=null;clearHover();if(f){detail();render(false);if(back&&beforeSelect)fly(beforeSelect);beforeSelect=null}updateMap()
+}
+function resetAll(t=0){unselect();tab=t;if(t===1&&sort===2)sort=0;grades.clear();$('area').value='';$('q').value='';if(statusMask&&t!==2)statusMask|=1<<t;if(t===1){S.lines=true;$('lines').checked=true}
+ render();if(t===2&&results.length)showBounds(results);else fit()
+}
+function focusArea(n){
+ unselect();tab=statusMask===2?1:0;grades.clear();$('q').value='';$('area').value=n;render();expand(false);showBounds(results)
+}
+function pick(x,y,touch){
+ if(activeTrip)return null;
+ for(let [a,b,w,h,f,ang] of hits){if(!S.on(f))continue;
+ const dx=x-a,dy=y-b;if(Math.abs(dx*Math.cos(ang)+dy*Math.sin(ang))<=w&&Math.abs(dy*Math.cos(ang)-dx*Math.sin(ang))<=h)return f
+ }
+ for(let [a,b,w,h,n] of pins)if(Math.abs(a-x)<w/2&&Math.abs(b-y)<h/2+2)return n;
+ const threshold=touch?13:7,u=(x-S.x)/S.z,v=(y-S.y)/S.z;
+ let best=threshold/S.z,result=null;
+ for(const f of data){let [l,t,r,b]=f.bounds;
+ if(!S.on(f)||u<l-best||u>r+best||v<t-best||v>b+best)continue;
+ for(const p of f.paths)for(let i=1;i<p.pts.length;i++){const [x0,y0]=p.pts[i-1],[x1,y1]=p.pts[i],d=nearest(u,v,x0,y0,x1,y1);if(d<best){best=d;result=f}}
+ }
+ return result
+}
+function preview(f,x,y){
+ if(S.small||!f||S.active){clearHover();updateMap();return}
+ const isPeak=typeof f==='string';S.hover=isPeak?null:f;atlas.style.cursor='pointer';let el=$('tip');
+ el.innerHTML=isPeak?'Explore '+f:badge(f)+f.n+' · '+dist(f)+statusBadge(f);
+ el.hidden=false;el.style.left=limit(x+16,6,S.W-el.offsetWidth-8)+'px';el.style.top=Math.max(y-el.offsetHeight-9,10)+'px';updateMap()
+}
+
+
+const pointers=new Map();
+let gesture=null;
+function point(e){const r=atlas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+function gestureState(){
+ const [a,b]=[...pointers.values()];if(!a)return null;
+ const {x,y}=b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2}:a;
+ return {x,y,d:b?Math.hypot(a.x-b.x,a.y-b.y):0}
+}
+atlas.addEventListener('pointerdown',e=>{
+ if(e.button!==0)return;stop();clearHover();updateMap();
+ const dismiss=body.classList.contains('open')||!$('layerBox').hidden;expand(false);atlas.setPointerCapture(e.pointerId);
+ pointers.set(e.pointerId,point(e));gesture={...gestureState(),view:coords(),moved:pointers.size>1||dismiss};atlas.style.cursor='grabbing'
+});
+atlas.addEventListener('pointermove',e=>{
+ let p=point(e);if(!pointers.has(e.pointerId)){
+ if(!pointers.size&&e.pointerType==='mouse'&&!anim)preview(pick(p.x,p.y,false),p.x,p.y);return}
+ pointers.set(e.pointerId,p);let a=gestureState(),g=gesture;
+ if(!g||!a)return;
+ if(Math.hypot(a.x-g.x,a.y-g.y)>4||pointers.size>1)g.moved=true;
+ if(g.moved){const z=limit(g.view.z*(g.d>0?a.d/g.d:1),minZ,maxZ);
+ setView({x:a.x+(g.view.x-g.x)*z/g.view.z,y:a.y+(g.view.y-g.y)*z/g.view.z,z})}
+});
+function finish(e){
+ if(!pointers.has(e.pointerId))return;
+ const g=gesture,p=point(e);pointers.delete(e.pointerId);
+ if(pointers.size){gesture={...gestureState(),view:coords(),moved:true};return}
+ gesture=null;atlas.style.cursor='grab';
+ if(e.type!=='pointerup'||g.moved)return;
+ const hit=pick(p.x,p.y,e.pointerType!=='mouse');
+ if(typeof hit==='string')focusArea(hit);
+ else if(hit)select(hit,true);
+ else if(S.active)unselect(true)
+}
+for(let type of ['pointerup','pointercancel','lostpointercapture'])atlas.addEventListener(type,finish);
+atlas.addEventListener('pointerleave',()=>{if(!pointers.size){clearHover();updateMap()}});
+atlas.addEventListener('wheel',e=>{e.preventDefault();const p=point(e);zoom(Math.exp(-limit(e.deltaY*(e.deltaMode===1?16:1),-160,160)*.0025),p.x,p.y)}, {passive:false});
+atlas.onkeydown=e=>{
+ const v=coords(),k=e.key;
+ if(k==='Home'){$('fit').click()}
+ else if(k==='+'||k==='=')zoom(1.45);
+ else if(k==='-')zoom(1/1.45);
+ else if(k.startsWith('Arrow')){v.x+=k==='ArrowLeft'?70:k==='ArrowRight'?-70:0;v.y+=k==='ArrowUp'?70:k==='ArrowDown'?-70:0;fly(v,true)}
+ else return;e.preventDefault()
+};
+$('list').addEventListener('click',e=>{
+ const r=e.target.closest('.row');if(!r)return;let f=data[Number(r.dataset.id)];
+ if(e.target.closest('.save')){bookmark(f);if(!S.small&&e.detail===0)$('list').querySelector('[data-id="'+f.id+'"] .save')?.focus({preventScroll:true})}
+ else{select(f);if(e.detail===0)$('closeDetail').focus({preventScroll:true})}
+});
+$('list').addEventListener('pointerover',e=>{let r=e.target.closest('.row');if(r&&!S.small&&!S.active){S.hover=data[+r.dataset.id];updateMap()}});
+$('list').addEventListener('pointerleave',()=>{if(S.hover){clearHover();updateMap()}});
+$('q').onfocus=()=>expand(true);
+$('q').oninput=()=>{unselect();clearHover();render();if(!query)lastArea&&!statusMask?showBounds(results):fit()};
+$('q').onkeydown=e=>{if(e.key==='Enter'&&results.length){e.preventDefault();select(results[0]);if(!S.small)$('closeDetail').focus({preventScroll:true})}};
+$('clearQ').onclick=()=>{$('q').value='';$('q').oninput();$('q').focus()};
+$('clearAll').onclick=()=>{statusMask=0;resetAll(tab)};
+$('area').onchange=()=>{unselect();render();if($('area').value&&results.length){if(statusMask)fit();else showBounds(results);expand(false)}else fit()};
+tabs.forEach((b,i)=>b.onclick=()=>{resetAll(i);expand(true)});
+gradeBtns.forEach((b,i)=>b.onclick=()=>{
+ unselect();if(grades.has(i))grades.delete(i);else grades.add(i);render();
+ if(!statusMask&&lastArea&&results.length)showBounds(results);else fit()
+});
+$('sort').onclick=()=>{sort=(sort+1)%(tab===1?2:3);render()};
+$('plus').onclick=()=>zoom(1.52,undefined,undefined,true);
+$('minus').onclick=()=>zoom(1/1.52,undefined,undefined,true);
+$('fit').onclick=()=>{expand(false);if(!activeTrip)unselect();fit()};
+$('closeDetail').onclick=()=>unselect(true);
+$('selSave').onclick=()=>bookmark(S.active);
+$('selArea').onclick=()=>focusArea(S.active.a);
+$('layersBtn').onclick=()=>layers($('layerBox').hidden);
+for(let key of ['lines','labels','places','relief'])$(key).onchange=()=>{
+ S[key]=$(key).checked;if(key==='lines'&&!S.lines&&S.active?.lift)unselect(true);
+ clearHover();updateMap()
+};
+$('toggleSide').onclick=()=>{body.classList.toggle('fold');resize()};
+$('grab').onclick=()=>expand(!body.classList.contains('open'));
+let startY=0,endY=0;
+$('grab').onpointerdown=e=>{startY=endY=e.clientY;$('grab').setPointerCapture(e.pointerId)};
+$('grab').onpointermove=e=>{if($('grab').hasPointerCapture(e.pointerId))endY=e.clientY};
+$('grab').onpointerup=()=>{if(Math.abs(endY-startY)>12){expand(endY<startY);const block=e=>e.stopImmediatePropagation();$('grab').addEventListener('click',block,{once:true,capture:true});setTimeout(()=>$('grab').removeEventListener('click',block,true),350)}};
+for(let name of ['credit','info','aboutPhone'])$(name).onclick=()=>{layers(false);$('about').showModal()};
+$('done').onclick=()=>$('about').close();
+$('about').onclick=e=>{if(e.target===$('about')){const a=$('about').getBoundingClientRect();if(e.clientX<a.left||e.clientX>a.right||e.clientY<a.top||e.clientY>a.bottom)$('about').close()}};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#layerBox,#layersBtn')&&e.target!==atlas)layers(false)});
+document.addEventListener('keydown',e=>{
+ if($('tripDialog').open||$('about').open||$('statusDialog').open)return;
+ if(e.key==='Escape'){
+ if(!$('layerBox').hidden)layers(false);
+ else if(activeTrip){unselect();fit()}else if(S.active)unselect(true);
+ else if(body.classList.contains('open'))expand(false);
+ else if(isFiltered()||statusMask){statusMask=0;resetAll()}
+ }
+ if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&document.activeElement!==$('q')){e.preventDefault();body.classList.remove('fold');expand(true);$('q').focus()}
+});
+if(typeof URL.createObjectURL==='function'){
+ const geoData={type:'FeatureCollection',name:'Killington winter trails and lifts',attribution:'OpenStreetMap contributors via New England Ski Data, ODbL 1.0',features:data.map(f=>({type:'Feature',properties:{name:f.n,area:f.a,type:f.t||'Trail',difficulty:f.lift?null:levels[f.g],mapped_length_m:f.m,segment_ratings:f.grades?.map(g=>levels[g])},geometry:{type:'MultiLineString',coordinates:f.p.map(p=>{let out=[];for(let i=0;i<p.length;i+=2)out.push([+(p[i+1]/1e5-72.8).toFixed(5),+(p[i]/1e5+43.6).toFixed(5)]);return out})}}))};
+ $('geo').href=URL.createObjectURL(new Blob([JSON.stringify(geoData)],{type:'application/geo+json'}))
+}else $('geo').hidden=true;
+pic.onload=updateMap;pic.src=imageSource;
+window.addEventListener('resize',resize);
+render();resize();
+if(typeof window.fetch==='function'){
+ syncReport();
+ window.setInterval(()=>{if(!document.hidden){statusUI();if(S.active)detail()}},60000);
+ window.setInterval(()=>{if(!document.hidden)syncReport()},180000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){statusUI();syncReport()}});
+ window.addEventListener('pageshow',e=>{if(e.persisted)syncReport()});window.addEventListener('online',()=>syncReport());
+}
+</script>
+</body>
+</html>

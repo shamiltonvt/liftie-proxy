@@ -1,5 +1,35 @@
 {
   "version": 2,
-  "builds": [{ "src": "index.js", "use": "@vercel/node" }],
-  "routes": [{ "src": "/.*", "dest": "index.js" }]
+  "builds": [
+    {
+      "src": "index.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "killington-status.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "killington/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/killington/conditions/?",
+      "dest": "/killington-status.js"
+    },
+    {
+      "src": "/killington/?",
+      "dest": "/killington/index.html"
+    },
+    {
+      "src": "/killington/(.*)",
+      "dest": "/killington/$1"
+    },
+    {
+      "src": "/.*",
+      "dest": "index.js"
+    }
+  ]
 }
