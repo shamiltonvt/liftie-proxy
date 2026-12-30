@@ -165,7 +165,7 @@ body:not(.open) .filters,body:not(.open) #list,body:not(.open) .count{display:no
 <p>Open <a href="https://killington.com/lifts-and-trails-status" target="_blank" rel="noopener">Killington’s full report</a> without filters. Select all and copy the page. Return here and paste with this dialog open.</p>
 <p>If your browser omits the status icons, save the report as an HTML page and choose the file below.</p>
 <input id="reportFile" aria-label="Upload saved Killington report locally" type="file" accept=".htm,.html,text/html">
-<p class="small">The map reads the report on your device. The timestamp shows when you imported it.</p>
+<p class="small">The map reads the report on your device. Lift routes require a live check. The timestamp shows when you imported it.</p>
 </details>
 </dialog>
 <dialog id="about" aria-labelledby="aboutTitle">
@@ -333,16 +333,21 @@ const norm=s=>s.toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]/g,'');
 
 // Published lift and trail indicators, kept separate from route geometry.
 const resortURL='https://killington.com/lifts-and-trails-status';
-const originalReport={"at":"2026-12-28T15:52:00-05:00","kind":"Snapshot","entries":[["North Ridge Quad",1,"North Ridge","open"],["East Fall - Upper",0,"North Ridge","open","Reserved for an event from noon to 4 PM."],["Powerline",0,"North Ridge","closed"],["Reason",0,"North Ridge","open"],["Ridge Run - Lower",0,"North Ridge","closed"],["Ridge Run - Upper",0,"North Ridge","closed"],["Rime",0,"North Ridge","open"],["Reason Park",0,"North Ridge","closed"],["Learn To Carpet",1,"Snowshed","open"],["Snowshed Double",1,"Snowshed","closed","Scheduled until 2 PM."],["Snowshed Express Quad",1,"Snowshed","open"],["Highlander",0,"Snowshed","open"],["Idler",0,"Snowshed","closed"],["Learn-to-Ski & Snowboard Area",0,"Snowshed","open"],["Snowshed Slope",0,"Snowshed","open"],["Yodeler",0,"Snowshed","closed"],["Progression Carpet I",1,"Ramshead","open"],["Ramshead Express Quad",1,"Ramshead","open"],["Alpine Training Venue",0,"Ramshead","closed"],["Caper",0,"Ramshead","open"],["Easy Street",0,"Ramshead","closed"],["Easy Street Park",0,"Ramshead","closed"],["Header",0,"Ramshead","closed"],["Lil' Stash",0,"Ramshead","closed"],["Squeeze Play",0,"Ramshead","closed"],["Timberline",0,"Ramshead","closed"],["Timberline Park",0,"Ramshead","closed"],["Treezy",0,"Ramshead","closed"],["Twister",0,"Ramshead","closed"],["K-1 Express Gondola",1,"Killington Peak","open"],["Anarchy",0,"Killington Peak","closed"],["Bear Trax - Lower",0,"Killington Peak","closed"],["Bear Trax - Upper",0,"Killington Peak","closed"],["Blue Heaven",0,"Killington Peak","closed"],["Cascade",0,"Killington Peak","closed"],["Cascade - Headwall",0,"Killington Peak","closed"],["Catwalk - Lower",0,"Killington Peak","closed"],["Catwalk - Upper",0,"Killington Peak","closed"],["Escapade",0,"Killington Peak","closed"],["FIS",0,"Killington Peak","closed"],["Flume",0,"Killington Peak","closed"],["Great Northern - Upper",0,"Killington Peak","open"],["Helter Skelter",0,"Killington Peak","closed"],["Home Run",0,"Killington Peak","closed"],["Spillway",0,"Killington Peak","closed"],["Canyon Quad",1,"Canyon","closed"],["Big Dipper",0,"Canyon","closed"],["Cascade - Runout",0,"Canyon","closed"],["Double Dipper - Lower",0,"Canyon","closed"],["Double Dipper - Upper",0,"Canyon","open"],["Downdraft - Headwall",0,"Canyon","closed"],["Downdraft - Lower",0,"Canyon","closed"],["Downdraft - Middle",0,"Canyon","closed"],["Downdraft - Upper",0,"Canyon","closed"],["East Fall - Lower",0,"Canyon","closed"],["High Traverse",0,"Canyon","closed"],["Bear Mountain Quad",1,"Bear Mountain","closed"],["Bear Claw",0,"Bear Mountain","closed"],["Bear Cub",0,"Bear Mountain","closed"],["Bearly",0,"Bear Mountain","closed"],["Centerpiece",0,"Bear Mountain","closed"],["Devil's Den",0,"Bear Mountain","closed"],["Devil's Fiddle",0,"Bear Mountain","closed"],["Dream Maker",0,"Bear Mountain","closed"],["Dream Maker - Headwall",0,"Bear Mountain","closed"],["Growler",0,"Bear Mountain","closed"],["OL Express",0,"Bear Mountain","closed"],["Outer Limits",0,"Bear Mountain","closed"],["Ridgeview",0,"Bear Mountain","closed"],["Shorty",0,"Bear Mountain","closed"],["Skye Peak Liftline",0,"Bear Mountain","closed"],["Skyeburst - Lower",0,"Bear Mountain","closed"],["Skyeburst - Middle",0,"Bear Mountain","closed"],["Snowshed Crossover",0,"Bear Mountain","closed"],["Space Walk",0,"Bear Mountain","closed"],["Stashway",0,"Bear Mountain","closed"],["Superpipe Trail",0,"Bear Mountain","closed"],["The Northway",0,"Bear Mountain","closed"],["The Stash",0,"Bear Mountain","closed"],["Wildfire - Lower",0,"Bear Mountain","closed"],["Wildfire - Upper",0,"Bear Mountain","closed"],["Needle's Eye Express Quad",1,"Skye Peak","closed","Scheduled until 3 PM."],["Northbrook Quad",1,"Skye Peak","open"],["Skye Peak Express Quad",1,"Skye Peak","closed"],["Skyeship Express Gondola Stage I",1,"Skye Peak","closed"],["Skyeship Express Gondola Stage II",1,"Skye Peak","open"],["Superstar Six",1,"Skye Peak","open"],["Bittersweet - Lower",0,"Skye Peak","open"],["Bittersweet - Upper",0,"Skye Peak","open"],["Carpenter's Run",0,"Skye Peak","closed"],["Chunnel",0,"Skye Peak","closed"],["Cruise Control - Lower",0,"Skye Peak","open"],["Cruise Control - Upper",0,"Skye Peak","open"],["Dream Maker",0,"Skye Peak","closed"],["Field Goal",0,"Skye Peak","closed"],["Gateway",0,"Skye Peak","closed"],["Great Eastern - Lower",0,"Skye Peak","closed"],["Great Eastern - Upper",0,"Skye Peak","open","Open from Upper Bittersweet to Upper Cruise Control"],["Grizzly",0,"Skye Peak","closed"],["High Road - Lower",0,"Skye Peak","closed"],["High Road - Upper",0,"Skye Peak","open"],["Home Stretch - Lower",0,"Skye Peak","closed"],["Home Stretch - Upper",0,"Skye Peak","closed"],["Juanita",0,"Skye Peak","closed"],["Julio",0,"Skye Peak","closed"],["Launch Pad",0,"Skye Peak","closed"],["Ledgewood Yurt Trail",0,"Skye Peak","closed"],["Low Road",0,"Skye Peak","closed"],["Needles Eye - Lower",0,"Skye Peak","closed"],["Needles Eye - Middle",0,"Skye Peak","closed"],["Needles Eye - Upper",0,"Skye Peak","closed"],["Nivis Walk",0,"Skye Peak","closed"],["Northbrook Trail - Upper",0,"Skye Peak","closed"],["Northbrook Trail - Lower",0,"Skye Peak","closed"],["Nowhere",0,"Skye Peak","closed"],["Old Superstar",0,"Skye Peak","closed"],["Ovation - Headwall",0,"Skye Peak","closed"],["Ovation - Lower",0,"Skye Peak","closed"],["Ovation - Middle",0,"Skye Peak","closed"],["Panic Button",0,"Skye Peak","closed"],["Skye Hawk - Lower",0,"Skye Peak","closed"],["Skye Hawk - Upper",0,"Skye Peak","closed"],["Skyebits",0,"Skye Peak","closed"],["Skyeburst - Upper",0,"Skye Peak","closed"],["Skyelark - Lower",0,"Skye Peak","closed"],["Skyelark - Upper",0,"Skye Peak","open"],["Skyewalker",0,"Skye Peak","closed"],["Somewhere",0,"Skye Peak","closed"],["South Ridge Link",0,"Skye Peak","closed"],["Stitch Line",0,"Skye Peak","closed"],["Superstar - Headwall",0,"Skye Peak","closed"],["Superstar - Middle",0,"Skye Peak","closed"],["Superstar - Lower",0,"Skye Peak","closed"],["The Stairs",0,"Skye Peak","closed"],["The Stash",0,"Skye Peak","closed"],["Thimble",0,"Skye Peak","closed"],["Touch Down",0,"Skye Peak","closed"],["Valley Plunge",0,"Skye Peak","closed"],["Vertigo - Headwall",0,"Skye Peak","closed"],["Vertigo - Lower",0,"Skye Peak","closed"],["Sunrise Village Triple",1,"Sunrise","closed"],["Bear View",0,"Sunrise","closed"],["Rendezvous",0,"Sunrise","closed"],["Sun Dog",0,"Sunrise","closed"],["Sunrise Trail",0,"Sunrise","closed"],["South Ridge Quad",1,"South Ridge","closed"],["Breakaway",0,"South Ridge","closed"],["Escape",0,"South Ridge","closed"],["Jug Handle",0,"South Ridge","closed"],["Pipe Dream - Lower",0,"South Ridge","closed"],["Pipe Dream - Upper",0,"South Ridge","closed"],["Roundabout",0,"South Ridge","closed"],["Roundabout Glade",0,"South Ridge","closed"],["Sassafras",0,"South Ridge","closed"],["Solitude",0,"South Ridge","closed"],["The Jug - Lower",0,"South Ridge","closed"],["The Jug - Upper",0,"South Ridge","closed"],["Snowdon Quad",1,"Snowdon","open"],["Snowdon Six Express",1,"Snowdon","closed","Closed for snowmaking repairs on Lower Chute. Snowdon Quad ran in its place."],["Bunny Buster - Lower",0,"Snowdon","open"],["Bunny Buster - Upper",0,"Snowdon","open"],["Chop Chop",0,"Snowdon","closed"],["Chute - Lower",0,"Snowdon","open"],["Chute - Middle",0,"Snowdon","open"],["Chute - Upper",0,"Snowdon","closed"],["Conclusion - Lower",0,"Snowdon","closed"],["Conclusion - Upper",0,"Snowdon","closed"],["Frolic",0,"Snowdon","closed"],["Full House",0,"Snowdon","closed"],["Great Bear - Lower",0,"Snowdon","closed"],["Great Bear - Upper",0,"Snowdon","closed"],["Great Northern - Lower",0,"Snowdon","open"],["Great Northern - Middle",0,"Snowdon","open","Closed after the first tunnel at Middle Chute."],["Highline Race Trail",0,"Snowdon","closed"],["Killink",0,"Snowdon","open"],["Low Rider",0,"Snowdon","closed"],["Mouse Run - Lower",0,"Snowdon","closed"],["Mouse Run - Upper",0,"Snowdon","open"],["Mouse Run Park",0,"Snowdon","open"],["Mouse Trap",0,"Snowdon","open"],["North Star",0,"Snowdon","closed"],["Patsy's",0,"Snowdon","closed"],["Racer's Edge",0,"Snowdon","closed"],["Royal Flush - Lower",0,"Snowdon","closed"],["Royal Flush - Upper",0,"Snowdon","closed"],["Scarecrow",0,"Snowdon","closed"],["The Throne",0,"Snowdon","closed"],["Tin Man",0,"Snowdon","closed"],["Vagabond",0,"Snowdon","closed"],["Edgemont / Whiffletree",0,"Condo Trails","closed"],["Fall Line",0,"Condo Trails","closed"],["Highridge",0,"Condo Trails","closed"],["Trail Creek",0,"Condo Trails","closed"]],"ends":"2026-12-28T16:00:00-05:00","segments":[["Bear Claw to Shorty","closed"],["Bear Claw to Sundog (Bear Cub)","closed"],["Bear Mountain Quad to Bear Claw","closed"],["Bear Trax - Lower","closed"],["Bear Trax to Pipe Dream (South Ridge Link)","closed"],["Bear View","closed"],["Bearly","closed"],["Bittersweet to Panic Button (Great Eastern - Upper)","open"],["Carpenter's Run","closed"],["Compressor pad to top of F10 Carpet (Learn-to-Ski Area)","open"],["Dream maker to Great Eastern","closed"],["Entrance (Northbrook Trail - Lower)","closed"],["Exit (Northbrook Trail - Lower)","closed"],["Field Goal","closed"],["Frolic to Header (Easy Street)","closed"],["Gateway to Beartrax (South Ridge Link)","closed"],["Great Eastern to North Brook Quad","closed"],["Great Northern to Great Northern","open"],["Great Northern to Great Northern – Cat Yard","open"],["Green Trail (Great Eastern - Lower)","closed"],["Header to Lil Stash (Easy Street)","closed"],["Header to Ramshead Base (Easy Street)","closed"],["Header to Swirl to Header (Easy Street)","closed"],["Highlander","open"],["Highridge","closed"],["Idler","closed"],["Intermediate Pitch (Great Eastern - Lower)","closed"],["Lil Stash Terrain Park (Easy Street)","closed"],["Lower Cruise Control to Northbrook Crossover (Great Eastern - Upper)","closed"],["Middle Segment (Northbrook Trail - Lower)","closed"],["Northbrook Crossover to Bearly (Great Eastern - Upper)","closed"],["Panic Button to Lower Cruise Control (Great Eastern - Upper)","open"],["Ramshead Express to Frolic (Easy Street)","closed"],["Ramshead Express to Great Northern","open"],["RBU to compressor pad (Learn-to-Ski Area)","open"],["Rendezvous","closed"],["Ridgeview","closed"],["Shorty to Dream Maker","closed"],["Skyewalker","closed"],["Snowdon 3 to Snowdon 4 (Great Northern - Lower)","closed"],["Snowdon 4 to Ramshead Base (Great Northern - Lower)","open"],["Snowshed Slope","open"],["Sun Dog","closed"],["Sundog to Bear Base (Bear Cub)","closed"],["Sunrise Trail","closed"],["Timberline to Header (Easy Street)","closed"],["Top of F10 Carpet to Snowshed Base (Learn-to-Ski-Area)","open"],["Top of Superstar to Bittersweet (Great Eastern - Upper)","closed"],["Trail Creek","closed"],["Treezy","closed"],["Yodeler","closed"],["Alpine Training Venue","closed"],["Astroland to Great Northern (Timberline)","closed"],["Bear Booster to Viper Pit (Bear Claw)","closed"],["Bear Cub to Bear Booster (Bear Claw)","closed"],["Bear Quad entrance (Bear Claw)","closed"],["Bear Trax to Blue Heaven (Pipe Dream)","closed"],["Bear Trax to Nivis Walk (Launch Pad)","closed"],["Bear Trax to Rime (Great Northern - Upper)","open"],["Bittersweet - Lower","open"],["Bittersweet to Highlander (Low Road)","closed"],["Bittersweet to Northbrook Quad Unload (High Road - Upper)","open"],["Blue Heaven","closed"],["Blue Heaven to Escape (Pipe Dream)","closed"],["Blue Heaven to Sassafras","closed"],["Blue Heaven to Sassafras","closed"],["Breakaway to Pipe Dream (Escape)","closed"],["Bunny Buster - Lower","open"],["Bunny Buster - Upper","open"],["Carpenter's Run to Great Eastern (Home Stretch - Upper)","closed"],["Cascade to Beartrax (High Traverse)","closed"],["Catwalk - Lower","closed"],["Chute - Lower","open"],["Chute - Middle","open"],["Crossover to Great Eastern (Cruise Control - Upper)","open"],["Cruise Control - Lower","open"],["D'maker Headwall to D'Maker (The Northway)","closed"],["Double Dipper - Upper","open"],["Downdraft to Cascade (High Traverse)","closed"],["Dream Maker to Great Eastern (Home Stretch - Upper)","closed"],["East Fall - Upper","open"],["Easy Street to Astroland (Timberline)","closed"],["Edgemont / Whiffletree","closed"],["Fall Line","closed"],["Farbman's to Great Eastern (Home Stretch - Lower)","closed"],["FIS","closed"],["Full House","closed"],["Ge to Farbman's (Home Stretch - Lower)","closed"],["GE to Valley Plunge (Touch Down)","closed"],["Great Bear - Upper","closed"],["Great Bear to Upper Bunny (Chute – Lower)","closed"],["Great Eastern to Bear Trax (Gateway)","closed"],["Great Eastern to Launchpad (Skyelark - Upper)","open"],["Great Eastern to Northbrook Crossover (Home Stretch - Upper)","closed"],["Great Northern to North Ridge III (Killink)","open"],["Great Northern to North Ridge Triple","open"],["Great Northern to top of South Ridge","closed"],["Grizzly","closed"],["Grizzly to Bear Base (Dream Maker)","closed"],["Header","closed"],["High Road - Lower","closed"],["Highlander to Highlander (Low Road)","closed"],["Home Run","closed"],["Home Stretch to Skyeburst cop-out (Dream Maker)","closed"],["Killink to Middle Chute (Great Northern - Middle)","open"],["Launchpad to South Ridge Link (Bear Trax)","closed"],["Launchpad to Superstar cut-through (Skyelark - Upper)","open"],["Ledgewood Yurt Trail","closed"],["Lower Caper to Snowdon Triple","open"],["Lower Chunnel (Chunnel)","closed"],["Lower entrance to Vertigo Headwall (Bittersweet - Upper)","open"],["Lower Ridge Run to Killink (Great Northern - Upper)","open"],["Middle Caper to Lower Caper","open"],["Middle Chute to Middle Caper","closed"],["Mouse Run - Lower","closed"],["Mouse Run - Upper","open"],["Needles Eye - Lower","closed"],["Needles Eye - Middle","closed"],["NEX unload to B'Sweet (Bittersweet - Upper)","open"],["Nivis Walk","closed"],["Nivis Walk to Ovation (Launch Pad)","closed"],["North Ridge to Downdraft (High Traverse)","closed"],["North Ridge Triple to Great Northern","open"],["Northbrook Crossover to Carpenter's Run (Home Stretch - Upper)","closed"],["Northbrook Trail - Upper","closed"],["Northway to Home Stretch (Dream Maker)","closed"],["Ovation to Superstar (Launch Pad)","closed"],["Pipe Dream - Lower","closed"],["Pipe Dream to Bear Trax - Lower (Escape)","closed"],["Pipe Dream to Bear Trax - Upper (Escape)","closed"],["Reason","open"],["Ridge Run - Lower","closed"],["Rime to Lwr. Ridge Run (Great Northern - Upper)","open"],["Royal Flush - Upper","closed"],["Sassafras","closed"],["Sassafras to Bear Cub","closed"],["Shorty","closed"],["Skyburst to D'Maker Headwall (The Northway)","closed"],["Skye Hawk - Lower","closed"],["Skyeburst - Lower","closed"],["Skyeburst - Upper","closed"],["Skyeburst cop-out to Superpipe Trail (Dream Maker)","closed"],["Skyelark to Bittersweet (High Road - Upper)","open"],["Skyeship tower 5 to Valley Plunge (Touch Down)","closed"],["Snowdon 3 to Snowdon 4 (Great Northern - Middle)","open"],["Snowdon 6 to Great Bear (Chute – Lower)","closed"],["Snowdon Quad to Caper (Frolic)","closed"],["South Ridge Link to Bear Cub (Bear Trax)","closed"],["Squeeze Play","closed"],["Stashway","closed"],["Steep Pitch (Bittersweet - Upper)","open"],["Superpipe Trail","closed"],["Superpipe Trail to Bear Base (Dream Maker)","closed"],["Superstar cut-through to High Road (Skyelark - Upper)","open"],["Superstar to Bittersweet (Launch Pad)","closed"],["Superstar to Great Eastern (Skyelark - Upper)","open"],["Superstar to Skyelark (High Road - Upper)","closed"],["Superstar Unload to Great Eastern (Gateway)","closed"],["The Jug - Upper","closed"],["The Jug to Pipe Dream (Escape)","closed"],["The Stash Woods (The Stash)","closed"],["To Great Eastern (The Northway)","closed"],["To Header (Frolic)","closed"],["To Needle's Eye (Chunnel)","closed"],["To Superstar (Skyelark - Upper)","closed"],["Top of South Ridge to Launchpad (Bear Trax)","closed"],["Top to Bear Trax (Great Northern - Upper)","open"],["Trail (The Stash)","closed"],["Twister","closed"],["Upper entrance off GE (Bittersweet - Upper)","open"],["Upper mouse to Great Northern (Killink)","open"],["Vagabond","closed"],["Valley Plunge to Great Eastern (Touch Down)","closed"],["Viper Pit to Anti-Venom (Bear Claw)","closed"],["Vista Deck to Crossover (Cruise Control - Upper)","open"],["Bearfire to Anti Venom (Wildfire - Upper)","closed"],["Chop Chop","closed"],["Crossover to Fox Run (Stitch Line)","closed"],["East Fall - Lower","closed"],["East Fall to bottom of Spillway (Cascade Runout)","closed"],["Escape to Jug Handle (The Jug - Lower)","closed"],["Escape to The Jug (Breakaway)","closed"],["Fox Run to Needle's Eye (Stitch Line)","closed"],["Frostline to North Way (Dream Maker - Headwall)","closed"],["Gn to Racer's Edge (Royal Flush - Lower)","closed"],["Great Bear - Lower","closed"],["Great Eastern to Frostline (Dream Maker - Headwall)","closed"],["Great Northern to Home Run (Downdraft - Upper)","closed"],["Helter Skelter","closed"],["High Traverse to Great Northern (Downdraft - Upper)","closed"],["Highline","closed"],["Highline Race Trail","closed"],["Highline to Mouse Trap (Racer's Edge)","closed"],["Jug Handle","closed"],["Jug Handle to Sassifrass (The Jug - Lower)","closed"],["Launchpad to Skyelark cut-through (Superstar - Middle)","closed"],["Low Rider","closed"],["Lower entrance (Conclusion - Upper)","closed"],["Mouse Trap","open"],["Needles Eye - Upper","closed"],["North Ridge III to Royal Flush (Racer's Edge)","closed"],["North Star","closed"],["Nowhere","closed"],["Ol Express to Bearfire (Wildfire - Upper)","closed"],["Old Superstar","closed"],["Ovation - Headwall","closed"],["Ovation - Middle","closed"],["Panic Button","closed"],["Patsy's","closed"],["Pipe Dream to Escape (Breakaway)","closed"],["Powerline","closed"],["Racer's Edge to Spillway (Royal Flush - Lower)","closed"],["Regular trail (Skye Hawk)","closed"],["Ridge Run - Upper","closed"],["Roundabout","closed"],["Roundabout Glade","closed"],["Royal Flush to Highline (Racer's Edge)","closed"],["Scarecrow","closed"],["Skye Hawk - Upper","closed"],["Skyebits","closed"],["Skyeburst - Middle","closed"],["Skyelark - Lower","closed"],["Skyelark cut-through to High Road (Superstar - Middle)","closed"],["Skyeship tower 4 to Touchdown (Valley Plunge)","closed"],["Skyeship tower 5 to tower 4 (Valley Plunge)","closed"],["Somewhere","closed"],["Spillway","closed"],["Spillway to K1 Base (Cascade Runout)","closed"],["Sunoco Road to Crossover (Stitch Line)","closed"],["Superstar - Headwall","closed"],["Superstar - Lower","closed"],["The Stairs","closed"],["The Throne","closed"],["Thimble","closed"],["Tin Man","closed"],["To Skyelark (Skye Hawk)","closed"],["Top BMQ to OL Express (Wildfire - Upper)","closed"],["Upper entrance (Conclusion - Upper)","closed"],["Vertigo - Lower","closed"],["Wildfire - Lower","closed"],["Anarchy","closed"],["Bear Booster to Wildfire (OL Express)","closed"],["Big Dipper","closed"],["Cascade - Headwall","closed"],["Catwalk - Upper","closed"],["Centerpiece","closed"],["Conclusion - Lower","closed"],["Devil's Den","closed"],["Double Dipper - Lower","closed"],["Downdraft - Headwall","closed"],["Downdraft - Lower","closed"],["Downdraft - Middle","closed"],["FIS Loop to Cascade (Escapade)","closed"],["Flume","closed"],["Full Trail (Cascade)","closed"],["Growler","closed"],["Helter Skelter to Home Run (Escapade)","closed"],["Home Run to FIS Loop (Escapade)","closed"],["Juanita","closed"],["Julio","closed"],["Liftline (Outer Limits)","closed"],["Natural Woods Area","closed"],["OL cut-through to Bearcub (Devils Fiddle)","closed"],["OL Express to Spacewalk (Outer Limits)","closed"],["Outer Limits to Bear Cub (Space Walk)","closed"],["Ovation - Lower","closed"],["Skye Peak Liftline","closed"],["Spacewalk to Bear Base (Outer Limits)","closed"],["To Cascade (Cascade)","closed"],["Top BMQ to OL Express (Outer Limits)","closed"],["Top of BMQ to OL cut-through (Devils Fiddle)","closed"],["Vertigo - Headwall","closed"],["Wildfire to OL (OL Express)","closed"],["Wildfire to Outer Limits (Space Walk)","closed"]]};
+// A directory only. Never show historical openings while the live request is pending.
+const directory=[["North Ridge Quad",1],["East Fall - Upper",0],["Powerline",0],["Reason",0],["Ridge Run - Lower",0],["Ridge Run - Upper",0],["Rime",0],["Reason Park",0],["Learn To Carpet",1],["Snowshed Double",1],["Snowshed Express Quad",1],["Highlander",0],["Idler",0],["Learn-to-Ski & Snowboard Area",0],["Snowshed Slope",0],["Yodeler",0],["Progression Carpet I",1],["Ramshead Express Quad",1],["Alpine Training Venue",0],["Caper",0],["Easy Street",0],["Easy Street Park",0],["Header",0],["Lil' Stash",0],["Squeeze Play",0],["Timberline",0],["Timberline Park",0],["Treezy",0],["Twister",0],["K-1 Express Gondola",1],["Anarchy",0],["Bear Trax - Lower",0],["Bear Trax - Upper",0],["Blue Heaven",0],["Cascade",0],["Cascade - Headwall",0],["Catwalk - Lower",0],["Catwalk - Upper",0],["Escapade",0],["FIS",0],["Flume",0],["Great Northern - Upper",0],["Helter Skelter",0],["Home Run",0],["Spillway",0],["Canyon Quad",1],["Big Dipper",0],["Cascade - Runout",0],["Double Dipper - Lower",0],["Double Dipper - Upper",0],["Downdraft - Headwall",0],["Downdraft - Lower",0],["Downdraft - Middle",0],["Downdraft - Upper",0],["East Fall - Lower",0],["High Traverse",0],["Bear Mountain Quad",1],["Bear Claw",0],["Bear Cub",0],["Bearly",0],["Centerpiece",0],["Devil's Den",0],["Devil's Fiddle",0],["Dream Maker",0],["Dream Maker - Headwall",0],["Growler",0],["OL Express",0],["Outer Limits",0],["Ridgeview",0],["Shorty",0],["Skye Peak Liftline",0],["Skyeburst - Lower",0],["Skyeburst - Middle",0],["Snowshed Crossover",0],["Space Walk",0],["Stashway",0],["Superpipe Trail",0],["The Northway",0],["The Stash",0],["Wildfire - Lower",0],["Wildfire - Upper",0],["Needle's Eye Express Quad",1],["Northbrook Quad",1],["Skye Peak Express Quad",1],["Skyeship Express Gondola Stage I",1],["Skyeship Express Gondola Stage II",1],["Superstar Six",1],["Bittersweet - Lower",0],["Bittersweet - Upper",0],["Carpenter's Run",0],["Chunnel",0],["Cruise Control - Lower",0],["Cruise Control - Upper",0],["Dream Maker",0],["Field Goal",0],["Gateway",0],["Great Eastern - Lower",0],["Great Eastern - Upper",0],["Grizzly",0],["High Road - Lower",0],["High Road - Upper",0],["Home Stretch - Lower",0],["Home Stretch - Upper",0],["Juanita",0],["Julio",0],["Launch Pad",0],["Ledgewood Yurt Trail",0],["Low Road",0],["Needles Eye - Lower",0],["Needles Eye - Middle",0],["Needles Eye - Upper",0],["Nivis Walk",0],["Northbrook Trail - Upper",0],["Northbrook Trail - Lower",0],["Nowhere",0],["Old Superstar",0],["Ovation - Headwall",0],["Ovation - Lower",0],["Ovation - Middle",0],["Panic Button",0],["Skye Hawk - Lower",0],["Skye Hawk - Upper",0],["Skyebits",0],["Skyeburst - Upper",0],["Skyelark - Lower",0],["Skyelark - Upper",0],["Skyewalker",0],["Somewhere",0],["South Ridge Link",0],["Stitch Line",0],["Superstar - Headwall",0],["Superstar - Middle",0],["Superstar - Lower",0],["The Stairs",0],["The Stash",0],["Thimble",0],["Touch Down",0],["Valley Plunge",0],["Vertigo - Headwall",0],["Vertigo - Lower",0],["Sunrise Village Triple",1],["Bear View",0],["Rendezvous",0],["Sun Dog",0],["Sunrise Trail",0],["South Ridge Quad",1],["Breakaway",0],["Escape",0],["Jug Handle",0],["Pipe Dream - Lower",0],["Pipe Dream - Upper",0],["Roundabout",0],["Roundabout Glade",0],["Sassafras",0],["Solitude",0],["The Jug - Lower",0],["The Jug - Upper",0],["Snowdon Quad",1],["Snowdon Six Express",1],["Bunny Buster - Lower",0],["Bunny Buster - Upper",0],["Chop Chop",0],["Chute - Lower",0],["Chute - Middle",0],["Chute - Upper",0],["Conclusion - Lower",0],["Conclusion - Upper",0],["Frolic",0],["Full House",0],["Great Bear - Lower",0],["Great Bear - Upper",0],["Great Northern - Lower",0],["Great Northern - Middle",0],["Highline Race Trail",0],["Killink",0],["Low Rider",0],["Mouse Run - Lower",0],["Mouse Run - Upper",0],["Mouse Run Park",0],["Mouse Trap",0],["North Star",0],["Patsy's",0],["Racer's Edge",0],["Royal Flush - Lower",0],["Royal Flush - Upper",0],["Scarecrow",0],["The Throne",0],["Tin Man",0],["Vagabond",0],["Edgemont / Whiffletree",0],["Fall Line",0],["Highridge",0],["Trail Creek",0]];
+const unavailable={kind:'Unavailable',at:'1970-01-01T00:00:00Z',entries:[],segments:[]};
 const statusButtons=[$('allStatus'),$('openTrails'),$('openLifts')];
 const statusText={open:'Open',closed:'Closed',partial:'Partial',hold:'On hold',expected:'Expected',forecasted:'Forecast',event:'Event',unknown:'Unverified',note:'See note'};
-let statusMask=0,report=originalReport,refreshing=false,fetchFailed=false,importSequence=0;
+const initialView=new URLSearchParams(location.search).get('view');
+let statusMask=initialView==='open'?3:initialView==='lifts'?2:initialView==='trails'?1:0;
+if(statusMask===2)tab=1;
+let report=unavailable,refreshing=false,fetchFailed=false,importSequence=0,firstFit=!!statusMask;
 const canonical=n=>norm(n.replace(/\s+/g,' '));
 const requiredFor=f=>{
  const name=canonical(f.n);
- let exact=originalReport.entries.filter(r=>r[1]===+f.lift&&canonical(r[0])===name);
+ let exact=directory.filter(r=>r[1]===+f.lift&&canonical(r[0])===name);
  if(exact.length)return exact;
- return originalReport.entries.filter(r=>!r[1]&&canonical(r[0].split(' - ')[0])===name&&
+ return directory.filter(r=>!r[1]&&canonical(r[0].split(' - ')[0])===name&&
  !trails.some(other=>other!==f&&canonical(other.n)===canonical(r[0])))
 };
 for(const f of data)f.sections=requiredFor(f);
@@ -353,6 +358,13 @@ const reportKey='killington-conditions-v3';
 const byName=new Map(data.map(f=>[f.n,f]));
 const GN='Great Northern',GNL='Great Northern - Lower',GE='Great Eastern',SK='Skyelark - Upper',HR='High Road',BB='Bunny Buster - Upper',BL='Bunny Buster - Lower',MT='Mouse Trap',BS='Bittersweet',SS='Snowshed Slope';
 const groups=[
+ // Match only the runs bounded by named junctions on both reports.
+ ['ridgeUpper','Ridge Run',[[1,0,18]],['Ridge Run - Upper'],['Ridge Run - Upper'],'Upper Ridge Run to Great Northern'],
+ ['ridgeLower','Ridge Run',[[0,0,9]],['Ridge Run - Lower'],['Ridge Run - Lower'],'Lower Ridge Run to Killink'],
+ ['bearUpper','Bear Trax',[[1,19,32]],['Bear Trax - Upper'],['Top of South Ridge to Launchpad (Bear Trax)'],'South Ridge unload to Launch Pad'],
+ ['starMid','Superstar',[[0,5,11]],['Superstar - Middle'],['Launchpad to Skyelark cut-through (Superstar - Middle)','Skyelark cut-through to High Road (Superstar - Middle)'],'Launch Pad to High Road'],
+ ['starLow','Superstar',[[0,11,20]],['Superstar - Lower'],['Superstar - Lower'],'High Road to base'],
+ ['highStart',HR,[[0,0,8]],['High Road - Upper'],['Superstar to Skyelark (High Road - Upper)'],'Superstar to Skyelark'],
  ['upper',GN,[[0,0,16],[2,0,56]],['Great Northern - Upper'],['Top to Bear Trax (Great Northern - Upper)','Bear Trax to Rime (Great Northern - Upper)','Rime to Lwr. Ridge Run (Great Northern - Upper)','Lower Ridge Run to Killink (Great Northern - Upper)'],'Summit to Killink'],
  ['middle',GN,[[2,56,82]],['Great Northern - Middle'],['Killink to Middle Chute (Great Northern - Middle)'],'Killink to the Mouse Trap turn, before Middle Chute'],
  ['after',GN,[[2,82,104]],['Great Northern - Middle'],['Killink to Middle Chute (Great Northern - Middle)','Middle Chute to Middle Caper'],'Middle Chute to Middle Caper'],
@@ -377,7 +389,7 @@ const groups=[
  ['rime','Rime',[[0,0,12]],['Rime'],[],'Rime']
 ];
 const ranges=new Map(groups.map(([id,n,ranges])=>[id,{n,ranges}]));
-const sectionOnly=new Set([GN,GNL,SK,HR,GE,'Chute',BS,'Cruise Control','Caper']);
+const sectionOnly=new Set(['Ridge Run','Bear Trax','Superstar',GN,GNL,SK,HR,GE,'Chute',BS,'Cruise Control','Caper']);
 const leg=(id,label,custom)=>({id,label,n:ranges.get(id).n,ranges:custom||ranges.get(id).ranges});
 const trips=[
  ['K-1 Express Gondola',[leg('upper','Great Northern'),leg('middle','to the Mouse Trap turn'),leg('trap','Mouse Trap',[[0,0,4]]),leg('chMid','Middle Chute',[[0,19,25]]),leg('bunnyLow','Lower Bunny Buster')]],
@@ -411,7 +423,7 @@ function updateSections(r,index){
   const v=index.get('0|'+canonical(name));
   if(v?.value!=='open')return false;
   if(!v.note)return true;
-  if(id==='east'&&name==='Great Eastern - Upper')return /^open from upper bittersweet to upper cruise control[.]?$/i.test(v.note.trim());
+  if(id==='east'&&name==='Great Eastern - Upper')return /^(?:open from upper bittersweet to upper cruise control|only for intermediate skiers and riders)[.]?$/i.test(v.note.trim());
   return (id==='middle'||id==='lowerA'||id==='lowerB')&&name==='Great Northern - Middle'&&
    /^(?:great northern )?closed (?:at )?after the first tunnel at middle chute[.]?$/i.test(v.note.trim())
  };
@@ -429,7 +441,7 @@ function updateSections(r,index){
  for(const name of sectionOnly){
   const allExtra=name===GE?['Top of Superstar to Bittersweet (Great Eastern - Upper)','Lower Cruise Control to Northbrook Crossover (Great Eastern - Upper)','Northbrook Crossover to Bearly (Great Eastern - Upper)','Green Trail (Great Eastern - Lower)','Intermediate Pitch (Great Eastern - Lower)']:name===HR?['Superstar to Skyelark (High Road - Upper)','Bittersweet to Northbrook Quad Unload (High Road - Upper)','High Road - Lower']:[];
   const f=byName.get(name),has=f.clips.length>0;
-  const complete=f.open&&groups.filter(x=>x[1]===name).every(g=>allowed.has(g[0]))&&
+  const complete=name!=='Bear Trax'&&name!=='Superstar'&&f.open&&groups.filter(x=>x[1]===name).every(g=>allowed.has(g[0]))&&
     (name!==SK||lines.get(canonical('To Superstar (Skyelark - Upper)'))==='open')&&
     allExtra.every(title=>lines.get(canonical(title))==='open');
   if(complete&&allExtra.length){f.clips=f.p.map((p,i)=>[i,0,p.length/2-1]);f.access=['All reported sections']}
@@ -439,7 +451,8 @@ function updateSections(r,index){
  }
  if(activeTrip&&!canRide(activeTrip)){activeTrip=null;notify('Route cleared. The lift or a required section could not be confirmed.')}
 }
-function canRide(t){return t.lift.open&&t.top<=80&&t.base<=80&&t.legs.every(l=>allowed.has(l.id))}
+function fresh(r){return r.kind==='Checked'&&Date.now()-Date.parse(r.at)<900000}
+function canRide(t){return !fetchFailed&&fresh(report)&&segmentsOK&&t.lift.open&&t.top<=80&&t.base<=80&&t.legs.every(l=>allowed.has(l.id))}
 function projectedLine(p,i,a,b){
  const pts=[];let len=0,meters=0;const coords=p.p[i];
  for(let k=2*a;k<=2*b;k+=2){
@@ -488,30 +501,28 @@ function setAvailability(r){
 }
 function checkReport(r){
  if(!r||!Array.isArray(r.entries)||!Number.isFinite(Date.parse(r.at))||Date.parse(r.at)>Date.now()+300000)return false;
- if(!['Imported','Checked','Snapshot'].includes(r.kind)||r.entries.length>500)return false;
+ if(!['Imported','Checked'].includes(r.kind)||r.entries.length>500)return false;
  if(r.segments!==undefined&&(!Array.isArray(r.segments)||r.segments.length>900||r.segments.some(e=>!Array.isArray(e)||typeof e[0]!=='string'||e[0].length>180||!Object.hasOwn(statusText,e[1]))))return false;
  if(!r.entries.every(e=>Array.isArray(e)&&typeof e[0]==='string'&&e[0].length<120&&[0,1].includes(e[1])&&Object.hasOwn(statusText,e[3])&&(!e[4]||typeof e[4]==='string'&&e[4].length<1000)))return false;
  const idx=indexedRows(r);
  return lifts.filter(f=>idx.has('1|'+canonical(f.n))).length>=17&&trails.filter(f=>f.sections.some(e=>idx.has('0|'+canonical(e[0])))).length>=125&&[0,1].every(k=>r.entries.filter(e=>e[1]===k&&e[3]!=='unknown').length>=(k?16:120))
 }
-try{const old=JSON.parse(localStorage.getItem(reportKey));if(checkReport(old)&&Date.parse(old.at)>Date.parse(report.at))report=old}catch{}
+try{const old=JSON.parse(localStorage.getItem(reportKey));if(checkReport(old)&&fresh(old))report=old}catch{}
 setAvailability(report);
-const stamp=r=>new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',...(new Date(r.at).getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})}).format(new Date(r.at)).replace(' at ', ' ')+' ET';
-const oldReport=()=>Date.now()-Date.parse(report.at)>15*60000;
-const pastClosing=()=>report.ends&&Date.now()>=Date.parse(report.ends);
-const currentLabel=()=>pastClosing()?'Past report':report.kind==='Imported'?'Imported':report.kind==='Snapshot'||oldReport()||fetchFailed?'Snapshot':'Checked';
+const stamp=r=>r===unavailable?'Live conditions':new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',...(new Date(r.at).getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})}).format(new Date(r.at)).replace(' at ', ' ')+' ET';
+const currentLabel=()=>report===unavailable?(fetchFailed?'Unavailable':'Checking…'):report.kind==='Imported'?'Imported':'Checked';
 function statusBadge(f){
- return '<span class="state '+f.availability+'">'+(pastClosing()&&f.availability==='open'?'Was open':statusText[f.availability])+'</span>'
+ return '<span class="state '+f.availability+'">'+(statusText[f.availability])+'</span>'
 }
 function statusPass(f){return !statusMask||!!(statusMask&(f.lift?2:1))&&f.open}
 function statusUI(){
  tripText();
  statusButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i?!!(statusMask&i):!statusMask)));
- $('opT').textContent=trails.filter(f=>f.open).length;
- $('opL').textContent=lifts.filter(f=>f.open).length;
+ $('opT').textContent=report===unavailable?'…':trails.filter(f=>f.open).length;
+ $('opL').textContent=report===unavailable?'…':lifts.filter(f=>f.open).length;
  $('asof').textContent=currentLabel()+' · '+stamp(report);
- $('asof').classList.toggle('old',oldReport()||fetchFailed||!!pastClosing());
- $('asof').title=fetchFailed?'Could not refresh automatically. Showing the last saved report.':'Time the report was checked or imported';
+ $('asof').classList.toggle('old',report===unavailable);
+ $('asof').title=fetchFailed?'Current openings are unavailable. Tap to retry.':'Time the report was checked or imported';
  const p=trails.filter(f=>['partial','note'].includes(f.availability));
  $('showParts').hidden=!p.length||!(statusMask&1)||tab===1;
  $('showParts').textContent=p.length+' with limited access · See sections';
@@ -526,12 +537,32 @@ function selectStatus(bit){
  if(incoming&&tab===1&&sort===2)sort=0;
  render();fit();
 }
+let expiryTimer;
+function scheduleExpiry(){
+ clearTimeout(expiryTimer);
+ if(report!==unavailable)expiryTimer=setTimeout(expireConditions,Math.max(0,Date.parse(report.at)+900001-Date.now()));
+}
+function clearConditions(){
+ clearTimeout(expiryTimer);
+ report=unavailable;fetchFailed=true;
+ try{localStorage.removeItem(reportKey)}catch{}
+ setAvailability(report);
+ if(statusMask)S.active=null;
+ $('selectedNote').hidden=true;
+ $('reportMessage').textContent='Openings and routes are hidden until a fresh report arrives.';
+ clearHover();render(false);detail();showReport();
+}
+function expireConditions(){
+ if(report!==unavailable&&Date.now()-Date.parse(report.at)>=900000)clearConditions();
+}
 function applyReport(next){
  if(!checkReport(next))throw new Error('Incomplete report');
- report=next;fetchFailed=false;setAvailability(report);
+ report=next;fetchFailed=false;setAvailability(report);scheduleExpiry();
  try{localStorage.setItem(reportKey,JSON.stringify(report))}catch{}
  if(S.active&&!statusPass(S.active))unselect(true);if(!$('selectedNote').hidden)$('selectedNote').textContent=S.active?markedSections(S.active):'';
  clearHover();render(false);detail();showReport();
+ if(firstFit&&statusMask&&!S.active&&!activeTrip&&!isFiltered())fit();
+ firstFit=false;
 }
 function parseReport(html,kind='Imported'){
  if(typeof html!=='string'||html.length>15e6||!html.includes('status-pill'))throw new Error('No status markers');
@@ -548,7 +579,7 @@ function parseReport(html,kind='Imported'){
    const raw=(value||'').slice(7).replace(/[-_]/g,'');
    const code=({open:'open',closed:'closed',onhold:'hold',hold:'hold',scheduled:'expected',expected:'expected',forecasted:'forecasted',forecast:'forecasted',event:'event'})[raw]||'unknown';
    const name=clean(title.textContent);
-   if(!originalReport.entries.some(e=>e[1]===lift&&canonical(e[0])===canonical(name)))continue;
+   if(!directory.some(e=>e[1]===lift&&canonical(e[0])===canonical(name)))continue;
    const note=c.closest('.item,.lift-card,.trail-card')?.querySelector('.item-notes');
    const warning=note?clean(note.textContent).slice(0,450):c.querySelector('[aria-label*="notes" i]')?'Check the resort note.':'';
    list.push([name,lift,'',code,warning]);
@@ -559,11 +590,11 @@ function parseReport(html,kind='Imported'){
  return res
 }
 function markedSections(f){
- return (f.access?.length?'Open on map · '+f.access.join(' · ')+'\n':'')+f.parts.map(p=>p.name+' · '+statusText[p.value]+(p.note?' · '+p.note:'')).join('\n')+(sectionOnly.has(f.n)&&!f.access.length?'\nNo confirmed section can be drawn.':'');
+ return (f.access?.length?'Open sections · '+f.access.join(' · ')+'\n':'')+f.parts.map(p=>p.name+' · '+statusText[p.value]+(p.note?' · '+p.note:'')).join('\n')+(sectionOnly.has(f.n)&&!f.access.length?'\nNo confirmed section can be drawn.':'');
 }
 function showReport(){
  $('readAt').textContent=currentLabel()+' · '+stamp(report);
- $('readHow').textContent=(pastClosing()?'The lifts shown as open in this snapshot were scheduled to close at 4 PM ET. ':'')+(report.kind==='Imported'?'Check the date of the imported report. ':oldReport()?'This report is more than 15 minutes old. ':'')+(fetchFailed?'Refresh failed. Showing saved conditions. ':'')+'The map checks for changes every 3 minutes while visible and when you return. Counts include mapped names with open sections. Killington counts some sections separately.'+(!segmentsOK?' Detailed section data is unavailable. Unverified links are hidden.':'');
+ $('readHow').textContent=(report.kind==='Imported'?'Check the date of the imported report. ':fetchFailed?'Live conditions unavailable. ':'')+'The map checks every 3 minutes while visible and when you return. A failed check or a report older than 15 minutes hides openings and routes. Each mapped trail counts once, even when Killington lists several open sections.'+(!segmentsOK?' Detailed section data is unavailable. Unverified links are hidden.':'');
  const statusList=trails.filter(f=>['partial','note'].includes(f.availability)||sectionOnly.has(f.n)&&!f.open&&f.parts.some(e=>e.value==='open'));
  const unplaced=report.entries.filter(([n,l,a,s])=>s==='open'&&!l&&!trails.some(f=>f.sections.some(e=>canonical(e[0])===canonical(n))));
  $('notesHead').hidden=!statusList.length&&!unplaced.length;
@@ -606,8 +637,7 @@ async function syncReport(manual=false){
   if(manual)notify('Report checked');
  }catch{
   if(n!==importSequence)return;
-  fetchFailed=true;
-  $('reportMessage').textContent='The automatic check failed. The saved report is still shown. Confirm openings with the resort.';if(manual)$('importInfo').open=true;if(S.active)detail();
+  clearConditions();if(manual)$('importInfo').open=true;
  }finally{clearTimeout(timer);refreshing=false;statusUI();showReport()}
 }
 function importHTML(html){
@@ -639,9 +669,9 @@ function tripText(){
  const list=trips.filter(canRide),rest=lifts.filter(f=>f.open&&!list.some(t=>t.lift===f));
  const time=currentLabel()+' · '+stamp(report);
  $('tripStamp').textContent=time;
- const limited=fetchFailed||oldReport()||report.kind!=='Checked';
+ const limited=fetchFailed||!fresh(report);
  for(const key of ['tripStamp','tripTag'])$(key).classList.toggle('old',limited);
- const msg=pastClosing()?'The lifts in this report were scheduled to close at 4 PM ET. These routes reflect the earlier report. ':limited?'Saved report only. Confirm current openings with Killington. ':'';
+ const msg=limited?'Routes require a current live report. ':'';
  $('tripHelp').textContent=msg+(list.length?'Choose a lift to see a return to its base. The lift and each listed section were marked open at the time shown.':'No mapped returns meet all the opening checks.')+(!segmentsOK?' The section report is unavailable. Partial links are hidden.':'');
  $('tripList').innerHTML=list.map(t=>'<button class="routeRow" data-trip="'+trips.indexOf(t)+'">'+badge({g:t.grade})+'<span><strong>'+t.lift.n+'</strong><small>'+t.summary+'</small></span><b aria-hidden="true">›</b></button>').join('');
  $('gaps').hidden=!rest.length;
@@ -763,6 +793,9 @@ function render(reset=true){
  '<button class="item" aria-pressed="'+(S.active===f)+'">'+badge(f)+'<span class="name">'+f.n+'<small>'+f.a+statusBadge(f)+'</small></span><span class="length">'+dist(f)+'</span></button>'+
  '<button class="save" aria-label="'+(saved.has(f.n)?'Unsave ':'Save ')+f.n+'" aria-pressed="'+saved.has(f.n)+'">'+svg('bookmark')+'</button></div>').join('');
  if(!results.length){const emptySaved=tab===2&&!saved.size;
+ if(statusMask&&report===unavailable){
+  $('list').innerHTML='<div class="empty"><h3>'+(fetchFailed?'Live conditions unavailable':'Checking Killington…')+'</h3><p>Open trails and lifts appear after a successful check.</p><button id="startOver" class="primary">Browse all</button></div>';
+ }else
  $('list').innerHTML='<div class="empty"><h3>'+(emptySaved?'No saved routes yet':statusMask?'No open matches':'No matches')+'</h3><p>'+(emptySaved?'Use the bookmark beside a trail or lift to keep it here.':statusMask?'No open routes match this selection. Check the report for individual sections.':'Try another name or clear the current filters.')+'</p><button class="primary" id="startOver">'+(emptySaved?'Browse trails':'Clear filters')+'</button></div>';
  $('startOver').onclick=()=>{statusMask=0;resetAll(emptySaved?0:tab)}}
  $('list').scrollTop=reset?0:prev;updateMap()
@@ -920,13 +953,13 @@ if(typeof URL.createObjectURL==='function'){
 }else $('geo').hidden=true;
 pic.onload=updateMap;pic.src=imageSource;
 window.addEventListener('resize',resize);
-render();resize();
+render();resize();scheduleExpiry();if(statusMask&&fresh(report)){fit();firstFit=false}
 if(typeof window.fetch==='function'){
  syncReport();
- window.setInterval(()=>{if(!document.hidden){statusUI();if(S.active)detail()}},60000);
+ window.setInterval(()=>{if(!document.hidden){expireConditions();statusUI();if(S.active)detail()}},60000);
  window.setInterval(()=>{if(!document.hidden)syncReport()},180000);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden){statusUI();syncReport()}});
- window.addEventListener('pageshow',e=>{if(e.persisted)syncReport()});window.addEventListener('online',()=>syncReport());
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){expireConditions();statusUI();syncReport()}});
+ window.addEventListener('pageshow',e=>{if(e.persisted){expireConditions();syncReport()}});window.addEventListener('online',()=>syncReport());
 }
 </script>
 </body>
