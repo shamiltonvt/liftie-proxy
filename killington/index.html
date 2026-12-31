@@ -112,7 +112,7 @@ body:not(.open) .filters,body:not(.open) #list,body:not(.open) .count{display:no
 <button id="openTrails" aria-pressed="false" title="Show open trails and confirmed open sections">Open trails <b id="opT"></b></button>
 <button id="openLifts" aria-pressed="false" title="Show open lifts">Open lifts <b id="opL"></b></button>
 </div>
-<div id="reportStamp"><button id="asof" aria-haspopup="dialog"></button><button id="updateText" aria-haspopup="dialog">Update</button></div>
+<div id="reportStamp"><button id="asof" aria-haspopup="dialog"></button><button id="updateText" title="Check Killington now">Refresh</button></div>
 <div class="tabs" aria-label="Browse map">
  <button data-tab="0" aria-pressed="true"><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-mountain"/></svg>Trails</button><button data-tab="1" aria-pressed="false"><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-lift"/></svg>Lifts</button><button data-tab="2" aria-pressed="false"><svg aria-hidden="true" class="" viewBox="0 0 24 24"><use href="#i-bookmark"/></svg>Saved</button>
  </div>
@@ -354,7 +354,7 @@ for(const f of data)f.sections=requiredFor(f);
 
 // Match named resort sections to surveyed runs. Ranges are inclusive raw vertex indices.
 // A crossing of two polylines is never treated as a skiable junction by itself.
-const reportKey='killington-conditions-v3';
+const MAX_AGE=120000, POLL_MS=30000, RETRY_MS=10000;
 const byName=new Map(data.map(f=>[f.n,f]));
 const GN='Great Northern',GNL='Great Northern - Lower',GE='Great Eastern',SK='Skyelark - Upper',HR='High Road',BB='Bunny Buster - Upper',BL='Bunny Buster - Lower',MT='Mouse Trap',BS='Bittersweet',SS='Snowshed Slope';
 const groups=[
@@ -451,7 +451,7 @@ function updateSections(r,index){
  }
  if(activeTrip&&!canRide(activeTrip)){activeTrip=null;notify('Route cleared. The lift or a required section could not be confirmed.')}
 }
-function fresh(r){return r.kind==='Checked'&&Date.now()-Date.parse(r.at)<900000}
+function fresh(r){return r.kind==='Checked'&&Date.now()-Date.parse(r.at)<MAX_AGE}
 function canRide(t){return !fetchFailed&&fresh(report)&&segmentsOK&&t.lift.open&&t.top<=80&&t.base<=80&&t.legs.every(l=>allowed.has(l.id))}
 function projectedLine(p,i,a,b){
  const pts=[];let len=0,meters=0;const coords=p.p[i];
@@ -507,9 +507,9 @@ function checkReport(r){
  const idx=indexedRows(r);
  return lifts.filter(f=>idx.has('1|'+canonical(f.n))).length>=17&&trails.filter(f=>f.sections.some(e=>idx.has('0|'+canonical(e[0])))).length>=125&&[0,1].every(k=>r.entries.filter(e=>e[1]===k&&e[3]!=='unknown').length>=(k?16:120))
 }
-try{const old=JSON.parse(localStorage.getItem(reportKey));if(checkReport(old)&&fresh(old))report=old}catch{}
+
 setAvailability(report);
-const stamp=r=>r===unavailable?'Live conditions':new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',...(new Date(r.at).getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})}).format(new Date(r.at)).replace(' at ', ' ')+' ET';
+const stamp=r=>r===unavailable?'Live conditions':new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',second:'2-digit',...(new Date(r.at).getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})}).format(new Date(r.at)).replace(' at ', ' ')+' ET';
 const currentLabel=()=>report===unavailable?(fetchFailed?'Unavailable':'Checking…'):report.kind==='Imported'?'Imported':'Checked';
 function statusBadge(f){
  return '<span class="state '+f.availability+'">'+(statusText[f.availability])+'</span>'
@@ -522,11 +522,12 @@ function statusUI(){
  $('opL').textContent=report===unavailable?'…':lifts.filter(f=>f.open).length;
  $('asof').textContent=currentLabel()+' · '+stamp(report);
  $('asof').classList.toggle('old',report===unavailable);
- $('asof').title=fetchFailed?'Current openings are unavailable. Tap to retry.':'Time the report was checked or imported';
+ $('asof').title=fetchFailed?'Current openings are unavailable. Tap for report details.':'Time the report was checked or imported';
  const p=trails.filter(f=>['partial','note'].includes(f.availability));
  $('showParts').hidden=!p.length||!(statusMask&1)||tab===1;
  $('showParts').textContent=p.length+' with limited access · See sections';
- $('updateText').textContent=refreshing?'Checking…':'Update';
+ $('updateText').disabled=refreshing;
+ $('updateText').textContent=refreshing?'Checking…':'Refresh';
 }
 function selectStatus(bit){
  unselect();clearHover();const incoming=bit?(statusMask^bit):0;
@@ -540,12 +541,12 @@ function selectStatus(bit){
 let expiryTimer;
 function scheduleExpiry(){
  clearTimeout(expiryTimer);
- if(report!==unavailable)expiryTimer=setTimeout(expireConditions,Math.max(0,Date.parse(report.at)+900001-Date.now()));
+ if(report!==unavailable)expiryTimer=setTimeout(expireConditions,Math.max(0,Date.parse(report.at)+MAX_AGE+1-Date.now()));
 }
 function clearConditions(){
  clearTimeout(expiryTimer);
  report=unavailable;fetchFailed=true;
- try{localStorage.removeItem(reportKey)}catch{}
+
  setAvailability(report);
  if(statusMask)S.active=null;
  $('selectedNote').hidden=true;
@@ -553,12 +554,16 @@ function clearConditions(){
  clearHover();render(false);detail();showReport();
 }
 function expireConditions(){
- if(report!==unavailable&&Date.now()-Date.parse(report.at)>=900000)clearConditions();
+ if(report!==unavailable&&Date.now()-Date.parse(report.at)>=MAX_AGE)clearConditions();
 }
 function applyReport(next){
  if(!checkReport(next))throw new Error('Incomplete report');
- report=next;fetchFailed=false;setAvailability(report);scheduleExpiry();
- try{localStorage.setItem(reportKey,JSON.stringify(report))}catch{}
+ // Preserve the user's place when only the check time changed.
+ const unchanged=report.kind===next.kind&&JSON.stringify(report.entries)===JSON.stringify(next.entries)&&JSON.stringify(report.segments)===JSON.stringify(next.segments);
+ report=next;fetchFailed=false;scheduleExpiry();
+ if(unchanged){if(S.active)detail();return}
+ setAvailability(report);
+
  if(S.active&&!statusPass(S.active))unselect(true);if(!$('selectedNote').hidden)$('selectedNote').textContent=S.active?markedSections(S.active):'';
  clearHover();render(false);detail();showReport();
  if(firstFit&&statusMask&&!S.active&&!activeTrip&&!isFiltered())fit();
@@ -594,7 +599,7 @@ function markedSections(f){
 }
 function showReport(){
  $('readAt').textContent=currentLabel()+' · '+stamp(report);
- $('readHow').textContent=(report.kind==='Imported'?'Check the date of the imported report. ':fetchFailed?'Live conditions unavailable. ':'')+'The map checks every 3 minutes while visible and when you return. A failed check or a report older than 15 minutes hides openings and routes. Each mapped trail counts once, even when Killington lists several open sections.'+(!segmentsOK?' Detailed section data is unavailable. Unverified links are hidden.':'');
+ $('readHow').textContent=(report.kind==='Imported'?'Check the date of the imported report. ':fetchFailed?'Live conditions unavailable. ':'')+'Checks run every 30 seconds while the map is visible and when you return. The time shows when the map checked Killington. Expected lifts appear as open only after Killington confirms them. A failed check or a report over 2 minutes old hides openings and routes. Each mapped trail counts once, even when Killington lists several open sections.'+(!segmentsOK?' Detailed section data is unavailable. Unverified links are hidden.':'');
  const statusList=trails.filter(f=>['partial','note'].includes(f.availability)||sectionOnly.has(f.n)&&!f.open&&f.parts.some(e=>e.value==='open'));
  const unplaced=report.entries.filter(([n,l,a,s])=>s==='open'&&!l&&!trails.some(f=>f.sections.some(e=>canonical(e[0])===canonical(n))));
  $('notesHead').hidden=!statusList.length&&!unplaced.length;
@@ -622,23 +627,38 @@ async function readCurrent(signal){
  }
  return result
 }
+let pollTimer, activeRequest, lastStart=0;
+function scheduleCheck(delay){
+ clearTimeout(pollTimer);
+ if(!document.hidden)pollTimer=setTimeout(()=>syncReport(),delay)
+}
 async function syncReport(manual=false){
  if(refreshing||typeof window.fetch!=='function')return;
+ clearTimeout(pollTimer);lastStart=Date.now();
  refreshing=true;const n=importSequence;statusUI();showReport();
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),14500);
+ activeRequest=controller;
  try{
   const r=await readCurrent(controller.signal);
-  if(!checkReport(r)||r.kind!=='Checked'||Date.now()-Date.parse(r.at)>15*60000)throw Error('Stale');
+  if(controller!==activeRequest)return;
+  if(!checkReport(r)||!fresh(r))throw Error('Stale');
 
   if(n!==importSequence)return;
-  if(Date.parse(r.at)<Date.parse(report.at)-60000)throw Error('Older data');
+  if(fresh(report)&&Date.parse(r.at)<Date.parse(report.at))return;
   applyReport(r);
   $('reportMessage').textContent=segmentsOK?'Lift, trail and section reports refreshed.':'Lift and trail reports refreshed. Section data is unavailable.';
   if(manual)notify('Report checked');
  }catch{
-  if(n!==importSequence)return;
-  clearConditions();if(manual)$('importInfo').open=true;
- }finally{clearTimeout(timer);refreshing=false;statusUI();showReport()}
+  if(n!==importSequence||controller!==activeRequest)return;
+  clearConditions();if(manual)notify('Report unavailable. Retrying in 10 seconds.');
+ }finally{
+  clearTimeout(timer);
+  if(activeRequest===controller){
+   activeRequest=null;refreshing=false;
+   scheduleCheck(fetchFailed?RETRY_MS:Math.max(1000,POLL_MS-(Date.now()-lastStart)));
+   statusUI();showReport()
+  }
+ }
 }
 function importHTML(html){
  try{const r=parseReport(html);importSequence++;applyReport(r);$('reportMessage').textContent='Report imported. Confirm the original report is current.';$('statusDialog').close();notify('Imported Killington report')}
@@ -653,7 +673,8 @@ function openReport(f){
 $('openTrails').onclick=()=>selectStatus(1);
 $('openLifts').onclick=()=>selectStatus(2);
 $('allStatus').onclick=()=>selectStatus(0);
-for(const key of ['asof','updateText','showParts'])$(key).onclick=()=>openReport();
+$('updateText').onclick=()=>syncReport(true);
+for(const key of ['asof','showParts'])$(key).onclick=()=>openReport();
 $('selStatus').onclick=()=>openReport(S.active);
 $('closeStatus').onclick=()=>$('statusDialog').close();
 $('loadReport').onclick=()=>syncReport(true);
@@ -795,6 +816,9 @@ function render(reset=true){
  if(!results.length){const emptySaved=tab===2&&!saved.size;
  if(statusMask&&report===unavailable){
   $('list').innerHTML='<div class="empty"><h3>'+(fetchFailed?'Live conditions unavailable':'Checking Killington…')+'</h3><p>Open trails and lifts appear after a successful check.</p><button id="startOver" class="primary">Browse all</button></div>';
+ }else if(statusMask===2&&!isFiltered()&&lifts.some(f=>f.availability==='expected')){
+  const expected=lifts.filter(f=>f.availability==='expected').length;
+  $('list').innerHTML='<div class="empty"><h3>No lifts open yet</h3><p>'+expected+' expected. Open lifts will appear here automatically.</p><button class="primary" id="startOver">See all lifts</button></div>';
  }else
  $('list').innerHTML='<div class="empty"><h3>'+(emptySaved?'No saved routes yet':statusMask?'No open matches':'No matches')+'</h3><p>'+(emptySaved?'Use the bookmark beside a trail or lift to keep it here.':statusMask?'No open routes match this selection. Check the report for individual sections.':'Try another name or clear the current filters.')+'</p><button class="primary" id="startOver">'+(emptySaved?'Browse trails':'Clear filters')+'</button></div>';
  $('startOver').onclick=()=>{statusMask=0;resetAll(emptySaved?0:tab)}}
@@ -953,13 +977,24 @@ if(typeof URL.createObjectURL==='function'){
 }else $('geo').hidden=true;
 pic.onload=updateMap;pic.src=imageSource;
 window.addEventListener('resize',resize);
-render();resize();scheduleExpiry();if(statusMask&&fresh(report)){fit();firstFit=false}
+render();resize();
 if(typeof window.fetch==='function'){
- syncReport();
- window.setInterval(()=>{if(!document.hidden){expireConditions();statusUI();if(S.active)detail()}},60000);
- window.setInterval(()=>{if(!document.hidden)syncReport()},180000);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden){expireConditions();statusUI();syncReport()}});
- window.addEventListener('pageshow',e=>{if(e.persisted){expireConditions();syncReport()}});window.addEventListener('online',()=>syncReport());
+ function pauseChecks(){
+  clearTimeout(pollTimer);
+  // Discard suspended requests when the phone wakes or the page is restored.
+  activeRequest?.abort();activeRequest=null;refreshing=false;lastStart=0
+ }
+ function resumeChecks(){
+  if(document.hidden)return;
+  expireConditions();
+  if(!lastStart||Date.now()-lastStart>1000)syncReport()
+ }
+ document.addEventListener('visibilitychange',()=>document.hidden?pauseChecks():resumeChecks());
+ window.addEventListener('pagehide',pauseChecks);
+ window.addEventListener('pageshow',e=>{if(e.persisted)resumeChecks()});
+ window.addEventListener('focus',resumeChecks);
+ window.addEventListener('online',resumeChecks);
+ resumeChecks();
 }
 </script>
 </body>

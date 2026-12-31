@@ -106,6 +106,8 @@ async function fetchConditions() {
 }
 
 // Public, read-only resort conditions. No request data is passed through to the resort.
+// Share a short burst of requests without stacking a CDN cache on top.
+const REUSE_MS=8000;
 let last, inflight;
 export default async function handler(req,res){
  res.setHeader('Content-Type','application/json; charset=utf-8');
@@ -113,11 +115,11 @@ export default async function handler(req,res){
  res.setHeader('X-Content-Type-Options','nosniff');
  if(req.method!=='GET'&&req.method!=='HEAD')return res.status(405).end();
  try{
-  if(!last||Date.now()-Date.parse(last.at)>60000){
+  if(!last||Date.now()-Date.parse(last.at)>=REUSE_MS){
    inflight??=fetchConditions().then(data=>last=data).finally(()=>{inflight=null});
    await inflight;
   }
-  res.setHeader('Cache-Control','public, max-age=0, s-maxage=60, must-revalidate');
+  res.setHeader('Cache-Control','no-store');
   return res.status(200).end(req.method==='HEAD'?'':JSON.stringify(last));
  }catch(error){
   res.setHeader('Cache-Control','no-store');
